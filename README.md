@@ -28,12 +28,6 @@ O site público é o repositório `Frndo1203/Frndo1203.github.io`, Pages na bran
 
 Este diretório (`portfolio-fernando`) é a cópia de trabalho local, sem remoto. Para atualizar o site no ar, copie os arquivos para aquele repositório, faça um commit por cima do `main` e um push normal (sem force-push).
 
-## Placeholders ainda abertos
+## CV
 
-Estes textos ficam visivelmente marcados até o Fernando escrever o valor final. Não inventar:
-
-- About: `[A short paragraph in Fernando's voice about how he works. To be written with him.]`
-- Contact: `[One sentence invitation]`
-- `[email]`, `[site]`, `[time zones]`, `[year]`
-- Full CV: `[cv-link]`
-- Forge: o link do projeto (`[link]`)
+O PDF do currículo fica em `cv/Fernando_Oliveira_CV.pdf` (sem telefone). O link "Full CV" aponta para esse arquivo.

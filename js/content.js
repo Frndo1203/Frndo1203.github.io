@@ -19,8 +19,8 @@ window.PORTFOLIO = {
     title: "Senior Data & AI Engineer",
     tagline: "Data platforms and AI systems, built to run in production.",
     summary: "Real-time streaming, lakehouse and Snowflake and dbt architectures, and cost-aware AI data engineering.",
-    location: "Fortaleza, Brazil. Working remotely with teams in [time zones].",
-    cvLink: "[cv-link]",
+    location: "Fortaleza, Brazil. Working remotely with teams across the Americas and Europe.",
+    cvLink: "cv/Fernando_Oliveira_CV.pdf",
     // Counted from the junior enterprise, 2020, to Nov 2026. Month of the 2020 start still to confirm.
     experience: "6+ years",
     experienceNote: "6+ years in data, counted from Feb 2020"
@@ -155,7 +155,8 @@ window.PORTFOLIO = {
       description: "A development-workflow plugin for Claude Code: dispatch, verify, correct.",
       stack: "Claude Code plugin",
       status: "Published, v1.2.0",
-      links: [{ label: "Link", href: "[link]" }],
+      links: [],
+      noLink: "Private repository",
       diagram: {
         nodes: [
           { id: "spec", label: "Spec", role: "the task", c: 0, r: 0 },
@@ -249,7 +250,7 @@ window.PORTFOLIO = {
   ],
 
   about: {
-    paragraph: "[A short paragraph in Fernando's voice about how he works. To be written with him.]",
+    paragraph: "I'm a data engineer with 6+ years of experience building production data platforms on Databricks, Spark, Snowflake, dbt and Airflow. I work as an embedded contract engineer with international teams. Much of my earlier work was with financial data, at XP Inc., Pluxee and Serasa Experian. At RHEI I was the first data engineer on the platform behind an AI product: a medallion lakehouse, streaming pipelines and LLM inference in production. I also build AI-agent tooling that speeds up how pipelines get built.",
     experience: "6+ years in data, since co-founding a junior enterprise at IFCE in February 2020",
     education: "B.Sc. Mechatronics Engineering, IFCE, 2017 to 2022",
     certifications: [
@@ -261,13 +262,13 @@ window.PORTFOLIO = {
   },
 
   contact: {
-    line: "[One sentence invitation]",
+    line: "Email me or reach out on LinkedIn if you need a data engineer on your team.",
     links: [
-      { label: "Email", text: "[email]", href: "[email]" },
+      { label: "Email", text: "oliveirafer06@gmail.com", href: "mailto:oliveirafer06@gmail.com" },
       { label: "LinkedIn", text: "linkedin.com/in/fernando-oliveira-software-engineer", href: "https://www.linkedin.com/in/fernando-oliveira-software-engineer/" },
       { label: "GitHub", text: "github.com/Frndo1203", href: "https://github.com/Frndo1203" },
-      { label: "Site", text: "[site]", href: "[site]" }
+      { label: "Site", text: "frndo1203.github.io", href: "https://frndo1203.github.io/" }
     ],
-    year: "[year]"
+    year: "2026"
   }
 };
