@@ -1,6 +1,6 @@
 # Portfolio — Fernando Oliveira
 
-Site estático pessoal (Senior Data & AI Engineer). Pronto para o GitHub Pages servir da raiz do repositório ou de `/docs`. **Ainda não está publicado.**
+Site estático pessoal (Senior Data & AI Engineer), no ar em [https://frndo1203.github.io/](https://frndo1203.github.io/). O GitHub Pages serve a branch `main` pela raiz do repositório `Frndo1203/Frndo1203.github.io`.
 
 O texto vive em `js/content.js`. A página funciona sem JavaScript: o conteúdo (incluindo os diagramas estáticos) já está no `index.html`. Com JavaScript, entram as animações (hero, revelação ao rolar, linha do tempo e fluxo nos diagramas), respeitando `prefers-reduced-motion` e `@media print`.
 
@@ -22,14 +22,11 @@ node scripts/build.mjs
 
 Fontes IBM Plex (OFL) estão em `fonts/`.
 
-## Publicar no GitHub Pages (quando houver ok explícito)
+## Publicar
 
-1. Crie o repositório no GitHub e faça o push da branch `main` (este clone local ainda não tem remoto).
-2. Em Settings → Pages, escolha Deploy from a branch: `main`, pasta `/` (raiz).
-3. Se preferir servir de `/docs`, mova `index.html`, `css/`, `js/`, `assets/`, `fonts/` e `.nojekyll` para `/docs` e aponte o Pages para `/docs`.
-4. Não compre domínio nem ligue um endereço customizado até isso ser pedido. O endereço padrão fica `https://<usuario>.github.io/<repo>/`.
+O site público é o repositório `Frndo1203/Frndo1203.github.io`, Pages na branch `main`, pasta `/`. Caminhos de CSS, JS e imagens são relativos. Não há domínio customizado.
 
-Caminhos de CSS, JS e imagens são relativos, então o site funciona tanto na raiz quanto em um subcaminho.
+Este diretório (`portfolio-fernando`) é a cópia de trabalho local, sem remoto. Para atualizar o site no ar, copie os arquivos para aquele repositório, faça um commit por cima do `main` e um push normal (sem force-push).
 
 ## Placeholders ainda abertos
 

@@ -164,7 +164,7 @@ const titleblock = `
     <div><dt>Languages</dt><dd>Python, SQL</dd></div>`;
 
 const timeline = D.work.map((w) => {
-  const role = esc(w.role) + (w.meta ? ", " + esc(w.meta.charAt(0).toLowerCase() + w.meta.slice(1)) : "");
+  const role = esc(w.role) + (w.meta ? ", " + esc(w.meta) : "");
   const body = w.bullets && w.bullets.length
     ? `<ul class="bullets">${w.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`
     : `<p class="line">${esc(w.line)}</p>`;

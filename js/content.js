@@ -37,7 +37,7 @@ window.PORTFOLIO = {
     {
       company: "RHEI",
       role: "Data Engineer",
-      meta: "Contractor, remote, Canada",
+      meta: "contractor, remote, Canada",
       dates: "May 2025 to July 2026",
       // Source: CV Final, RHEI bullets 1, 2 and 4.
       bullets: [
@@ -50,7 +50,7 @@ window.PORTFOLIO = {
     {
       company: "Wiley",
       role: "Senior Data Engineer",
-      meta: "Contractor, remote, United States",
+      meta: "contractor, remote, United States",
       dates: "May 2024 to May 2025",
       // Source: CV Final, Wiley bullets 1 to 3.
       bullets: [
@@ -89,7 +89,7 @@ window.PORTFOLIO = {
     {
       company: "Vale",
       role: "Data Engineer",
-      meta: "Via DTI (consulting)",
+      meta: "via DTI (consulting)",
       dates: "Dec 2021 to June 2022",
       // Source: CV Final, Vale bullet 1; Fernando's July 2026 CV revision (docx), Vale activities 2 and 3.
       bullets: [
@@ -101,7 +101,7 @@ window.PORTFOLIO = {
     {
       company: "Serasa Experian",
       role: "Junior Data Engineer",
-      meta: "Via DTI (consulting)",
+      meta: "via DTI (consulting)",
       dates: "Apr 2021 to Dec 2021",
       // Source: CV Final, Serasa bullet 1; Fernando's July 2026 CV revision (docx), Serasa activity 2.
       bullets: [

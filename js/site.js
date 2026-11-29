@@ -1,5 +1,5 @@
 /* Site behaviour: render from content.js, then add motion when allowed.
-   Content is also inlined in index.html inside <noscript> so the page is readable without JS. */
+   The same copy is already in index.html so the page is readable without JS. */
 (function () {
   var D = window.PORTFOLIO, ICONS = window.ICONS;
   var NS = "http://www.w3.org/2000/svg";
@@ -34,7 +34,7 @@
 
   /* work */
   $("timeline").innerHTML = D.work.map(function (w) {
-    var role = esc(w.role) + (w.meta ? ", " + esc(w.meta.charAt(0).toLowerCase() + w.meta.slice(1)) : "");
+    var role = esc(w.role) + (w.meta ? ", " + esc(w.meta) : "");
     return '<li class="entry"><div class="dates">' + esc(w.dates) + "</div><div>" +
       "<h3>" + esc(w.company) + "</h3>" +
       '<p class="role">' + role + "</p>" +
@@ -241,18 +241,29 @@
     menuBtn.setAttribute("aria-expanded", "false");
     menuBtn.setAttribute("aria-controls", "nav");
     function setOpen(open) {
+      var was = header.classList.contains("is-open");
       header.classList.toggle("is-open", open);
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
       menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      if (open) {
+        var first = $("nav").querySelector("a");
+        if (first) first.focus();
+      } else if (was) {
+        menuBtn.focus();
+      }
     }
     menuBtn.addEventListener("click", function () {
       setOpen(!header.classList.contains("is-open"));
     });
     $("nav").addEventListener("click", function (e) {
-      if (e.target.closest("a")) setOpen(false);
+      if (e.target.closest("a")) {
+        header.classList.remove("is-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Open menu");
+      }
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape" && header.classList.contains("is-open")) setOpen(false);
     });
   }
 
