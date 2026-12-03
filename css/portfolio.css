@@ -128,21 +128,6 @@ a:focus-visible, button:focus-visible {
 /* contact */
 
 /* footer */
-.site-footer .wrap {
-  display: flex;
-  align-items: center;
-  gap: var(--s2);
-  padding-top: var(--s4);
-  padding-bottom: var(--s4);
-  color: var(--muted);
-  font-size: 15px;
-}
-.site-footer img { height: 28px; width: auto; }
-.site-footer .name { color: var(--text); font-weight: 600; }
-.site-footer .foot-links { margin-left: auto; display: flex; gap: var(--s3); }
-.site-footer .foot-links a { color: var(--muted); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--outline); }
-.site-footer .foot-links a:hover { color: var(--text); }
-.site-footer .year { margin-left: var(--s3); }
 
 /* motion: tokens from marca/tokens.json. Hidden "before" states only exist when script adds
    .rv / .tl-anim, and only when the visitor has not asked for less. */
@@ -222,11 +207,6 @@ a:focus-visible, button:focus-visible {
 /* Desktop: one project per row, text left and diagram right, so diagrams read at full size */
 
 /* earlier work: compact grouped list under the featured projects */
-@media (max-width: 760px) {
-  .site-footer .wrap { flex-wrap: wrap; }
-  .site-footer .foot-links { order: 3; margin-left: 0; width: 100%; }
-  .site-footer .year { margin-left: auto; }
-}
 
 /* Print: compact desktop layout in two columns, static, aimed at 3–4 A4 pages.
    Placed last so it overrides the screen breakpoints (A4 is narrower than 1100 px). */
@@ -261,7 +241,4 @@ a:focus-visible, button:focus-visible {
 
   .section { padding: 16px 0 !important; }
   .section h2 { font-size: 18px !important; margin-bottom: 12px !important; }
-
-  .site-footer .wrap { padding-top: 10px; padding-bottom: 10px; font-size: 10px; }
-  .site-footer img { height: 20px; }
 }

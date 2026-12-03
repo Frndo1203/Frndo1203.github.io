@@ -1,5 +1,5 @@
 /* Below the hero: direction C sheet. Rules ported as-is from the frozen spec
-   (design-pessoal/marca-pessoal-v2/final/pagina-completa-v2.html), in spec order. Sections: base, work, projects, earlier, about, contact. */
+   (design-pessoal/marca-pessoal-v2/final/pagina-completa-v2.html), in spec order. Sections: base, work, projects, earlier, about, contact, footer. */
 .skip{position:absolute;left:12px;top:-60px;background:var(--text);color:var(--ground);padding:10px 14px;border-radius:2px;z-index:10;text-decoration:none}
 .skip:focus{top:12px}
 .wrap{max-width:1344px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
@@ -27,6 +27,11 @@ h3{margin:0;font:500 20px/1.25 var(--head)}
 .k{font:400 12px/1 var(--mono);color:var(--muted)}
 .c-links a{grid-column:2/4;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;word-break:break-word;transition:color .15s}
 .c-links a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.foot{border-top:1px solid var(--line)}
+.foot-in{padding-top:24px;padding-bottom:40px}
+.foot p{margin:0;font:400 12px/1.6 var(--mono);color:var(--muted)}
+.foot a{display:inline-block;padding:10px 0;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.foot a:hover{color:var(--text)}
 @media (max-width:760px){
   :root{--gut:20px}
   .entry{display:block;padding:24px 0}

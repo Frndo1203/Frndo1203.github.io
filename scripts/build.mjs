@@ -232,11 +232,7 @@ const contactSection = `<section class="contact wrap" id="contact" aria-labelled
 <ul class="c-links">${contactLinks}</ul></div>
 </section>`;
 
-const footer = `
-    <img src="assets/svg/monograma-cor-escuro.svg" alt="">
-    <span class="name">${esc(p.name)}</span>
-    <span class="foot-links"><a href="${esc(p.linkedin)}" rel="me">LinkedIn</a><a href="https://github.com/Frndo1203" rel="me">GitHub</a></span>
-    <span class="year">${esc(C.year)}</span>`;
+const footer = `<footer class="foot"><div class="wrap foot-in"><p>${escq(p.name)} · <a href="${esc(p.linkedin)}">LinkedIn</a> · <a href="https://github.com/Frndo1203">GitHub</a> · ${escq(C.year)}</p></div></footer>`;
 
 const wrap = (inner) => `\n${inner}\n    `;
 
@@ -257,7 +253,8 @@ const html = `<!doctype html>
 <link rel="stylesheet" href="css/hero-funil.css">
 <link rel="stylesheet" href="css/pagina.css">
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="wrap">
@@ -268,7 +265,7 @@ const html = `<!doctype html>
 </header>
 ${icons}
 
-<main id="top">
+<main id="main">
   <section class="hero hero-funnel" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
 <div class="hero-copy">
@@ -293,9 +290,7 @@ ${aboutSection}
 ${contactSection}
 </main>
 
-<footer class="site-footer">
-  <div class="wrap" id="footer">${wrap(footer)}</div>
-</footer>
+${footer}
 
 <script src="js/content.js"></script>
 <script src="js/site.js"></script>
