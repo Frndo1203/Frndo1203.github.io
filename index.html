@@ -10,7 +10,9 @@
 <link rel="icon" href="assets/favicon/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="assets/favicon/favicon-16.png" type="image/png" sizes="16x16">
 <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+<script>(function(d){d.classList.add("js");if(/[?&]static=1/.test(location.search))d.classList.add("is-static")})(document.documentElement)</script>
 <link rel="stylesheet" href="css/portfolio.css">
+<link rel="stylesheet" href="css/hero-funil.css">
 </head>
 <body>
 
@@ -28,26 +30,114 @@
 </header>
 
 <main id="top">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap">
-      <div class="hero-copy" id="hero-copy">
+  <section class="hero hero-funnel" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+<div class="hero-copy">
 
-    <h1 id="hero-title" class="reveal">Fernando Oliveira</h1>
-    <p class="role reveal">Senior Data &amp; AI Engineer</p>
-    <p class="tagline reveal">Data platforms and AI systems, built to run in production.</p>
-    <p class="summary reveal">Real-time streaming, lakehouse and Snowflake and dbt architectures, and cost-aware AI data engineering.</p>
-    <div class="actions reveal"><a class="btn btn-primary" href="#projects">See projects</a>
-    <a class="btn btn-secondary" href="#contact">Get in touch</a>
-    <a class="btn btn-ghost" href="https://www.linkedin.com/in/fernando-oliveira-software-engineer/" rel="me">LinkedIn</a></div>
-    <p class="location reveal">Fortaleza, Brazil. Working remotely with teams across the Americas and Europe.</p>
-    </div>
-      <dl class="titleblock reveal" id="titleblock">
+<h1 id="hero-title">Fernando Oliveira</h1>
+<p class="role">Senior Data &amp; AI Engineer</p>
+<p class="tagline">Data platforms and AI systems, built to run in production.</p>
+<p class="summary">Real-time streaming, lakehouse and Snowflake and dbt architectures, and cost-aware AI data engineering.</p>
+<p class="actions"><a class="btn btn-p" href="#projects">See projects</a><a class="btn btn-s" href="#contact">Get in touch</a><a class="btn btn-g" href="https://www.linkedin.com/in/fernando-oliveira-software-engineer/" rel="me">LinkedIn</a></p>
+<p class="loc">Fortaleza, Brazil. Working remotely with teams across the Americas and Europe.</p>
+</div>
+<div class="hero-flow">
+<p class="sample">Sample data</p>
+<div class="flow" role="img" aria-label="Sample data flow. Seven generic sources — Events, Files, APIs, Spreadsheets, App DB, Docs and Logs — converge through a funnel into Ingest and Store, then Transform, Retrieve, LLM, Guardrails and Answer. A question enters at Retrieve. A dashed evals loop returns from Answer to Retrieve. Only the Answer node lights up.">
+<div class="flow-desk" role="presentation">
+<ul class="sources">
+<li class="src" data-k="events"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="8" r="1.4"/><circle cx="12" cy="5" r="1.4"/><circle cx="18" cy="9" r="1.4"/><path d="M4 16h5M11 15h4M16 18h4"/></svg><span class="src-lab">Events</span><span class="dot" aria-hidden="true"></span></li>
+<li class="src" data-k="files"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h7l3 3v13H8z"/><path d="M15 4v3h3"/><path d="M10 12h6M10 15h4"/></svg><span class="src-lab">Files</span><span class="dot" aria-hidden="true"></span></li>
+<li class="src" data-k="apis"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8V5h8v3M8 16v3h8v-3"/><rect x="6" y="8" width="12" height="8" rx="1"/></svg><span class="src-lab">APIs</span><span class="dot" aria-hidden="true"></span></li>
+<li class="src" data-k="sheets"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="1"/><path d="M5 9h14M5 14h14M10 4v16"/></svg><span class="src-lab">Spreadsheets</span><span class="dot" aria-hidden="true"></span></li>
+<li class="src" data-k="appdb"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12M6 12h12M6 17h12"/><path d="M6 5v14M18 5v14"/></svg><span class="src-lab">App DB</span><span class="dot" aria-hidden="true"></span></li>
+<li class="src" data-k="docs"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h8l3 3v13H7z"/><path d="M15 4v3h3"/><path d="M9 12h8M9 15h6"/></svg><span class="src-lab">Docs</span><span class="dot" aria-hidden="true"></span></li>
+<li class="src" data-k="logs"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12M6 12h9M6 17h11"/></svg><span class="src-lab">Logs</span><span class="dot" aria-hidden="true"></span></li>
+</ul>
+<div class="funnel-col" aria-hidden="true">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none">
+  <path class="funnel-fill" d="M0,6 L100,44 L100,56 L0,94 Z"/>
+  <path class="funnel-stroke" d="M0,6 L100,44 L100,56 L0,94"/>
+  <path class="src-line" id="p-events" data-k="events" d="M0,7.143 Q42,36.286 100,50"/>
+  <path class="hot-path" id="h-events" data-k="events" pathLength="1" d="M0,7.143 Q42,36.286 100,50"/>
+  <path class="src-line" id="p-files" data-k="files" d="M0,21.429 Q42,40.857 100,50"/>
+  <path class="hot-path" id="h-files" data-k="files" pathLength="1" d="M0,21.429 Q42,40.857 100,50"/>
+  <path class="src-line" id="p-apis" data-k="apis" d="M0,35.714 Q42,45.428 100,50"/>
+  <path class="hot-path" id="h-apis" data-k="apis" pathLength="1" d="M0,35.714 Q42,45.428 100,50"/>
+  <path class="src-line" id="p-sheets" data-k="sheets" d="M0,50.0 Q42,50.0 100,50"/>
+  <path class="hot-path" id="h-sheets" data-k="sheets" pathLength="1" d="M0,50.0 Q42,50.0 100,50"/>
+  <path class="src-line" id="p-appdb" data-k="appdb" d="M0,64.286 Q42,54.572 100,50"/>
+  <path class="hot-path" id="h-appdb" data-k="appdb" pathLength="1" d="M0,64.286 Q42,54.572 100,50"/>
+  <path class="src-line" id="p-docs" data-k="docs" d="M0,78.571 Q42,59.143 100,50"/>
+  <path class="hot-path" id="h-docs" data-k="docs" pathLength="1" d="M0,78.571 Q42,59.143 100,50"/>
+  <path class="src-line" id="p-logs" data-k="logs" d="M0,92.857 Q42,63.714 100,50"/>
+  <path class="hot-path" id="h-logs" data-k="logs" pathLength="1" d="M0,92.857 Q42,63.714 100,50"/>
+</svg>
+</div>
+<div class="motion" aria-hidden="true">
+<span class="dchip dchip-w0" data-k="events">12/03/99</span>
+<span class="dchip dchip-w0" data-k="files">Mar 12 '99</span>
+<span class="dchip dchip-w0" data-k="apis">N/A</span>
+<span class="dchip dchip-w1" data-k="sheets">$1.200</span>
+<span class="dchip dchip-w1" data-k="appdb">null</span>
+<span class="dchip dchip-w2" data-k="docs">dup</span>
+<span class="dchip dchip-w2" data-k="logs">1.200,00</span>
+<span class="cchip" data-role="clean">[n] active customers</span>
+<span class="qchip" data-role="ask">Active customers last month?</span>
+</div>
+<div class="chain">
+  <div class="chain-mid" aria-hidden="true">
+<svg class="q-arrow" viewBox="0 0 100 68" preserveAspectRatio="none">
+  <defs>
+    <marker id="arr-q" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0l8 4-8 4z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <path class="chain-line" pathLength="1" marker-end="url(#arr-q)" d="M32,28 V65"/>
+</svg>
+<span class="q-lab">question</span>
+<span class="tf-down"></span><span class="tf-h tf-h3"></span><span class="tf-h tf-h2"></span><span class="tf-h tf-h1"></span><span class="tf-in"></span>
+<span class="ev-up"></span><span class="ev-h ev-h4"></span><span class="ev-h ev-h3"></span><span class="ev-h ev-h2"></span><span class="ev-h ev-h1"></span><span class="ev-in"></span>
+<span class="e-lab">evals</span>
+</div>
+  <div class="node n-ingest"><div class="node-box"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l3 4-3 4M10 8l3 4-3 4"/><path d="M16 6v12"/></svg><span>Ingest</span></div></div><div class="node n-store"><div class="node-box"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>Store</span></div></div><div class="node n-transform"><div class="node-box"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="5" height="5" rx="0.5"/><rect x="14" y="5" width="5" height="5" rx="0.5"/><rect x="5" y="14" width="5" height="5" rx="0.5"/><rect x="14" y="14" width="5" height="5" rx="0.5"/></svg><span>Transform</span></div></div><div class="node n-retrieve"><div class="node-box"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="5"/><path d="M15 15l4 4"/></svg><span>Retrieve</span></div></div><div class="node n-llm"><div class="node-box"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v3M12 16v3M5 12h3M16 12h3"/><circle cx="12" cy="12" r="3.2"/></svg><span>LLM</span></div></div><div class="node n-guard"><div class="node-box"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 3v5c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span>Guardrails</span><span class="g-check" aria-hidden="true">checked</span></div></div><div class="node n-answer"><div class="node-box"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h4v14H9z"/><path d="M7 19h8"/></svg><span>Answer</span></div><div class="ans-chip"><span class="ans-q">Active customers last month?</span><span class="ans-a">[n] active customers</span><span class="ans-n">source checked</span></div></div>
+</div>
+</div>
+<div class="flow-m" role="presentation">
+<div class="m-diag">
+<svg class="m-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+  <path class="funnel-fill" d="M12,58 L88,58 L60,97 L40,97 Z"/>
+  <path class="funnel-stroke" d="M12,58 L88,58 L60,97 L40,97 Z"/>
+<path class="src-line" id="mp-events" data-k="events" d="M45,8.667 V55 C45,57.5 22,57.5 22,58"/><path class="src-line in" data-k="events" d="M22,58 Q50,74 50,97"/><path class="hot-path" id="mh-events" data-k="events" pathLength="1" d="M45,8.667 V55 C45,57.5 22,57.5 22,58 Q50,74 50,97"/>
+<path class="src-line" id="mp-files" data-k="files" d="M55,8.667 V55 C55,57.5 78,57.5 78,58"/><path class="src-line in" data-k="files" d="M78,58 Q50,74 50,97"/><path class="hot-path" id="mh-files" data-k="files" pathLength="1" d="M55,8.667 V55 C55,57.5 78,57.5 78,58 Q50,74 50,97"/>
+<path class="src-line" id="mp-apis" data-k="apis" d="M45,26.0 V55 C45,57.5 34,57.5 34,58"/><path class="src-line in" data-k="apis" d="M34,58 Q50,74 50,97"/><path class="hot-path" id="mh-apis" data-k="apis" pathLength="1" d="M45,26.0 V55 C45,57.5 34,57.5 34,58 Q50,74 50,97"/>
+<path class="src-line" id="mp-sheets" data-k="sheets" d="M55,26.0 V55 C55,57.5 66,57.5 66,58"/><path class="src-line in" data-k="sheets" d="M66,58 Q50,74 50,97"/><path class="hot-path" id="mh-sheets" data-k="sheets" pathLength="1" d="M55,26.0 V55 C55,57.5 66,57.5 66,58 Q50,74 50,97"/>
+<path class="src-line" id="mp-appdb" data-k="appdb" d="M45,43.333 V55 C45,57.5 44,57.5 44,58"/><path class="src-line in" data-k="appdb" d="M44,58 Q50,74 50,97"/><path class="hot-path" id="mh-appdb" data-k="appdb" pathLength="1" d="M45,43.333 V55 C45,57.5 44,57.5 44,58 Q50,74 50,97"/>
+<path class="src-line" id="mp-docs" data-k="docs" d="M55,43.333 V55 C55,57.5 56,57.5 56,58"/><path class="src-line in" data-k="docs" d="M56,58 Q50,74 50,97"/><path class="hot-path" id="mh-docs" data-k="docs" pathLength="1" d="M55,43.333 V55 C55,57.5 56,57.5 56,58 Q50,74 50,97"/>
 
-    <div><dt>Experience</dt><dd>6+ years in data, counted from Feb 2020</dd></div>
-    <div><dt>Focus</dt><dd>Streaming, lakehouse and AI data engineering</dd></div>
-    <div><dt>Platforms</dt><dd>Databricks, Snowflake, Trino, Azure, AWS</dd></div>
-    <div><dt>Languages</dt><dd>Python, SQL</dd></div>
-    </dl>
+</svg>
+<div class="msources">
+<div class="msrc l" data-k="events"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="8" r="1.4"/><circle cx="12" cy="5" r="1.4"/><circle cx="18" cy="9" r="1.4"/><path d="M4 16h5M11 15h4M16 18h4"/></svg><span class="src-lab">Events</span><span class="dot" aria-hidden="true"></span></div>
+
+<div class="msrc r" data-k="files"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h7l3 3v13H8z"/><path d="M15 4v3h3"/><path d="M10 12h6M10 15h4"/></svg><span class="src-lab">Files</span><span class="dot" aria-hidden="true"></span></div><div class="msrc l" data-k="apis"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8V5h8v3M8 16v3h8v-3"/><rect x="6" y="8" width="12" height="8" rx="1"/></svg><span class="src-lab">APIs</span><span class="dot" aria-hidden="true"></span></div><div class="msrc r" data-k="sheets"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="1"/><path d="M5 9h14M5 14h14M10 4v16"/></svg><span class="src-lab">Spreadsheets</span><span class="dot" aria-hidden="true"></span></div><div class="msrc l" data-k="appdb"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12M6 12h12M6 17h12"/><path d="M6 5v14M18 5v14"/></svg><span class="src-lab">App DB</span><span class="dot" aria-hidden="true"></span></div><div class="msrc r" data-k="docs"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h8l3 3v13H7z"/><path d="M15 4v3h3"/><path d="M9 12h8M9 15h6"/></svg><span class="src-lab">Docs</span><span class="dot" aria-hidden="true"></span></div>
+</div>
+<div class="m-motion" aria-hidden="true">
+<span class="dchip dchip-w0" data-k="events">12/03/99</span>
+<span class="dchip dchip-w0" data-k="files">Mar 12 '99</span>
+<span class="dchip dchip-w0" data-k="apis">N/A</span>
+<span class="dchip dchip-w1" data-k="sheets">$1.200</span>
+<span class="dchip dchip-w1" data-k="appdb">null</span>
+<span class="dchip dchip-w2" data-k="docs">dup</span>
+<span class="cchip" data-role="clean">[n] active customers</span>
+</div>
+
+</div>
+<div class="mblock m-data"><h3>Data</h3><p>Ingest · Store · Transform</p></div>
+<div class="mblock m-ai"><h3>AI</h3><p>Retrieve · LLM · Guardrails</p></div>
+<div class="mblock m-answer"><h3>Answer</h3><p class="ans-chip"><span class="ans-q">Active customers last month?</span><span class="ans-a">[n] active customers</span><span class="ans-n">source checked</span></p></div>
+</div>
+</div>
+</div>
     </div>
   </section>
 
@@ -220,5 +310,6 @@ Email me or reach out on LinkedIn if you need a data engineer on your team.
 
 <script src="js/content.js"></script>
 <script src="js/site.js"></script>
+<script src="js/hero-funil.js"></script>
 </body>
 </html>

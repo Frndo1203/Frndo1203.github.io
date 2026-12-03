@@ -148,20 +148,15 @@ const A = D.about;
 const nav = D.nav.map((n) => `<a href="${esc(n.href)}">${esc(n.label)}</a>`).join("");
 
 const heroCopy = `
-    <h1 id="hero-title" class="reveal">${esc(p.name)}</h1>
-    <p class="role reveal">${esc(p.title)}</p>
-    <p class="tagline reveal">${esc(p.tagline)}</p>
-    <p class="summary reveal">${esc(p.summary)}</p>
-    <div class="actions reveal"><a class="btn btn-primary" href="#projects">See projects</a>
-    <a class="btn btn-secondary" href="#contact">Get in touch</a>
-    <a class="btn btn-ghost" href="${esc(p.linkedin)}" rel="me">LinkedIn</a></div>
-    <p class="location reveal">${esc(p.location)}</p>`;
+<h1 id="hero-title">${esc(p.name)}</h1>
+<p class="role">${esc(p.title)}</p>
+<p class="tagline">${esc(p.tagline)}</p>
+<p class="summary">${esc(p.summary)}</p>
+<p class="actions"><a class="btn btn-p" href="#projects">See projects</a><a class="btn btn-s" href="#contact">Get in touch</a><a class="btn btn-g" href="${esc(p.linkedin)}" rel="me">LinkedIn</a></p>
+<p class="loc">${esc(p.location)}</p>`;
 
-const titleblock = `
-    <div><dt>Experience</dt><dd>${esc(p.experienceNote)}</dd></div>
-    <div><dt>Focus</dt><dd>Streaming, lakehouse and AI data engineering</dd></div>
-    <div><dt>Platforms</dt><dd>Databricks, Snowflake, Trino, Azure, AWS</dd></div>
-    <div><dt>Languages</dt><dd>Python, SQL</dd></div>`;
+// Hero diagram: static markup frozen from the design spec (scripts/hero-funnel.html).
+const heroFlow = fs.readFileSync(path.join(root, "scripts/hero-funnel.html"), "utf8").trimEnd();
 
 const timeline = D.work.map((w) => {
   const role = esc(w.role) + (w.meta ? ", " + esc(w.meta) : "");
@@ -241,7 +236,9 @@ const html = `<!doctype html>
 <link rel="icon" href="assets/favicon/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="assets/favicon/favicon-16.png" type="image/png" sizes="16x16">
 <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+<script>(function(d){d.classList.add("js");if(/[?&]static=1/.test(location.search))d.classList.add("is-static")})(document.documentElement)</script>
 <link rel="stylesheet" href="css/portfolio.css">
+<link rel="stylesheet" href="css/hero-funil.css">
 </head>
 <body>
 
@@ -257,10 +254,12 @@ const html = `<!doctype html>
 </header>
 
 <main id="top">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap">
-      <div class="hero-copy" id="hero-copy">${wrap(heroCopy)}</div>
-      <dl class="titleblock reveal" id="titleblock">${wrap(titleblock)}</dl>
+  <section class="hero hero-funnel" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+<div class="hero-copy">
+${heroCopy}
+</div>
+${heroFlow}
     </div>
   </section>
 
@@ -302,6 +301,7 @@ const html = `<!doctype html>
 
 <script src="js/content.js"></script>
 <script src="js/site.js"></script>
+<script src="js/hero-funil.js"></script>
 </body>
 </html>
 `;

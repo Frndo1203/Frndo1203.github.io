@@ -14,23 +14,7 @@
     return '<a href="' + esc(n.href) + '">' + esc(n.label) + "</a>";
   }).join("");
 
-  /* hero */
   var p = D.person;
-  $("hero-copy").innerHTML =
-    '<h1 id="hero-title" class="reveal">' + esc(p.name) + "</h1>" +
-    '<p class="role reveal">' + esc(p.title) + "</p>" +
-    '<p class="tagline reveal">' + esc(p.tagline) + "</p>" +
-    '<p class="summary reveal">' + esc(p.summary) + "</p>" +
-    '<div class="actions reveal"><a class="btn btn-primary" href="#projects">See projects</a>' +
-    '<a class="btn btn-secondary" href="#contact">Get in touch</a>' +
-    '<a class="btn btn-ghost" href="' + esc(p.linkedin) + '" rel="me">LinkedIn</a></div>' +
-    '<p class="location reveal">' + esc(p.location) + "</p>";
-
-  $("titleblock").innerHTML =
-    '<div><dt>Experience</dt><dd>' + esc(p.experienceNote) + '</dd></div>' +
-    '<div><dt>Focus</dt><dd>Streaming, lakehouse and AI data engineering</dd></div>' +
-    '<div><dt>Platforms</dt><dd>Databricks, Snowflake, Trino, Azure, AWS</dd></div>' +
-    '<div><dt>Languages</dt><dd>Python, SQL</dd></div>';
 
   /* work */
   $("timeline").innerHTML = D.work.map(function (w) {
