@@ -6,13 +6,31 @@
 @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/hanken-grotesk-latin-var.woff2") format("woff2")}
 @font-face{font-family:"Azeret Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/azeret-mono-latin-var.woff2") format("woff2")}
 .hero-funnel{background:var(--ground);color:var(--text);font:400 16px/1.6 var(--body)}
-.hero-funnel .wrap{width:auto;max-width:1344px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
+.hero-funnel .wrap,.site-header .wrap{width:auto;max-width:1344px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
 .hero-funnel svg{display:inline;max-width:none}
 .hero-funnel a{color:inherit}
 .hero-funnel a:focus-visible,.hero-funnel button:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:0}
 .hero-funnel ul{list-style:none;margin:0;padding:0}
 .hero-funnel p,.hero-funnel h1,.hero-funnel h3{margin:0;padding:0}
-.hero-funnel{--ground:#0E0E10;--surface:#161618;--line:#2C2C30;--track:#121214;--track-line:#4A4B52;--text:#ECEAE5;--muted:#A2A3A8;--accent:#7EB8FF;--hot:#7EB8FF;--hot-glow:rgba(90,190,255,.55);--tint:#161A23;--strong:#7A7B82;--funnel-fill:rgba(126,184,255,.06);
+
+/* Header on the hero sheet: same ground, 68px bar + 1px rule, name only (no monogram). Spec "bar". */
+.site-header{background:var(--ground);color:var(--text);font:400 16px/1.6 var(--body);border-bottom:1px solid var(--line)}
+.site-header .wrap{height:auto;min-height:68px}
+.site-header .brand{display:inline-block;font:500 18px/1 var(--head);color:var(--text);text-decoration:none;line-height:1}
+.site-header .nav{gap:4px}
+.site-header .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:var(--muted);text-decoration:none;font:400 15px/1 var(--body)}
+.site-header .nav a:hover{color:var(--text)}
+.site-header .menu-btn{min-height:44px;height:auto;gap:0;padding:0 16px;color:var(--text);border:1px solid var(--strong);border-radius:2px;font:500 15px/1 var(--head)}
+.site-header .menu-btn i{display:none}
+.site-header a:focus-visible,.site-header button:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:0}
+@media (max-width:760px){
+  .site-header .nav{top:100%;padding:4px var(--gut) 12px}
+  .site-header .nav a{display:flex;padding:0;min-height:48px;font-size:16px;border-top:0}
+}
+@media print{
+  .site-header .wrap{min-height:0;height:44px}
+}
+.hero-funnel,.site-header{--ground:#0E0E10;--surface:#161618;--line:#2C2C30;--track:#121214;--track-line:#4A4B52;--text:#ECEAE5;--muted:#A2A3A8;--accent:#7EB8FF;--hot:#7EB8FF;--hot-glow:rgba(90,190,255,.55);--tint:#161A23;--strong:#7A7B82;--funnel-fill:rgba(126,184,255,.06);
 --head:'Familjen Grotesk','Hanken Grotesk',system-ui,sans-serif;--body:'Hanken Grotesk',system-ui,sans-serif;--mono:'Azeret Mono',ui-monospace,monospace;
 --gut:48px;--loop:8s}
 .hero-funnel .hero-grid{display:grid;grid-template-columns:minmax(260px,.68fr) minmax(0,1.45fr);gap:16px 28px;align-items:start;padding-top:28px;padding-bottom:36px;min-height:calc(900px - 68px)}
@@ -302,7 +320,7 @@ html.is-static .hero-funnel .hot-path{display:none!important;opacity:0!important
   .hero-funnel .chain{--chain-gap:10px;padding-left:12px}
 }
 @media (max-width:760px){
-.hero-funnel{--gut:20px}
+.hero-funnel,.site-header{--gut:20px}
   .hero-funnel .hero-grid{display:block;padding-top:16px;padding-bottom:16px;min-height:0}
   .hero-funnel .hero-copy{max-width:none}
   .hero-funnel h1{font-size:34px}

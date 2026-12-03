@@ -231,7 +231,7 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fernando Oliveira, Senior Data &amp; AI Engineer</title>
 <meta name="description" content="Data platforms and AI systems, built to run in production.">
-<meta name="theme-color" content="#0E1B30">
+<meta name="theme-color" content="#0E0E10">
 <link rel="icon" href="assets/favicon/favicon-32.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="assets/favicon/favicon-16.png" type="image/png" sizes="16x16">
@@ -244,10 +244,7 @@ const html = `<!doctype html>
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Fernando Oliveira, home">
-      <img class="lockup" src="assets/svg/lockup-horizontal-escuro.svg" alt="Fernando Oliveira">
-      <img class="mono" src="assets/svg/monograma-cor-escuro.svg" alt="">
-    </a>
+    <a class="brand" href="#top">Fernando Oliveira</a>
     <nav class="nav" id="nav" aria-label="Main">${wrap(nav)}</nav>
     <button class="menu-btn" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><i aria-hidden="true"></i>Menu</button>
   </div>

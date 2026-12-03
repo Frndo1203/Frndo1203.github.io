@@ -97,8 +97,6 @@ a:focus-visible, button:focus-visible {
   height: 72px;
 }
 .brand { display: block; line-height: 0; }
-.brand .lockup { height: 44px; width: auto; margin-left: -10px; }
-.brand .mono { display: none; height: 32px; width: auto; }
 .nav { display: flex; gap: var(--s4); }
 .nav a {
   color: var(--muted);
@@ -367,8 +365,6 @@ a:focus-visible, button:focus-visible {
 
   .site-header { position: relative; }
   .site-header .wrap { height: 64px; }
-  .brand .lockup { display: none; }
-  .brand .mono { display: block; }
   .menu-btn { display: inline-flex; }
   .nav {
     display: flex;
@@ -476,8 +472,6 @@ a:focus-visible, button:focus-visible {
   .wrap { padding: 0 12px; max-width: none; }
   .site-header { position: static !important; }
   .site-header .wrap { height: 44px; }
-  .brand .lockup { display: block !important; height: 32px; margin-left: -6px; }
-  .brand .mono { display: none !important; }
   .menu-btn { display: none !important; }
   .nav {
     display: flex !important;
