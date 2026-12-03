@@ -101,7 +101,20 @@ html.is-static .pedge,html:not(.js) .pedge{stroke:var(--track-line)}
   .about-body{display:block;gap:0}
   .about-p{margin-bottom:28px}
 }
+/* Fallback: the four quiet modes share the static end state (hl on the accent,
+   no mid-cycle .is-on). The frozen spec only covered ?static=1 and no-JS;
+   print and reduced-motion follow the same rule (T-009, Afrodite). */
 @media print, (prefers-reduced-motion:reduce){
-  .pnode.is-on .pbox, .pnode.is-hl .pbox{filter:none}
-  .pedge.is-on{filter:none}
+  .pnode.is-on .pbox,
+  .pnode.is-hl.is-on .pbox{fill:var(--track);stroke:var(--track-line);filter:none}
+  .pnode.is-on .picon{fill:var(--muted)}
+  .pnode.is-on .plab{fill:var(--text)}
+  .pedge,
+  .pedge.is-on{stroke:var(--track-line);filter:none}
+  .pnode.is-hl .pbox,
+  .pnode.is-hl.is-on .pbox{fill:var(--tint);stroke:#7EB8FF;filter:none}
+  .pnode.is-hl .picon,
+  .pnode.is-hl .plab,
+  .pnode.is-hl.is-on .picon,
+  .pnode.is-hl.is-on .plab{fill:var(--accent)}
 }
