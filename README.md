@@ -2,7 +2,7 @@
 
 Site estático pessoal (Senior Data & AI Engineer), no ar em [https://frndo1203.github.io/](https://frndo1203.github.io/). O GitHub Pages serve a branch `main` pela raiz do repositório `Frndo1203/Frndo1203.github.io`.
 
-O texto vive em `js/content.js`. A página funciona sem JavaScript: o conteúdo (incluindo os diagramas estáticos) já está no `index.html`. Com JavaScript, entram as animações (hero, revelação ao rolar, linha do tempo e fluxo nos diagramas), respeitando `prefers-reduced-motion` e `@media print`.
+O texto vive em `js/content.js`; a marcação segue a spec congelada da página (direção C). Os diagramas (hero e projetos) e o sprite de ícones são fragmentos da spec em `scripts/hero-funnel.html` e `scripts/page/`. A página funciona sem JavaScript: tudo já está no `index.html`. Com JavaScript, entram as animações do hero e dos diagramas, respeitando `?static=1`, `prefers-reduced-motion` e `@media print`.
 
 ## Rodar localmente
 
@@ -20,7 +20,7 @@ Se você alterar `js/content.js` e quiser atualizar o HTML estático, rode (Node
 node scripts/build.mjs
 ```
 
-Fontes IBM Plex (OFL) estão em `fonts/`.
+Fontes Familjen Grotesk, Hanken Grotesk e Azeret Mono (OFL, licenças junto) estão em `fonts/`.
 
 ## Publicar
 

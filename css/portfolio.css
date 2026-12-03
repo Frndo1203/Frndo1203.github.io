@@ -106,52 +106,9 @@ a:focus-visible, button:focus-visible {
   border-top: 2px solid var(--text);
 }
 
-
-/* sections */
-.section { padding: var(--s12) 0; border-bottom: 1px solid var(--line); }
-.section h2 {
-  font-size: 40px;
-  line-height: 1.15;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  margin-bottom: var(--s6);
-}
-
-/* work */
-
-/* projects */
-
-/* diagram svg */
-
-/* about */
-
-/* contact */
-
-/* footer */
-
-/* motion: tokens from marca/tokens.json. Hidden "before" states only exist when script adds
-   .rv / .tl-anim, and only when the visitor has not asked for less. */
+/* motion tokens (marca/tokens.json); used by the nav transitions */
 @media (prefers-reduced-motion: no-preference) {
-  :root { --ease: cubic-bezier(0.22, 1, 0.36, 1); --t-micro: 120ms; --t-ui: 200ms; --t-reveal: 420ms; }
-  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  @keyframes flow { to { stroke-dashoffset: -8; } }
-
-
-  /* scroll reveal: .in is added once by IntersectionObserver */
-  .rv {
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity var(--t-reveal) var(--ease) var(--rd, 0ms),
-                transform var(--t-reveal) var(--ease) var(--rd, 0ms),
-                border-color var(--t-micro) var(--ease);
-  }
-  .rv.in { opacity: 1; transform: none; }
-
-  /* timeline: line draws with scroll, markers fill as it passes */
-
-  /* diagrams: dashes flow, packets run via SMIL, both paused while the card is off screen */
-
-  /* hover states */
+  :root { --ease: cubic-bezier(0.22, 1, 0.36, 1); --t-micro: 120ms; --t-ui: 200ms; }
   .nav a { transition: color var(--t-micro) var(--ease); }
   .site-header .nav {
     transition: opacity var(--t-micro) var(--ease),
@@ -159,9 +116,6 @@ a:focus-visible, button:focus-visible {
                 visibility var(--t-micro) var(--ease);
   }
 }
-
-
-/* narrow desktop */
 
 /* mobile */
 @media (max-width: 760px) {
@@ -198,10 +152,6 @@ a:focus-visible, button:focus-visible {
     pointer-events: auto;
     transform: none;
   }
-
-
-  .section { padding: 72px 0; }
-  .section h2 { font-size: 32px; margin-bottom: var(--s4); }
 }
 
 /* Desktop: one project per row, text left and diagram right, so diagrams read at full size */
@@ -214,10 +164,9 @@ a:focus-visible, button:focus-visible {
 @media print {
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   html, body { font-size: 11px; line-height: 1.4; background: var(--ground); color: var(--text); }
-  .reveal, .rv, .site-header .nav {
+  .site-header .nav {
     animation: none !important; transition: none !important;
   }
-  .reveal, .rv { opacity: 1 !important; transform: none !important; }
 
   :root { --gutter: 16px; }
   .wrap { padding: 0 12px; max-width: none; }
@@ -238,7 +187,4 @@ a:focus-visible, button:focus-visible {
     transform: none !important;
   }
   .nav a { display: inline !important; padding: 0 !important; border: 0 !important; font-size: 11px; }
-
-  .section { padding: 16px 0 !important; }
-  .section h2 { font-size: 18px !important; margin-bottom: 12px !important; }
 }

@@ -1,3 +1,0 @@
-IBM Plex Sans and IBM Plex Mono are licensed under the SIL Open Font License, Version 1.1.
-https://scripts.sil.org/OFL
-Copyright 2017–2024 IBM Corp. All rights reserved.

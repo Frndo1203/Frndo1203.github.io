@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Rebuilds index.html from js/content.js, with the copy and static diagrams
- * already in the markup so the page is complete without JavaScript.
+ * Rebuilds index.html: copy from js/content.js, markup of the frozen spec
+ * (pagina-completa-v2.html). The hero diagram, the project diagrams and the icon
+ * sprite are spec fragments in scripts/ (hero-funnel.html, page/*.html).
+ * The page is complete without JavaScript; js/hero-funil.js and
+ * js/project-diagrams.js only add motion. js/site.js is the mobile menu.
  * No dependencies. Run from the repo root: node scripts/build.mjs
- *
- * js/site.js still runs when JavaScript is available: it rerenders from
- * content.js (animated diagrams) and adds scroll motion.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -18,9 +18,8 @@ const context = { window: {}, console };
 vm.createContext(context);
 vm.runInContext(fs.readFileSync(path.join(root, "js/content.js"), "utf8"), context);
 const D = context.window.PORTFOLIO;
-const ICONS = context.window.ICONS;
-if (!D || !ICONS) {
-  console.error("content.js did not define window.PORTFOLIO / window.ICONS");
+if (!D) {
+  console.error("content.js did not define window.PORTFOLIO");
   process.exit(1);
 }
 
@@ -33,115 +32,6 @@ const esc = (s) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-/* same layout as js/site.js, without motion packets */
-const NW = 136, NH = 56, PAD = 6, NS = "http://www.w3.org/2000/svg";
-
-function clip(from, to, hw, hh, gap) {
-  const dx = to.x - from.x, dy = to.y - from.y;
-  const t = Math.min(dx ? hw / Math.abs(dx) : Infinity, dy ? hh / Math.abs(dy) : Infinity);
-  const len = Math.sqrt(dx * dx + dy * dy);
-  const u = (t * len + (gap || 0)) / len;
-  return { x: from.x + dx * u, y: from.y + dy * u };
-}
-
-function splitRole(r) {
-  if (r.length <= 19) return [r];
-  const words = r.split(" ");
-  let best = [r], bd = 1e9;
-  for (let i = 1; i < words.length; i++) {
-    const a = words.slice(0, i).join(" "), b = words.slice(i).join(" ");
-    const d = Math.abs(a.length - b.length);
-    if (d < bd) { bd = d; best = [a, b]; }
-  }
-  return best;
-}
-
-function diagram(spec, tall, uid) {
-  const GX = tall ? 40 : 24, GY = tall ? 34 : 40;
-  const pos = {};
-  spec.nodes.forEach((n) => {
-    const col = tall ? n.r : n.c, row = tall ? n.c : n.r;
-    pos[n.id] = {
-      x: PAD + col * (NW + GX) + NW / 2,
-      y: PAD + row * (NH + GY) + NH / 2,
-    };
-  });
-
-  let minX = 1e9, minY = 1e9, maxX = 0, maxY = 0;
-  const bound = (x, y) => {
-    minX = Math.min(minX, x); minY = Math.min(minY, y);
-    maxX = Math.max(maxX, x); maxY = Math.max(maxY, y);
-  };
-  spec.nodes.forEach((n) => {
-    const c = pos[n.id];
-    bound(c.x - NW / 2, c.y - NH / 2);
-    bound(c.x + NW / 2, c.y + NH / 2);
-  });
-
-  const edges = [];
-  spec.edges.forEach((e) => {
-    const a = pos[e.from], b = pos[e.to];
-    const cls = "d-edge" + (e.hl ? " hl" : "");
-    const marker = `url(#${uid}-a${e.hl ? "hl" : ""})`;
-    let d;
-    if (e.loop) {
-      const off = 26;
-      let s, m1, m2, t;
-      if (!tall) {
-        s = { x: a.x, y: a.y + NH / 2 };
-        m1 = { x: a.x, y: a.y + NH / 2 + off };
-        m2 = { x: b.x, y: b.y + NH / 2 + off };
-        t = { x: b.x, y: b.y + NH / 2 + 2 };
-      } else {
-        s = { x: a.x + NW / 2, y: a.y };
-        m1 = { x: a.x + NW / 2 + off, y: a.y };
-        m2 = { x: b.x + NW / 2 + off, y: b.y };
-        t = { x: b.x + NW / 2 + 2, y: b.y };
-      }
-      d = `M${s.x} ${s.y} L${m1.x} ${m1.y} L${m2.x} ${m2.y} L${t.x} ${t.y}`;
-      bound(m1.x, m1.y); bound(m2.x, m2.y);
-    } else {
-      const p1 = clip(a, b, NW / 2, NH / 2, 0);
-      const p2 = clip(b, a, NW / 2, NH / 2, 2);
-      d = `M${p1.x} ${p1.y} L${p2.x} ${p2.y}`;
-    }
-    edges.push(`<path d="${d}" class="${cls}" marker-end="${marker}"/>`);
-  });
-
-  const nodes = spec.nodes.map((n) => {
-    const c = pos[n.id];
-    const cls = "d-node" + (n.hl ? " hl" : "");
-    const parts = splitRole(n.role);
-    const two = parts.length > 1;
-    const ny = two ? c.y - 10 : c.y - 5;
-    let tx = c.x - NW / 2 + 10;
-    let inner = `<rect x="${c.x - NW / 2}" y="${c.y - NH / 2}" width="${NW}" height="${NH}" rx="2"/>`;
-    if (n.icon) {
-      inner += `<g transform="translate(${tx} ${ny - 10}) scale(0.6)"><path d="${ICONS[n.icon]}" class="d-icon"/></g>`;
-      tx += 20;
-    }
-    inner += `<text x="${tx}" y="${ny}" class="d-name">${esc(n.label)}</text>`;
-    parts.forEach((line, k) => {
-      const y = (two ? c.y + 8 : c.y + 14) + k * 13;
-      inner += `<text x="${c.x - NW / 2 + 10}" y="${y}" class="d-role">${esc(line)}</text>`;
-    });
-    return `<g class="${cls}">${inner}</g>`;
-  });
-
-  const pad = 6;
-  const x0 = Math.min(0, minX - pad);
-  const w = maxX + pad - x0;
-  const h = maxY + pad;
-  const cls = tall ? "tall" : "wide";
-  return `<svg xmlns="${NS}" role="img" aria-label="Architecture diagram" class="${cls}" viewBox="${x0} 0 ${w} ${h}" width="${w}" height="${h}" style="max-width:${w}px">
-    <defs>
-      <marker id="${uid}-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0.5 0.8 L7 4 L0.5 7.2 Z" class="d-arrow "/></marker>
-      <marker id="${uid}-ahl" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0.5 0.8 L7 4 L0.5 7.2 Z" class="d-arrow hl"/></marker>
-    </defs>
-    <g>${edges.join("")}</g>
-    ${nodes.join("")}
-  </svg>`;
-}
 
 const p = D.person;
 const C = D.contact;
@@ -292,7 +182,6 @@ ${contactSection}
 
 ${footer}
 
-<script src="js/content.js"></script>
 <script src="js/site.js"></script>
 <script src="js/hero-funil.js"></script>
 <script src="js/project-diagrams.js"></script>
