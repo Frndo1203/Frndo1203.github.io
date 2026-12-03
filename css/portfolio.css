@@ -126,20 +126,6 @@ a:focus-visible, button:focus-visible {
 /* about */
 
 /* contact */
-.contact h2 { margin-bottom: var(--s2); }
-.contact .invite { font-size: 22px; line-height: 1.4; margin-bottom: var(--s6); max-width: 40ch; }
-.links-list { max-width: 760px; }
-.links-list li {
-  display: grid;
-  grid-template-columns: 160px 1fr;
-  gap: var(--s2);
-  padding: var(--s2) 0;
-  border-top: 1px solid var(--line);
-}
-.links-list li:last-child { border-bottom: 1px solid var(--line); }
-.links-list .k { color: var(--muted); }
-.links-list a { text-underline-offset: 4px; text-decoration-color: var(--outline); overflow-wrap: anywhere; }
-.links-list a:hover { text-decoration-color: var(--text); }
 
 /* footer */
 .site-footer .wrap {
@@ -231,8 +217,6 @@ a:focus-visible, button:focus-visible {
 
   .section { padding: 72px 0; }
   .section h2 { font-size: 32px; margin-bottom: var(--s4); }
-  .links-list li { grid-template-columns: 1fr; gap: 2px; }
-  .contact .invite { font-size: 19px; }
 }
 
 /* Desktop: one project per row, text left and diagram right, so diagrams read at full size */
@@ -277,10 +261,6 @@ a:focus-visible, button:focus-visible {
 
   .section { padding: 16px 0 !important; }
   .section h2 { font-size: 18px !important; margin-bottom: 12px !important; }
-
-  .contact h2 { margin-bottom: 6px !important; }
-  .contact .invite { font-size: 13px !important; margin-bottom: 8px !important; }
-  .links-list li { grid-template-columns: 90px 1fr !important; padding: 4px 0; gap: 8px !important; }
 
   .site-footer .wrap { padding-top: 10px; padding-bottom: 10px; font-size: 10px; }
   .site-footer img { height: 20px; }

@@ -223,8 +223,14 @@ ${A.certifications.map((c) => `<dd>${escq(c)}</dd>`).join("\n")}
 </section>`;
 
 const contactLinks = C.links.map((l) =>
-  `<li><span class="k">${esc(l.label)}</span><a href="${esc(l.href)}">${esc(l.text)}</a></li>`
+  `<li><span class="k">${escq(l.label)}</span><a href="${esc(l.href)}">${escq(l.text)}</a></li>`
 ).join("");
+
+const contactSection = `<section class="contact wrap" id="contact" aria-labelledby="contact-title">
+<h2 id="contact-title">Contact</h2>
+<div class="c-body"><p class="c-line">${escq(C.line)}</p>
+<ul class="c-links">${contactLinks}</ul></div>
+</section>`;
 
 const footer = `
     <img src="assets/svg/monograma-cor-escuro.svg" alt="">
@@ -284,13 +290,7 @@ ${earlier}
 </section>
 
 ${aboutSection}
-  <section class="section contact" id="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <h2 id="contact-title">Contact</h2>
-      <p class="invite" id="invite">${wrap(esc(C.line))}</p>
-      <ul class="links-list" id="contact-links">${wrap(contactLinks)}</ul>
-    </div>
-  </section>
+${contactSection}
 </main>
 
 <footer class="site-footer">
