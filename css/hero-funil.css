@@ -1,0 +1,366 @@
+/* Hero funnel (direction C, motion v2). Ported from the frozen spec final/hero-funil-v2.html.
+   Everything is scoped under .hero-funnel so the rest of the page keeps its own tokens.
+   Palette and type below are the spec's, local to the hero. */
+.hero-funnel{background:var(--ground);color:var(--text);font:400 16px/1.6 var(--body)}
+.hero-funnel .wrap{width:auto;max-width:1344px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
+.hero-funnel svg{display:inline;max-width:none}
+.hero-funnel a{color:inherit}
+.hero-funnel a:focus-visible,.hero-funnel button:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:0}
+.hero-funnel ul{list-style:none;margin:0;padding:0}
+.hero-funnel p,.hero-funnel h1,.hero-funnel h3{margin:0;padding:0}
+.hero-funnel{--ground:#0E0E10;--surface:#161618;--line:#2C2C30;--track:#121214;--track-line:#4A4B52;--text:#ECEAE5;--muted:#A2A3A8;--accent:#7EB8FF;--hot:#7EB8FF;--hot-glow:rgba(90,190,255,.55);--tint:#161A23;--strong:#7A7B82;--funnel-fill:rgba(126,184,255,.06);
+--head:'Familjen Grotesk','Hanken Grotesk',system-ui,sans-serif;--body:'Hanken Grotesk',system-ui,sans-serif;--mono:'Azeret Mono',ui-monospace,monospace;
+--gut:48px;--loop:8s}
+.hero-funnel .hero-grid{display:grid;grid-template-columns:minmax(260px,.68fr) minmax(0,1.45fr);gap:16px 28px;align-items:start;padding-top:28px;padding-bottom:36px;min-height:calc(900px - 68px)}
+.hero-funnel .hero-copy{width:auto;max-width:40ch;min-width:0}
+.hero-funnel h1{margin:0;font:500 clamp(40px,4.2vw,64px)/1.02 var(--head);letter-spacing:-.01em}
+.hero-funnel .hero-grid .role{margin:14px 0 0;font:500 22px/1.3 var(--head);color:var(--text)}
+.hero-funnel .tagline{margin:20px 0 0;font:400 20px/1.45 var(--body);max-width:36ch}
+.hero-funnel .summary{margin:12px 0 0;color:var(--muted);max-width:42ch}
+.hero-funnel .actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}
+.hero-funnel .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:2px;font:500 15px/1 var(--head);text-decoration:none;border:1px solid transparent;transition:background-color .15s,border-color .15s}
+.hero-funnel .btn-p{background:var(--text);color:var(--ground)}
+.hero-funnel .btn-p:hover{background:#fff}
+.hero-funnel .btn-s{border-color:var(--strong);color:var(--text)}
+.hero-funnel .btn-s:hover{border-color:var(--text)}
+.hero-funnel .btn-g{color:var(--muted);padding:0 8px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+.hero-funnel .btn-g:hover{color:var(--text);text-decoration-color:var(--text)}
+.hero-funnel .loc{margin:20px 0 0;font:400 12px/1.6 var(--mono);color:var(--muted);max-width:60ch}
+.hero-funnel .hero-flow{min-width:0;align-self:stretch;display:flex;flex-direction:column;min-height:0}
+.hero-funnel .sample{margin:0 0 8px;text-align:left;font:400 11.5px/1 var(--mono);color:var(--muted)}
+.hero-funnel .flow{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.hero-funnel .flow-desk{flex:1 1 auto;display:grid;grid-template-columns:148px minmax(100px,.5fr) minmax(440px,1.85fr);grid-template-rows:1fr;min-height:560px;height:100%;gap:0 10px;min-width:0}
+.hero-funnel .flow-m{display:none}
+.hero-funnel .sources{grid-column:1;grid-row:1;z-index:2;display:flex;flex-direction:column;list-style:none;margin:0;padding:0;height:76%;align-self:center;min-width:0}
+.hero-funnel .src{flex:1 1 0;display:flex;align-items:center;gap:8px;min-width:0;min-height:0;color:var(--muted)}
+.hero-funnel .src .ic{flex:none;color:var(--muted)}
+.hero-funnel .src-lab{font:500 13px/1.2 var(--head);color:var(--text);white-space:nowrap;min-width:0}
+.hero-funnel .src .dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--track-line);box-shadow:0 0 0 2px var(--ground);margin-left:auto}
+.hero-funnel .funnel-col{grid-column:2;grid-row:1;position:relative;z-index:1;min-width:0;min-height:0;height:76%;align-self:center}
+.hero-funnel .funnel-col svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;color:var(--muted)}
+.hero-funnel .funnel-fill{fill:var(--funnel-fill);stroke:none}
+.hero-funnel .funnel-stroke{fill:none;stroke:var(--track-line);stroke-width:1.15;vector-effect:non-scaling-stroke}
+.hero-funnel .src-line{fill:none;stroke:var(--track-line);stroke-width:1.15;vector-effect:non-scaling-stroke;opacity:.9}
+.hero-funnel .src-line.in{opacity:.35}
+.hero-funnel .hot-path{fill:none;stroke:var(--hot);stroke-width:1.85;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;filter:drop-shadow(0 0 3px var(--hot-glow))}
+.hero-funnel .chain{--chain-gap:14px;grid-column:3;grid-row:1;position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.25fr);grid-template-rows:1fr auto 1fr;column-gap:var(--chain-gap);height:100%;min-width:0;padding:0 0 0 16px;align-items:stretch}
+.hero-funnel .chain-line{fill:none;stroke:var(--track-line);stroke-width:1.15;vector-effect:non-scaling-stroke}
+.hero-funnel .n-ingest{grid-column:1;grid-row:2}
+.hero-funnel .n-store{grid-column:2;grid-row:2}
+.hero-funnel .n-transform{grid-column:3;grid-row:2}
+.hero-funnel .chain-mid{grid-column:1/-1;grid-row:3;align-self:start;display:grid;grid-template-columns:subgrid;grid-template-rows:1fr;height:68px;position:relative;z-index:0;pointer-events:none}
+.hero-funnel .chain-mid > *{grid-row:1}
+.hero-funnel .q-arrow{grid-column:1;width:100%;height:100%;overflow:visible;display:block;color:var(--muted)}
+.hero-funnel .n-retrieve{grid-column:1;grid-row:3;align-self:start;padding-top:68px}
+.hero-funnel .n-llm{grid-column:2;grid-row:3;align-self:start;padding-top:68px}
+.hero-funnel .n-guard{grid-column:3;grid-row:3;align-self:start;padding-top:68px}
+.hero-funnel .n-answer{grid-column:4;grid-row:3;align-self:start;padding-top:68px}
+.hero-funnel .node{position:relative;z-index:1;min-width:0}
+.hero-funnel .node-box{display:flex;align-items:center;gap:7px;padding:9px 11px;border:1px solid var(--track-line);background:var(--track);border-radius:2px;width:100%;min-width:0}
+.hero-funnel .node-box span{font:500 14px/1.2 var(--head);color:var(--text);white-space:nowrap}
+.hero-funnel .n-answer{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.hero-funnel .ans-chip{display:none;flex-direction:column;gap:1px;padding:0 1px;font:400 11px/1.35 var(--mono);color:var(--accent)}
+.hero-funnel .ans-chip span{white-space:nowrap}
+.hero-funnel .q-lab,
+.hero-funnel .e-lab{font:400 11px/1 var(--mono);color:var(--muted);letter-spacing:.02em;white-space:nowrap;z-index:2;background:var(--ground);padding:0 3px}
+.hero-funnel .q-lab{grid-column:1;justify-self:start;align-self:start;margin:4px 0 0 0}
+.hero-funnel .e-lab{grid-column:4;justify-self:start;align-self:start;margin-top:12px;margin-left:6px}
+.hero-funnel .tf-down{grid-column:3;width:1.15px;height:50%;justify-self:center;align-self:start;background:var(--track-line)}
+.hero-funnel .tf-h{height:1.15px;background:var(--track-line);align-self:center}
+.hero-funnel .tf-h3{grid-column:3;width:50%;justify-self:start}
+.hero-funnel .tf-h2{grid-column:2;width:calc(100% + 2 * var(--chain-gap));margin-left:calc(var(--chain-gap) * -1)}
+.hero-funnel .tf-h1{grid-column:1;width:30%;justify-self:end}
+.hero-funnel .tf-in{grid-column:1;width:1.15px;height:50%;justify-self:end;margin-right:30%;align-self:end;background:var(--track-line)}
+.hero-funnel .ev-up{grid-column:4;width:0;height:70%;justify-self:center;align-self:end;border-left:1.15px dashed var(--track-line)}
+.hero-funnel .ev-h{height:0;border-top:1.15px dashed var(--track-line);align-self:start;margin-top:22px}
+.hero-funnel .ev-h4{grid-column:4;width:50%;justify-self:start}
+.hero-funnel .ev-h3{grid-column:3;width:calc(100% + var(--chain-gap));justify-self:start}
+.hero-funnel .ev-h2{grid-column:2;width:calc(100% + 2 * var(--chain-gap));margin-left:calc(var(--chain-gap) * -1)}
+.hero-funnel .ev-h1{grid-column:1;width:50%;justify-self:end}
+.hero-funnel .ev-up{height:calc(100% - 22px)}
+.hero-funnel .ev-in{grid-column:1;width:0;height:calc(100% - 22px);justify-self:center;align-self:end;border-left:1.15px dashed var(--track-line)}
+.hero-funnel .motion{grid-column:1/-1;grid-row:1;position:relative;z-index:4;pointer-events:none;min-width:0;min-height:0}
+.hero-funnel .dchip,
+.hero-funnel .cchip,
+.hero-funnel .qchip{position:absolute;left:0;top:0;
+  font:500 10.5px/1.2 var(--mono);
+  color:var(--text);
+  background:#14161c;
+  border:1px solid var(--hot);
+  border-radius:2px;
+  padding:3px 6px;
+  white-space:nowrap;
+  box-shadow:0 0 0 1px rgba(126,184,255,.25),0 0 12px 2px rgba(80,190,255,.45);
+  offset-rotate:0deg;
+  offset-anchor:center;
+  opacity:0;
+  will-change:offset-distance,opacity;
+  pointer-events:none;}
+.hero-funnel .cchip{font-weight:500;color:var(--accent);border-color:#7EB8FF;box-shadow:0 0 0 1px rgba(126,184,255,.4),0 0 16px 3px rgba(80,190,255,.55)}
+.hero-funnel .qchip{color:var(--text);border-color:#7EB8FF;white-space:normal;max-width:12.5em;line-height:1.25;text-align:left}
+.hero-funnel .g-check{display:none;position:absolute;left:50%;top:100%;transform:translate(-50%,4px);font:500 9px/1 var(--mono);color:var(--accent);background:var(--ground);padding:1px 4px;letter-spacing:.02em;z-index:3;white-space:nowrap}
+.hero-funnel .n-guard .node-box{position:relative}
+.hero-funnel .ans-chip .ans-q{display:none;color:var(--muted);font-size:9.5px;white-space:normal;max-width:100%}
+.hero-funnel .ans-chip .ans-a,
+.hero-funnel .ans-chip .ans-n{color:var(--accent);white-space:nowrap}
+.hero-funnel .ans-chip{font-size:10.5px}
+.hero-funnel .funnel-stroke{transform-box:fill-box;transform-origin:center}
+html.is-static .hero-funnel .n-answer .node-box,
+.hero-funnel.is-end .n-answer .node-box{background:var(--tint);border-color:#3d5f8a}
+html.is-static .hero-funnel .n-answer .node-box span,
+.hero-funnel.is-end .n-answer .node-box span{color:var(--accent)}
+html.is-static .hero-funnel .n-answer .ans-chip,
+.hero-funnel.is-end .n-answer .ans-chip{display:flex}
+html.is-static .hero-funnel .dchip,
+html.is-static .hero-funnel .cchip,
+html.is-static .hero-funnel .qchip,
+html.is-static .hero-funnel .g-check,
+html.is-static .hero-funnel .hot-path{display:none!important;opacity:0!important}
+@media screen and (prefers-reduced-motion:no-preference){
+  html:not(.is-static) .hero-funnel .hot-path{animation:drawHot var(--loop) infinite both}
+  html:not(.is-static) .hero-funnel .hot-path[data-k="files"]{animation-delay:.22s}
+  html:not(.is-static) .hero-funnel .hot-path[data-k="apis"]{animation-delay:.12s}
+  html:not(.is-static) .hero-funnel .hot-path[data-k="sheets"]{animation-delay:.35s}
+  html:not(.is-static) .hero-funnel .hot-path[data-k="appdb"]{animation-delay:.45s}
+  html:not(.is-static) .hero-funnel .hot-path[data-k="docs"]{animation-delay:.6s}
+  html:not(.is-static) .hero-funnel .hot-path[data-k="logs"]{animation-delay:.7s}
+  html:not(.is-static) .hero-funnel .src-line:not(.in){animation:lineWake var(--loop) infinite both}
+  html:not(.is-static) .hero-funnel .funnel-stroke{animation:funnelPulse var(--loop) infinite both}
+  html:not(.is-static) .hero-funnel .dchip-w0{animation:dirtyA var(--loop) cubic-bezier(.4,0,.15,1) infinite both}
+  html:not(.is-static) .hero-funnel .dchip-w1{animation:dirtyB var(--loop) cubic-bezier(.4,0,.15,1) infinite both}
+  html:not(.is-static) .hero-funnel .dchip-w2{animation:dirtyC var(--loop) cubic-bezier(.4,0,.15,1) infinite both}
+  html:not(.is-static) .hero-funnel .cchip{animation:cleanRide var(--loop) cubic-bezier(.35,0,.2,1) infinite both}
+  html:not(.is-static) .hero-funnel .qchip{animation:askRide var(--loop) cubic-bezier(.35,0,.2,1) infinite both}
+  html:not(.is-static) .hero-funnel .n-ingest .node-box{animation:hitIngest var(--loop) infinite both}
+  html:not(.is-static) .hero-funnel .n-store .node-box{animation:hitStore var(--loop) infinite both}
+  html:not(.is-static) .hero-funnel .n-transform .node-box{animation:hitTransform var(--loop) infinite both}
+  html:not(.is-static) .hero-funnel .n-retrieve .node-box{animation:hitRetrieve var(--loop) infinite both}
+  html:not(.is-static) .hero-funnel .n-llm .node-box{animation:hitLlm var(--loop) infinite both}
+  html:not(.is-static) .hero-funnel .n-guard .node-box{animation:hitGuard var(--loop) infinite both}
+  html:not(.is-static) .hero-funnel .g-check{display:block;animation:guardCheck var(--loop) infinite both}
+  html:not(.is-static) .hero-funnel .q-arrow path{animation:qDraw var(--loop) infinite both;stroke-dasharray:1;stroke-dashoffset:1}
+  html:not(.is-static) .hero-funnel .q-lab{animation:qLab var(--loop) infinite both}
+  html:not(.is-static) .hero-funnel .ev-up,
+.hero-funnel .ev-h,
+.hero-funnel .ev-in,
+.hero-funnel .e-lab{animation:evalsPulse var(--loop) infinite both}
+  html:not(.is-static) .hero-funnel .n-answer .node-box{animation:ansBox var(--loop) infinite both}
+  html:not(.is-static) .hero-funnel .n-answer .node-box span{animation:ansTx var(--loop) infinite both}
+  html:not(.is-static) .hero-funnel .n-answer .ans-chip{display:flex;animation:ansChip var(--loop) infinite both}
+}
+@keyframes dirtyA{
+  0%,4%{offset-distance:0%;opacity:0}
+  6%{opacity:1;offset-distance:3%}
+  26%{offset-distance:78%;opacity:1}
+  33%{offset-distance:100%;opacity:0}
+  33.1%,100%{offset-distance:0%;opacity:0}
+}
+@keyframes dirtyB{
+  0%,8%{offset-distance:0%;opacity:0}
+  10%{opacity:1;offset-distance:3%}
+  28%{offset-distance:78%;opacity:1}
+  35%{offset-distance:100%;opacity:0}
+  35.1%,100%{offset-distance:0%;opacity:0}
+}
+@keyframes dirtyC{
+  0%,12%{offset-distance:0%;opacity:0}
+  14%{opacity:1;offset-distance:3%}
+  30%{offset-distance:78%;opacity:1}
+  36%{offset-distance:100%;opacity:0}
+  36.1%,100%{offset-distance:0%;opacity:0}
+}
+@keyframes cleanRide{
+  0%,32%{offset-distance:0%;opacity:0}
+  35%{opacity:1;offset-distance:var(--p-spout, 2%)}
+  40%{offset-distance:var(--p-ingest, 14%);opacity:1}
+  45%{offset-distance:var(--p-store, 28%);opacity:1}
+  50%,62%{offset-distance:var(--p-transform, 42%);opacity:1}
+  67%{offset-distance:var(--p-retrieve, 57%);opacity:1}
+  71%{offset-distance:var(--p-llm, 71%);opacity:1}
+  75%{offset-distance:var(--p-guard, 85%);opacity:1}
+  77%{offset-distance:var(--p-answer, 96%);opacity:.4}
+  79%{offset-distance:var(--p-answer, 100%);opacity:0}
+  79.1%,100%{offset-distance:0%;opacity:0}
+}
+@keyframes askRide{
+  0%,51%{offset-distance:0%;opacity:0}
+  53%{opacity:1;offset-distance:8%}
+  58%{offset-distance:100%;opacity:1}
+  61%{offset-distance:100%;opacity:0}
+  61.1%,100%{offset-distance:0%;opacity:0}
+}
+@keyframes drawHot{
+  0%,4%{stroke-dashoffset:1;opacity:0}
+  8%{opacity:1;stroke-dashoffset:.92;stroke-width:2.4}
+  32%{opacity:1;stroke-dashoffset:0;stroke-width:2.4}
+  40%{opacity:.2;stroke-dashoffset:0}
+  48%,100%{opacity:0;stroke-dashoffset:1}
+}
+@keyframes lineWake{
+  0%,4%{stroke:var(--track-line);stroke-width:1.15}
+  8%,32%{stroke:var(--hot);stroke-width:2}
+  42%,100%{stroke:var(--track-line);stroke-width:1.15}
+}
+@keyframes funnelPulse{
+  0%,18%{stroke:var(--track-line);filter:none}
+  24%,34%{stroke:var(--hot);filter:drop-shadow(0 0 6px var(--hot-glow))}
+  42%,100%{stroke:var(--track-line);filter:none}
+}
+@keyframes hitIngest{
+  0%,35%,46%,100%{background:var(--track);border-color:var(--track-line);box-shadow:none}
+  37%,43%{background:var(--tint);border-color:#7EB8FF;box-shadow:0 0 0 1px rgba(126,184,255,.6),0 0 18px 4px rgba(80,190,255,.4)}
+}
+@keyframes hitStore{
+  0%,40%,50%,100%{background:var(--track);border-color:var(--track-line);box-shadow:none}
+  42%,48%{background:var(--tint);border-color:#7EB8FF;box-shadow:0 0 0 1px rgba(126,184,255,.6),0 0 18px 4px rgba(80,190,255,.4)}
+}
+@keyframes hitTransform{
+  0%,48%,64%,100%{background:var(--track);border-color:var(--track-line);box-shadow:none}
+  50%,62%{background:var(--tint);border-color:#7EB8FF;box-shadow:0 0 0 1px rgba(126,184,255,.6),0 0 18px 4px rgba(80,190,255,.4)}
+}
+@keyframes hitRetrieve{
+  0%,63%,71%,100%{background:var(--track);border-color:var(--track-line);box-shadow:none}
+  65%,70%{background:var(--tint);border-color:#7EB8FF;box-shadow:0 0 0 1px rgba(126,184,255,.6),0 0 18px 4px rgba(80,190,255,.4)}
+}
+@keyframes hitLlm{
+  0%,67%,75%,100%{background:var(--track);border-color:var(--track-line);box-shadow:none}
+  69%,74%{background:var(--tint);border-color:#7EB8FF;box-shadow:0 0 0 1px rgba(126,184,255,.6),0 0 18px 4px rgba(80,190,255,.4)}
+}
+@keyframes hitGuard{
+  0%,71%,80%,100%{background:var(--track);border-color:var(--track-line);box-shadow:none}
+  73%,78%{background:var(--tint);border-color:#7EB8FF;box-shadow:0 0 0 1px rgba(126,184,255,.6),0 0 18px 4px rgba(80,190,255,.4)}
+}
+@keyframes guardCheck{
+  0%,72%{opacity:0}
+  74%,79%{opacity:1}
+  83%,100%{opacity:0}
+}
+@keyframes qDraw{
+  0%,50%{stroke:var(--track-line);stroke-dashoffset:1;opacity:.7;filter:none}
+  54%,62%{stroke:var(--hot);stroke-dashoffset:0;opacity:1;filter:drop-shadow(0 0 5px var(--hot-glow))}
+  70%,100%{stroke:var(--track-line);stroke-dashoffset:0;opacity:.7;filter:none}
+}
+@keyframes qLab{
+  0%,50%,70%,100%{color:var(--muted)}
+  54%,64%{color:var(--accent)}
+}
+@keyframes evalsPulse{
+  0%,80%{color:var(--muted);border-color:var(--track-line);opacity:1;filter:none}
+  83%,96%{color:var(--accent);border-color:#7EB8FF;filter:drop-shadow(0 0 6px var(--hot-glow))}
+  100%{color:var(--muted);border-color:var(--track-line);opacity:1;filter:none}
+}
+@keyframes ansBox{
+  0%,73%{background:var(--track);border-color:var(--track-line);box-shadow:none}
+  76%{background:var(--tint);border-color:#7EB8FF;box-shadow:0 0 0 1px rgba(126,184,255,.7),0 0 28px 7px rgba(80,190,255,.5)}
+  84%,100%{background:var(--tint);border-color:#3d5f8a;box-shadow:none}
+}
+@keyframes ansTx{
+  0%,73%{color:var(--text)}
+  76%,100%{color:var(--accent)}
+}
+@keyframes ansChip{
+  0%,74%{opacity:0}
+  78%,100%{opacity:1}
+}
+@media (prefers-reduced-motion:reduce), print{
+  .hero-funnel .hot-path,
+.hero-funnel .dchip,
+.hero-funnel .cchip,
+.hero-funnel .qchip,
+.hero-funnel .g-check{animation:none!important;opacity:0!important;display:none!important}
+  .hero-funnel .n-answer .node-box{background:var(--tint)!important;border-color:#3d5f8a!important;box-shadow:none!important}
+  .hero-funnel .n-answer .node-box span{color:var(--accent)!important}
+  .hero-funnel .n-answer .ans-chip,
+.hero-funnel .m-answer .ans-chip{display:flex!important;opacity:1!important;animation:none!important}
+  .hero-funnel .m-answer{background:var(--tint)!important;border-color:#3d5f8a!important;box-shadow:none!important}
+  .hero-funnel .m-answer h3{color:var(--accent)!important}
+  .hero-funnel .src-line{animation:none!important;stroke:var(--track-line)!important}
+  .hero-funnel .funnel-stroke,
+.hero-funnel .ev-up,
+.hero-funnel .ev-h,
+.hero-funnel .ev-in,
+.hero-funnel .e-lab,
+.hero-funnel .q-arrow path,
+.hero-funnel .q-lab,
+.hero-funnel .n-ingest .node-box,
+.hero-funnel .n-store .node-box,
+.hero-funnel .n-transform .node-box,
+.hero-funnel .n-retrieve .node-box,
+.hero-funnel .n-llm .node-box,
+.hero-funnel .n-guard .node-box{animation:none!important;filter:none!important}
+}
+@media (max-width:1100px){
+  .hero-funnel .hero-grid{grid-template-columns:minmax(240px,.7fr) minmax(0,1.3fr);gap:16px 20px}
+  .hero-funnel h1{font-size:clamp(36px,5vw,52px)}
+  .hero-funnel .flow-desk{grid-template-columns:124px minmax(90px,.48fr) minmax(340px,1.7fr)}
+  .hero-funnel .src-lab{font-size:12.5px}
+  .hero-funnel .node-box span{font-size:13px}
+  .hero-funnel .chain{--chain-gap:10px;padding-left:12px}
+}
+@media (max-width:760px){
+.hero-funnel{--gut:20px}
+  .hero-funnel .hero-grid{display:block;padding-top:16px;padding-bottom:16px;min-height:0}
+  .hero-funnel .hero-copy{max-width:none}
+  .hero-funnel h1{font-size:34px}
+  .hero-funnel .hero-grid .role{margin-top:6px;font-size:18px}
+  .hero-funnel .tagline{margin-top:8px;font-size:18px;line-height:1.35}
+  .hero-funnel .summary{margin-top:6px}
+  .hero-funnel .actions{margin-top:12px}
+  .hero-funnel .loc{margin-top:8px}
+  .hero-funnel .hero-flow{margin-top:12px}
+  .hero-funnel .flow-desk{display:none}
+  .hero-funnel .flow-m{display:block}
+  .hero-funnel .sample{text-align:left;margin-bottom:6px}
+  .hero-funnel .m-diag{position:relative;width:100%;height:200px;margin:0 0 6px}
+  .hero-funnel .m-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;color:var(--muted)}
+  .hero-funnel .msources{position:absolute;left:0;right:0;top:0;height:52%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);column-gap:28px;z-index:2;pointer-events:none}
+  .hero-funnel .msrc{display:flex;align-items:center;gap:6px;min-width:0;color:var(--muted)}
+  .hero-funnel .msrc .ic{flex:none;color:var(--muted)}
+  .hero-funnel .msrc .src-lab{font:500 14px/1.2 var(--head);color:var(--text);white-space:nowrap}
+  .hero-funnel .msrc .dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--track-line);box-shadow:0 0 0 2px var(--ground)}
+  .hero-funnel .msrc.l{justify-content:flex-end}
+  .hero-funnel .msrc.l .dot{margin-left:8px}
+  .hero-funnel .msrc.r{justify-content:flex-start}
+  .hero-funnel .msrc.r .dot{order:-1;margin-right:8px}
+  .hero-funnel .mblock{margin:0 0 6px;padding:8px 12px;border:1px solid var(--track-line);background:var(--track);border-radius:2px}
+  .hero-funnel .mblock h3{font:500 16px/1.2 var(--head);color:var(--text)}
+  .hero-funnel .mblock p{margin:4px 0 0;font:400 14px/1.35 var(--body);color:var(--muted)}
+  .hero-funnel .m-answer{background:var(--track)}
+  .hero-funnel .m-answer h3{color:var(--text)}
+  .hero-funnel .m-motion{position:absolute;inset:0;z-index:3;pointer-events:none}
+  .hero-funnel .m-motion .dchip,
+.hero-funnel .m-motion .cchip{font-size:11px;padding:2px 5px}
+  .hero-funnel .m-answer .ans-chip{display:flex;flex-direction:column;gap:1px;margin:4px 0 0;font:400 13px/1.3 var(--mono);color:var(--accent);opacity:0}
+  .hero-funnel .m-answer .ans-q{display:block;color:var(--muted);font-size:12px;white-space:normal}
+  .hero-funnel .m-answer .ans-a,
+.hero-funnel .m-answer .ans-n{white-space:normal}
+  html.is-static .hero-funnel .m-answer,
+.hero-funnel.is-end .m-answer{background:var(--tint);border-color:#3d5f8a}
+  html.is-static .hero-funnel .m-answer h3,
+.hero-funnel.is-end .m-answer h3{color:var(--accent)}
+  html.is-static .hero-funnel .m-answer .ans-chip,
+.hero-funnel.is-end .m-answer .ans-chip{opacity:1}
+  .hero-funnel .c-links .k{display:block;margin-bottom:2px}
+}
+@media screen and (prefers-reduced-motion:no-preference) and (max-width:760px){
+  html:not(.is-static) .hero-funnel .m-answer{animation:ansBox var(--loop) infinite both}
+  html:not(.is-static) .hero-funnel .m-answer h3{animation:ansTx var(--loop) infinite both}
+  html:not(.is-static) .hero-funnel .m-answer .ans-chip{display:flex;animation:ansChip var(--loop) infinite both}
+  html:not(.is-static) .hero-funnel .m-data{animation:hitData var(--loop) infinite both}
+  html:not(.is-static) .hero-funnel .m-ai{animation:hitAi var(--loop) infinite both}
+}
+@keyframes hitData{
+  0%,36%,64%,100%{background:var(--track);border-color:var(--track-line);box-shadow:none}
+  38%,62%{background:var(--tint);border-color:#7EB8FF;box-shadow:0 0 0 1px rgba(126,184,255,.55),0 0 16px 4px rgba(80,190,255,.35)}
+}
+@keyframes hitAi{
+  0%,63%,78%,100%{background:var(--track);border-color:var(--track-line);box-shadow:none}
+  65%,76%{background:var(--tint);border-color:#7EB8FF;box-shadow:0 0 0 1px rgba(126,184,255,.55),0 0 16px 4px rgba(80,190,255,.35)}
+}
+.hero-funnel .node-box{position:relative}
+.hero-funnel .n-ingest .node-box::after,
+.hero-funnel .n-store .node-box::after,
+.hero-funnel .n-retrieve .node-box::after,
+.hero-funnel .n-llm .node-box::after,
+.hero-funnel .n-guard .node-box::after{content:"";position:absolute;left:100%;top:50%;width:var(--chain-gap,14px);height:1.15px;background:var(--track-line);pointer-events:none}
+.hero-funnel .n-ingest .node-box::before{content:"";position:absolute;right:100%;top:50%;width:16px;height:1.15px;background:var(--track-line);pointer-events:none}
