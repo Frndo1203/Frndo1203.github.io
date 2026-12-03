@@ -16,7 +16,7 @@
 /* Header on the hero sheet: same ground, 68px bar + 1px rule, name only (no monogram). Spec "bar". */
 .site-header{background:var(--ground);color:var(--text);font:400 16px/1.6 var(--body);border-bottom:1px solid var(--line)}
 .site-header .wrap{height:auto;min-height:68px}
-.site-header .brand{display:inline-block;font:500 18px/1 var(--head);color:var(--text);text-decoration:none;line-height:1}
+.site-header .brand{display:inline-flex;align-items:center;min-height:44px;font:500 18px/1 var(--head);color:var(--text);text-decoration:none;line-height:1}
 .site-header .nav{gap:4px}
 .site-header .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:var(--muted);text-decoration:none;font:400 15px/1 var(--body)}
 .site-header .nav a:hover{color:var(--text)}
