@@ -120,64 +120,8 @@ a:focus-visible, button:focus-visible {
 /* work */
 
 /* projects */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--s3);
-}
-.card {
-  display: flex;
-  flex-direction: column;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: var(--s3);
-}
-.card h3 { font-size: 24px; line-height: 1.25; font-weight: 600; }
-.card .desc { margin-top: var(--s1); min-height: 51px; }
-.diagram { margin: var(--s3) 0; flex: 1; display: flex; flex-direction: column; justify-content: center; }
-.diagram svg { width: 100%; height: auto; }
-.diagram .tall { margin: 0 auto; }
-.diagram .tall { display: none; }
-.card .stack { color: var(--muted); font-size: 15px; margin-bottom: var(--s2); }
-.card .stack b { color: var(--text); font-weight: 600; margin-right: 8px; }
-.card .foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--s2);
-  margin-top: auto;
-  padding-top: var(--s2);
-  border-top: 1px solid var(--line);
-  font-size: 15px;
-}
-.card .status { color: var(--text); }
-.card .status span { color: var(--muted); margin-right: 8px; }
-.card .links a { text-underline-offset: 4px; text-decoration-color: var(--outline); }
-.card .links a:hover { text-decoration-color: var(--text); }
-.card .links .none { color: var(--muted); }
-.card.slot {
-  background: transparent;
-  border: 1px dashed var(--outline);
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  min-height: 280px;
-  color: var(--muted);
-}
-.card.slot h3 { color: var(--text); }
-.card.slot p { margin-top: var(--s1); font-size: 15px; }
 
 /* diagram svg */
-.d-node rect { fill: var(--raised); stroke: var(--line); stroke-width: 1.5; }
-.d-node.hl rect { stroke: var(--accent); }
-.d-name { font: 600 12px var(--font); fill: var(--text); }
-.d-role { font: 400 11.5px var(--font); fill: var(--muted); }
-.d-icon { fill: var(--text); }
-.d-edge { fill: none; stroke: var(--edge); stroke-width: 1.5; stroke-dasharray: 4 4; }
-.d-edge.hl { stroke: var(--accent); }
-.d-arrow { fill: var(--edge); }
-.d-arrow.hl { fill: var(--accent); }
 
 /* about */
 .about {
@@ -256,8 +200,6 @@ a:focus-visible, button:focus-visible {
   /* timeline: line draws with scroll, markers fill as it passes */
 
   /* diagrams: dashes flow, packets run via SMIL, both paused while the card is off screen */
-  .d-edge { animation: flow 2s linear infinite; }
-  .card:not(.live) .d-edge { animation-play-state: paused; }
 
   /* hover states */
   .nav a { transition: color var(--t-micro) var(--ease); }
@@ -267,16 +209,10 @@ a:focus-visible, button:focus-visible {
                 visibility var(--t-micro) var(--ease);
   }
 }
-.card:not(.slot):hover { border-color: var(--outline); }
 .earlier-group a:hover { text-decoration-color: var(--text); }
-.d-packet { fill: var(--muted); }
-.d-packet.hl { fill: var(--accent); }
 
 
 /* narrow desktop */
-@media (max-width: 1100px) {
-  .grid { grid-template-columns: 1fr; }
-}
 
 /* mobile */
 @media (max-width: 760px) {
@@ -318,12 +254,6 @@ a:focus-visible, button:focus-visible {
   .section { padding: 72px 0; }
   .section h2 { font-size: 32px; margin-bottom: var(--s4); }
 
-  .card { padding: var(--s2); }
-  .card .desc { min-height: 0; }
-  .diagram .wide { display: none; }
-  .diagram .tall { display: block; }
-  .card .foot { flex-direction: column; gap: 4px; }
-
   .about { display: block; }
   .about .left p { font-size: 18px; max-width: none; margin-bottom: var(--s4); }
   .links-list li { grid-template-columns: 1fr; gap: 2px; }
@@ -331,23 +261,6 @@ a:focus-visible, button:focus-visible {
 }
 
 /* Desktop: one project per row, text left and diagram right, so diagrams read at full size */
-@media (min-width: 1101px) {
-  .grid { grid-template-columns: 1fr; gap: var(--s3); }
-  .card:not(.slot) {
-    display: grid;
-    grid-template-columns: 5fr 7fr;
-    grid-template-rows: auto auto 1fr auto;
-    column-gap: var(--s3);
-    padding: var(--s4);
-  }
-  .card:not(.slot) > h3, .card:not(.slot) > .desc, .card:not(.slot) > .stack, .card:not(.slot) > .foot { grid-column: 1; }
-  .card:not(.slot) > .stack { align-self: end; margin-top: var(--s3); }
-  .card:not(.slot) > .diagram { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
-  .card .desc { min-height: 0; font-size: 18px; }
-  .card.slot { min-height: 160px; }
-}
-.d-name { font-size: 13px; }
-.d-role { font-size: 12px; }
 
 /* earlier work: compact grouped list under the featured projects */
 .earlier { margin-top: var(--s6); }
@@ -374,11 +287,10 @@ a:focus-visible, button:focus-visible {
 @media print {
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   html, body { font-size: 11px; line-height: 1.4; background: var(--ground); color: var(--text); }
-  .reveal, .rv, .d-edge, .site-header .nav {
+  .reveal, .rv, .site-header .nav {
     animation: none !important; transition: none !important;
   }
   .reveal, .rv { opacity: 1 !important; transform: none !important; }
-  .d-packet { display: none !important; }
 
   :root { --gutter: 16px; }
   .wrap { padding: 0 12px; max-width: none; }
@@ -402,31 +314,6 @@ a:focus-visible, button:focus-visible {
 
   .section { padding: 16px 0 !important; }
   .section h2 { font-size: 18px !important; margin-bottom: 12px !important; }
-
-  .grid {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 10px !important;
-  }
-  .card { padding: 10px !important; }
-  .card:not(.slot) {
-    display: flex !important;
-    flex-direction: column !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-  .card:not(.slot) > h3,
-  .card:not(.slot) > .desc,
-  .card:not(.slot) > .stack,
-  .card:not(.slot) > .foot,
-  .card:not(.slot) > .diagram { grid-column: auto !important; grid-row: auto !important; }
-  .card h3 { font-size: 14px !important; }
-  .card .desc { font-size: 11px !important; min-height: 0 !important; }
-  .diagram { margin: 8px 0 !important; }
-  .diagram .wide { display: block !important; }
-  .diagram .tall { display: none !important; }
-  .card .stack { font-size: 10px; margin-bottom: 6px; margin-top: 0 !important; }
-  .card .foot { font-size: 10px; padding-top: 6px; flex-direction: row !important; }
 
   .earlier { margin-top: 12px; break-inside: avoid; page-break-inside: avoid; }
   .earlier-title { font-size: 14px !important; margin-bottom: 8px !important; break-after: avoid; page-break-after: avoid; }

@@ -173,24 +173,25 @@ const workSection = `<section class="work wrap" id="work" aria-labelledby="work-
 </section>`;
 
 
-const cards = D.projects.map((pr, i) => {
-  const links = pr.links.length
-    ? pr.links.map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join(" ")
-    : `<span class="none">${esc(pr.noLink || "")}</span>`;
-  const wide = diagram(pr.diagram, false, "s" + i + "w");
-  const tall = diagram(pr.diagram, true, "s" + i + "t");
-  return `<article class="card">
-      <h3>${esc(pr.name)}</h3>
-      <p class="desc">${esc(pr.description)}</p>
-      <div class="diagram">${wide}${tall}</div>
-      <p class="stack"><b>Stack</b> ${esc(pr.stack)}</p>
-      <div class="foot"><p class="status"><span>Status</span> ${esc(pr.status)}</p><p class="links">${links}</p></div>
-    </article>`;
+/* Project cards: copy from content.js, diagrams frozen from the spec (scripts/page/diagram-*.html). */
+const fragment = (name) => fs.readFileSync(path.join(root, "scripts/page", name), "utf8").replace(/\n$/, "");
+const icons = fragment("icons.html");
+const cards = D.projects.map((pr) => {
+  const slug = pr.name.toLowerCase().split("-")[0];
+  const link = pr.links.length
+    ? `<p class="plink">${pr.links.map((l) => `<a href="${esc(l.href)}">${escq(l.label)}</a>`).join(" ")}</p>`
+    : `<p class="plink pmuted">${escq(pr.noLink || "")}</p>`;
+  return `<article class="pcard" id="project-${slug}" aria-labelledby="ph-${slug}">
+<div class="pmeta">
+<h3 id="ph-${slug}">${escq(pr.name)}</h3>
+<p class="pstatus">${escq(pr.status)}</p>
+<p class="pdesc">${escq(pr.description)}</p>
+<p class="pstack">${escq(pr.stack)}</p>
+${link}
+</div>
+${fragment(`diagram-${slug}.html`)}
+</article>`;
 }).join("\n");
-
-const slot = D.nextSlot
-  ? `<div class="card slot"><h3>${esc(D.nextSlot.label)}</h3><p>${esc(D.nextSlot.hint)}</p></div>`
-  : "";
 
 const earlier = (D.earlier && D.earlier.length)
   ? `<h3 class="earlier-title">Earlier work</h3><div class="earlier-groups">${
@@ -252,6 +253,7 @@ const html = `<!doctype html>
     <button class="menu-btn" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><i aria-hidden="true"></i>Menu</button>
   </div>
 </header>
+${icons}
 
 <main id="top">
   <section class="hero hero-funnel" aria-labelledby="hero-title">
@@ -265,13 +267,13 @@ ${heroFlow}
 
 ${workSection}
 
-  <section class="section" id="projects" aria-labelledby="projects-title">
-    <div class="wrap">
-      <h2 id="projects-title">Projects</h2>
-      <div class="grid" id="grid">${wrap(cards + slot)}</div>
-      <div class="earlier" id="earlier">${wrap(earlier)}</div>
-    </div>
-  </section>
+<section class="projects wrap" id="projects" aria-labelledby="projects-title">
+<h2 id="projects-title">Projects</h2>
+<div class="pgrid">${cards}
+</div>
+
+<div class="earlier" id="earlier">${wrap(earlier)}</div>
+</section>
 
   <section class="section" id="about" aria-labelledby="about-title">
     <div class="wrap">
@@ -296,6 +298,7 @@ ${workSection}
 <script src="js/content.js"></script>
 <script src="js/site.js"></script>
 <script src="js/hero-funil.js"></script>
+<script src="js/project-diagrams.js"></script>
 </body>
 </html>
 `;
