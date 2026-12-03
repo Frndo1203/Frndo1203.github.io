@@ -124,27 +124,6 @@ a:focus-visible, button:focus-visible {
 /* diagram svg */
 
 /* about */
-.about {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  column-gap: var(--gutter);
-}
-.about .left { grid-column: 1 / span 6; }
-.about .left p { font-size: 20px; line-height: 1.55; max-width: 36ch; }
-.about .right { grid-column: 8 / span 5; }
-.facts > div { padding: var(--s2) 0; border-top: 1px solid var(--line); }
-.facts > div:first-child { border-top: 0; padding-top: 0; }
-.facts dt { color: var(--muted); font-size: 15px; margin-bottom: 4px; }
-.facts dd { font-size: 16px; }
-.facts dd + dd { margin-top: 4px; }
-.skills { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: 4px; }
-.skills li {
-  padding: 4px 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  font-size: 15px;
-  line-height: 1.5;
-}
 
 /* contact */
 .contact h2 { margin-bottom: var(--s2); }
@@ -252,9 +231,6 @@ a:focus-visible, button:focus-visible {
 
   .section { padding: 72px 0; }
   .section h2 { font-size: 32px; margin-bottom: var(--s4); }
-
-  .about { display: block; }
-  .about .left p { font-size: 18px; max-width: none; margin-bottom: var(--s4); }
   .links-list li { grid-template-columns: 1fr; gap: 2px; }
   .contact .invite { font-size: 19px; }
 }
@@ -301,12 +277,6 @@ a:focus-visible, button:focus-visible {
 
   .section { padding: 16px 0 !important; }
   .section h2 { font-size: 18px !important; margin-bottom: 12px !important; }
-
-  .about { display: grid !important; grid-template-columns: 1fr 1fr !important; column-gap: 16px !important; }
-  .about .left p { font-size: 12px !important; max-width: none !important; margin-bottom: 0 !important; }
-  .facts dt, .facts dd { font-size: 10px !important; }
-  .facts > div { padding: 6px 0; }
-  .skills li { font-size: 10px; padding: 2px 8px; }
 
   .contact h2 { margin-bottom: 6px !important; }
   .contact .invite { font-size: 13px !important; margin-bottom: 8px !important; }

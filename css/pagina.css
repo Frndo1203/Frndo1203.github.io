@@ -1,5 +1,5 @@
 /* Below the hero: direction C sheet. Rules ported as-is from the frozen spec
-   (design-pessoal/marca-pessoal-v2/final/pagina-completa-v2.html), in spec order. Sections: base, work, projects, earlier. */
+   (design-pessoal/marca-pessoal-v2/final/pagina-completa-v2.html), in spec order. Sections: base, work, projects, earlier, about. */
 .skip{position:absolute;left:12px;top:-60px;background:var(--text);color:var(--ground);padding:10px 14px;border-radius:2px;z-index:10;text-decoration:none}
 .skip:focus{top:12px}
 .wrap{max-width:1344px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
@@ -30,6 +30,7 @@ h3{margin:0;font:500 20px/1.25 var(--head)}
 .work{padding-bottom:112px}
 .projects,.about{padding-top:112px;padding-bottom:112px}
 .projects{border-top:1px solid var(--line)}
+.about{border-top:1px solid var(--line)}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px}
 .pcard{margin:0;padding:22px 22px 18px;background:var(--surface);border:1px solid var(--line);border-radius:2px;min-width:0}
 .pcard h3{margin:0}
@@ -63,6 +64,14 @@ html.is-static .pedge,html:not(.js) .pedge{stroke:var(--track-line)}
 .egroups li{margin:0 0 10px;font:400 13px/1.45 var(--body);color:var(--muted)}
 .egroups li strong{display:block;font:500 13px/1.3 var(--head);color:var(--text)}
 .egroups li .eyear{font:400 12px/1.3 var(--mono);color:var(--muted);font-weight:400}
+.about-body{display:grid;grid-template-columns:7fr 5fr;gap:48px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.about-p{margin:0;font:400 18px/1.55 var(--body);max-width:42ch;color:var(--text)}
+.facts{margin:0;display:flex;flex-direction:column;gap:0}
+.facts div{padding:14px 0;border-bottom:1px solid var(--line)}
+.facts div:first-child{padding-top:0}
+.facts dt{margin:0 0 4px;font:400 12px/1 var(--mono);color:var(--muted)}
+.facts dd{margin:0;font:400 15px/1.5 var(--body);color:var(--text)}
+.facts dd + dd{margin-top:4px}
 @media (max-width:760px){
   .work,.projects,.about{padding-top:72px;padding-bottom:72px}
   .pgrid{grid-template-columns:1fr;gap:20px;margin-top:28px}
@@ -70,6 +79,8 @@ html.is-static .pedge,html:not(.js) .pedge{stroke:var(--track-line)}
   .pdiag-svg.is-mob{display:block}
   .earlier{margin-top:40px}
   .egroups{grid-template-columns:1fr;gap:24px}
+  .about-body{display:block;gap:0}
+  .about-p{margin-bottom:28px}
 }
 @media print, (prefers-reduced-motion:reduce){
   .pnode.is-on .pbox, .pnode.is-hl .pbox{filter:none}

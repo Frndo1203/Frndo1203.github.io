@@ -206,14 +206,21 @@ ${g.repos.map((r) => `<li><strong>${escq(r.name)} <span class="eyear">${escq(r.y
 </div>
 </div>`;
 
-const about = `
-    <div class="left"><p>${esc(A.paragraph)}</p></div>
-    <div class="right"><dl class="facts">
-    <div><dt>Experience</dt><dd>${esc(A.experience)}</dd></div>
-    <div><dt>Education</dt><dd>${esc(A.education)}</dd></div>
-    <div><dt>Certifications</dt>${A.certifications.map((c) => `<dd>${esc(c)}</dd>`).join("")}</div>
-    <div><dt>Skills</dt><dd><ul class="skills">${A.skills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></dd></div>
-    </dl></div>`;
+const aboutSection = `<section class="about wrap" id="about" aria-labelledby="about-title">
+<h2 id="about-title">About</h2>
+<div class="about-body">
+<p class="about-p">${escq(A.paragraph)}</p>
+<dl class="facts">
+<div><dt>Experience</dt><dd>${escq(A.experience)}</dd></div>
+<div><dt>Education</dt><dd>${escq(A.education)}</dd></div>
+<div>
+<dt>Certifications</dt>
+${A.certifications.map((c) => `<dd>${escq(c)}</dd>`).join("\n")}
+</div>
+<div><dt>Skills</dt><dd>${A.skills.map(escq).join(", ")}</dd></div>
+</dl>
+</div>
+</section>`;
 
 const contactLinks = C.links.map((l) =>
   `<li><span class="k">${esc(l.label)}</span><a href="${esc(l.href)}">${esc(l.text)}</a></li>`
@@ -276,13 +283,7 @@ ${earlier}
 
 </section>
 
-  <section class="section" id="about" aria-labelledby="about-title">
-    <div class="wrap">
-      <h2 id="about-title">About</h2>
-      <div class="about" id="about-body">${wrap(about)}</div>
-    </div>
-  </section>
-
+${aboutSection}
   <section class="section contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <h2 id="contact-title">Contact</h2>
