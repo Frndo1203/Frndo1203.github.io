@@ -24,6 +24,8 @@ if (!D || !ICONS) {
   process.exit(1);
 }
 
+const escq = (s) => esc(s).replace(/'/g, "&#x27;");
+
 const esc = (s) =>
   String(s)
     .replace(/&/g, "&amp;")
@@ -158,18 +160,18 @@ const heroCopy = `
 // Hero diagram: static markup frozen from the design spec (scripts/hero-funnel.html).
 const heroFlow = fs.readFileSync(path.join(root, "scripts/hero-funnel.html"), "utf8").trimEnd();
 
-const timeline = D.work.map((w) => {
-  const role = esc(w.role) + (w.meta ? ", " + esc(w.meta) : "");
-  const body = w.bullets && w.bullets.length
-    ? `<ul class="bullets">${w.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`
-    : `<p class="line">${esc(w.line)}</p>`;
-  return `<li class="entry"><div class="dates">${esc(w.dates)}</div><div>
-      <h3>${esc(w.company)}</h3>
-      <p class="role">${role}</p>
-      ${body}</div></li>`;
+const workEntries = D.work.map((w) => {
+  const role = escq(w.role) + (w.meta ? ", " + escq(w.meta) : "");
+  const bul = (w.bullets || []).map((b) => `<li>${escq(b)}</li>`).join("");
+  return `<li class="entry"><p class="dates">${escq(w.dates)}</p><div class="who"><h3>${escq(w.company)}</h3><p class="role">${role}</p></div><ul class="bul">${bul}</ul></li>`;
 }).join("");
 
-const cvLink = `<a href="${esc(p.cvLink)}">Full CV</a>`;
+const workSection = `<section class="work wrap" id="work" aria-labelledby="work-title">
+<h2 id="work-title">Work</h2>
+<ol class="tl">${workEntries}</ol>
+<p class="cv"><a class="btn btn-s" href="${esc(p.cvLink)}">Full CV</a></p>
+</section>`;
+
 
 const cards = D.projects.map((pr, i) => {
   const links = pr.links.length
@@ -239,6 +241,7 @@ const html = `<!doctype html>
 <script>(function(d){d.classList.add("js");if(/[?&]static=1/.test(location.search))d.classList.add("is-static")})(document.documentElement)</script>
 <link rel="stylesheet" href="css/portfolio.css">
 <link rel="stylesheet" href="css/hero-funil.css">
+<link rel="stylesheet" href="css/pagina.css">
 </head>
 <body>
 
@@ -260,13 +263,7 @@ ${heroFlow}
     </div>
   </section>
 
-  <section class="section" id="work" aria-labelledby="work-title">
-    <div class="wrap">
-      <h2 id="work-title">Work</h2>
-      <ul class="timeline" id="timeline">${wrap(timeline)}</ul>
-      <p class="cv-link" id="cv-link">${wrap(cvLink)}</p>
-    </div>
-  </section>
+${workSection}
 
   <section class="section" id="projects" aria-labelledby="projects-title">
     <div class="wrap">

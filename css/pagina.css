@@ -1,0 +1,33 @@
+/* Below the hero: direction C sheet. Rules ported as-is from the frozen spec
+   (design-pessoal/marca-pessoal-v2/final/pagina-completa-v2.html), in spec order. Sections: base, work. */
+.skip{position:absolute;left:12px;top:-60px;background:var(--text);color:var(--ground);padding:10px 14px;border-radius:2px;z-index:10;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{max-width:1344px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:2px;font:500 15px/1 var(--head);text-decoration:none;border:1px solid transparent;transition:background-color .15s,border-color .15s}
+.btn-s{border-color:var(--strong);color:var(--text)}
+.btn-s:hover{border-color:var(--text)}
+h2{margin:0;font:500 32px/1.1 var(--head)}
+.work{padding-top:112px}
+.tl{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line)}
+.entry{display:grid;grid-template-columns:repeat(5,1fr);padding:28px 0;border-bottom:1px solid var(--line)}
+.dates{margin:3px 0 0;font:400 12px/1.6 var(--mono);color:var(--muted);padding-right:16px}
+.who{grid-column:2/3;padding-right:20px}
+h3{margin:0;font:500 20px/1.25 var(--head)}
+.who .role{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.bul{grid-column:3/6;margin:0;padding:0 0 0 18px;max-width:64ch;color:var(--text)}
+.bul li{margin:0 0 12px;padding-left:4px}
+.bul li:last-child{margin-bottom:0}
+.bul li::marker{color:var(--muted)}
+.cv{margin:36px 0 0}
+@media (max-width:760px){
+  :root{--gut:20px}
+  .entry{display:block;padding:24px 0}
+  .dates{margin:0 0 8px;padding:0}
+  .who{padding:0}
+  .bul{margin-top:16px;padding-left:18px}
+  h2{font-size:28px}
+}
+.work{padding-bottom:112px}
+@media (max-width:760px){
+  .work,.projects,.about{padding-top:72px;padding-bottom:72px}
+}

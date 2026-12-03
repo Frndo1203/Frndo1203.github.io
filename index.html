@@ -13,6 +13,7 @@
 <script>(function(d){d.classList.add("js");if(/[?&]static=1/.test(location.search))d.classList.add("is-static")})(document.documentElement)</script>
 <link rel="stylesheet" href="css/portfolio.css">
 <link rel="stylesheet" href="css/hero-funil.css">
+<link rel="stylesheet" href="css/pagina.css">
 </head>
 <body>
 
@@ -138,38 +139,11 @@
     </div>
   </section>
 
-  <section class="section" id="work" aria-labelledby="work-title">
-    <div class="wrap">
-      <h2 id="work-title">Work</h2>
-      <ul class="timeline" id="timeline">
-<li class="entry"><div class="dates">May 2025 to July 2026</div><div>
-      <h3>RHEI</h3>
-      <p class="role">Data Engineer, contractor, remote, Canada</p>
-      <ul class="bullets"><li>Was the first data engineer on the social-media analytics platform behind Made, RHEI's AI product for content creators. Built it end to end: ingestion, lakehouse, streaming and AI enrichment.</li><li>Built real-time ingestion from AWS (ECS, Celery, SQS, SNS) into Databricks with Autoloader, PySpark and Delta Lake, which turned raw YouTube and TikTok activity into analytics-ready data.</li><li>Moved real-time LLM enrichment to Databricks ai_query Model Serving with response caching, which lowered OpenAI inference costs and removed a recurring cost-spike risk.</li></ul></div></li><li class="entry"><div class="dates">May 2024 to May 2025</div><div>
-      <h3>Wiley</h3>
-      <p class="role">Senior Data Engineer, contractor, remote, United States</p>
-      <ul class="bullets"><li>Led the migration from Snowflake to a Trino and dbt lakehouse, which cut annual infrastructure costs by tens of thousands of dollars.</li><li>Built an ingestion engine (Spark, Airflow, Airbyte, Kubernetes) that cut onboarding time for new data sources by 80%.</li><li>Deployed OpenMetadata on Kubernetes with automated lineage and quality profiling, which saved about $300k a year in storage and pipeline costs.</li></ul></div></li><li class="entry"><div class="dates">Sept 2023 to May 2024</div><div>
-      <h3>Pluxee / Sodexo BRS</h3>
-      <p class="role">Data Engineer</p>
-      <ul class="bullets"><li>Led the cloud migration from AWS S3 to Azure (ADLS, Synapse), with Data Factory pipelines and CI/CD in Azure DevOps, which reduced storage costs by 25%.</li><li>Moved two financial dashboards from Tableau to Synapse and Power BI, with data marts that made queries 40% faster.</li><li>Worked with finance and operations to turn reporting requirements into dimensional models.</li></ul></div></li><li class="entry"><div class="dates">June 2022 to Sept 2023</div><div>
-      <h3>XP Inc.</h3>
-      <p class="role">Data Engineer</p>
-      <ul class="bullets"><li>As the team's only data engineer, delivered the data marts and pipelines that 20+ business units used for operational decisions.</li><li>Designed star-schema data marts in Databricks SQL for self-service analytics across sales, operations and leadership.</li><li>Cut processing time by 25% with Spark partitioning and incremental loads.</li></ul></div></li><li class="entry"><div class="dates">Dec 2021 to June 2022</div><div>
-      <h3>Vale</h3>
-      <p class="role">Data Engineer, via DTI (consulting)</p>
-      <ul class="bullets"><li>Implemented an Azure streaming architecture (IoT Hub, Event Hub, Stream Analytics, Databricks) for real-time environmental monitoring.</li><li>Designed the curated Delta Lake layer and the Power BI dashboards on top of it. This cut the delay between an out-of-range reading and its appearance in reports from hours to minutes.</li></ul></div></li><li class="entry"><div class="dates">Apr 2021 to Dec 2021</div><div>
-      <h3>Serasa Experian</h3>
-      <p class="role">Junior Data Engineer, via DTI (consulting)</p>
-      <ul class="bullets"><li>Built end-to-end pipelines for the Black Friday dashboards that handled burst volumes during Brazil's largest e-commerce events.</li><li>Built validation steps that reconciled dashboard figures against source systems while the event was live.</li></ul></div></li><li class="entry"><div class="dates">Feb 2020 to Apr 2021</div><div>
-      <h3>AutoTech, junior enterprise</h3>
-      <p class="role">Data Engineer, Mechatronics Engineering, IFCE</p>
-      <ul class="bullets"><li>Co-founded the company and led data engineering, covering data modeling and data visualization with Power BI, Python and SQL.</li><li>Built data solutions for construction companies that improved operational efficiency by 15% per building. Trained team members in Power BI and sold analytics dashboards to small businesses.</li></ul></div></li>
-    </ul>
-      <p class="cv-link" id="cv-link">
-<a href="cv/Fernando_Oliveira_CV.pdf">Full CV</a>
-    </p>
-    </div>
-  </section>
+<section class="work wrap" id="work" aria-labelledby="work-title">
+<h2 id="work-title">Work</h2>
+<ol class="tl"><li class="entry"><p class="dates">May 2025 to July 2026</p><div class="who"><h3>RHEI</h3><p class="role">Data Engineer, contractor, remote, Canada</p></div><ul class="bul"><li>Was the first data engineer on the social-media analytics platform behind Made, RHEI&#x27;s AI product for content creators. Built it end to end: ingestion, lakehouse, streaming and AI enrichment.</li><li>Built real-time ingestion from AWS (ECS, Celery, SQS, SNS) into Databricks with Autoloader, PySpark and Delta Lake, which turned raw YouTube and TikTok activity into analytics-ready data.</li><li>Moved real-time LLM enrichment to Databricks ai_query Model Serving with response caching, which lowered OpenAI inference costs and removed a recurring cost-spike risk.</li></ul></li><li class="entry"><p class="dates">May 2024 to May 2025</p><div class="who"><h3>Wiley</h3><p class="role">Senior Data Engineer, contractor, remote, United States</p></div><ul class="bul"><li>Led the migration from Snowflake to a Trino and dbt lakehouse, which cut annual infrastructure costs by tens of thousands of dollars.</li><li>Built an ingestion engine (Spark, Airflow, Airbyte, Kubernetes) that cut onboarding time for new data sources by 80%.</li><li>Deployed OpenMetadata on Kubernetes with automated lineage and quality profiling, which saved about $300k a year in storage and pipeline costs.</li></ul></li><li class="entry"><p class="dates">Sept 2023 to May 2024</p><div class="who"><h3>Pluxee / Sodexo BRS</h3><p class="role">Data Engineer</p></div><ul class="bul"><li>Led the cloud migration from AWS S3 to Azure (ADLS, Synapse), with Data Factory pipelines and CI/CD in Azure DevOps, which reduced storage costs by 25%.</li><li>Moved two financial dashboards from Tableau to Synapse and Power BI, with data marts that made queries 40% faster.</li><li>Worked with finance and operations to turn reporting requirements into dimensional models.</li></ul></li><li class="entry"><p class="dates">June 2022 to Sept 2023</p><div class="who"><h3>XP Inc.</h3><p class="role">Data Engineer</p></div><ul class="bul"><li>As the team&#x27;s only data engineer, delivered the data marts and pipelines that 20+ business units used for operational decisions.</li><li>Designed star-schema data marts in Databricks SQL for self-service analytics across sales, operations and leadership.</li><li>Cut processing time by 25% with Spark partitioning and incremental loads.</li></ul></li><li class="entry"><p class="dates">Dec 2021 to June 2022</p><div class="who"><h3>Vale</h3><p class="role">Data Engineer, via DTI (consulting)</p></div><ul class="bul"><li>Implemented an Azure streaming architecture (IoT Hub, Event Hub, Stream Analytics, Databricks) for real-time environmental monitoring.</li><li>Designed the curated Delta Lake layer and the Power BI dashboards on top of it. This cut the delay between an out-of-range reading and its appearance in reports from hours to minutes.</li></ul></li><li class="entry"><p class="dates">Apr 2021 to Dec 2021</p><div class="who"><h3>Serasa Experian</h3><p class="role">Junior Data Engineer, via DTI (consulting)</p></div><ul class="bul"><li>Built end-to-end pipelines for the Black Friday dashboards that handled burst volumes during Brazil&#x27;s largest e-commerce events.</li><li>Built validation steps that reconciled dashboard figures against source systems while the event was live.</li></ul></li><li class="entry"><p class="dates">Feb 2020 to Apr 2021</p><div class="who"><h3>AutoTech, junior enterprise</h3><p class="role">Data Engineer, Mechatronics Engineering, IFCE</p></div><ul class="bul"><li>Co-founded the company and led data engineering, covering data modeling and data visualization with Power BI, Python and SQL.</li><li>Built data solutions for construction companies that improved operational efficiency by 15% per building. Trained team members in Power BI and sold analytics dashboards to small businesses.</li></ul></li></ol>
+<p class="cv"><a class="btn btn-s" href="cv/Fernando_Oliveira_CV.pdf">Full CV</a></p>
+</section>
 
   <section class="section" id="projects" aria-labelledby="projects-title">
     <div class="wrap">
