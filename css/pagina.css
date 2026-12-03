@@ -123,6 +123,6 @@ html.is-static .pedge,html:not(.js) .pedge{stroke:var(--track-line)}
    keep a section title with the block that follows (Contact at minimum).
    No new print layout, no type or margin changes (T-009, Afrodite). */
 @media print{
-  .entry,.pcard,.egroups > div,.contact{break-inside:avoid;page-break-inside:avoid}
+  .entry,.pcard,.egroups > div,.about,.contact{break-inside:avoid;page-break-inside:avoid}
   .work > h2,.projects > h2,.about > h2,.contact > h2,.earlier > h3{break-after:avoid;page-break-after:avoid}
 }
