@@ -127,48 +127,48 @@
 .hero-funnel .ans-chip .ans-n{color:var(--accent);white-space:nowrap}
 .hero-funnel .ans-chip{font-size:10.5px}
 .hero-funnel .funnel-stroke{transform-box:fill-box;transform-origin:center}
-html.is-static .hero-funnel .n-answer .node-box,
+html:is(.is-static,:not(.js)) .hero-funnel .n-answer .node-box,
 .hero-funnel.is-end .n-answer .node-box{background:var(--tint);border-color:#3d5f8a}
-html.is-static .hero-funnel .n-answer .node-box span,
+html:is(.is-static,:not(.js)) .hero-funnel .n-answer .node-box span,
 .hero-funnel.is-end .n-answer .node-box span{color:var(--accent)}
-html.is-static .hero-funnel .n-answer .ans-chip,
+html:is(.is-static,:not(.js)) .hero-funnel .n-answer .ans-chip,
 .hero-funnel.is-end .n-answer .ans-chip{display:flex}
-html.is-static .hero-funnel .dchip,
-html.is-static .hero-funnel .cchip,
-html.is-static .hero-funnel .qchip,
-html.is-static .hero-funnel .g-check,
-html.is-static .hero-funnel .hot-path{display:none!important;opacity:0!important}
+html:is(.is-static,:not(.js)) .hero-funnel .dchip,
+html:is(.is-static,:not(.js)) .hero-funnel .cchip,
+html:is(.is-static,:not(.js)) .hero-funnel .qchip,
+html:is(.is-static,:not(.js)) .hero-funnel .g-check,
+html:is(.is-static,:not(.js)) .hero-funnel .hot-path{display:none!important;opacity:0!important}
 @media screen and (prefers-reduced-motion:no-preference){
-  html:not(.is-static) .hero-funnel .hot-path{animation:drawHot var(--loop) infinite both}
-  html:not(.is-static) .hero-funnel .hot-path[data-k="files"]{animation-delay:.22s}
-  html:not(.is-static) .hero-funnel .hot-path[data-k="apis"]{animation-delay:.12s}
-  html:not(.is-static) .hero-funnel .hot-path[data-k="sheets"]{animation-delay:.35s}
-  html:not(.is-static) .hero-funnel .hot-path[data-k="appdb"]{animation-delay:.45s}
-  html:not(.is-static) .hero-funnel .hot-path[data-k="docs"]{animation-delay:.6s}
-  html:not(.is-static) .hero-funnel .hot-path[data-k="logs"]{animation-delay:.7s}
-  html:not(.is-static) .hero-funnel .src-line:not(.in){animation:lineWake var(--loop) infinite both}
-  html:not(.is-static) .hero-funnel .funnel-stroke{animation:funnelPulse var(--loop) infinite both}
-  html:not(.is-static) .hero-funnel .dchip-w0{animation:dirtyA var(--loop) cubic-bezier(.4,0,.15,1) infinite both}
-  html:not(.is-static) .hero-funnel .dchip-w1{animation:dirtyB var(--loop) cubic-bezier(.4,0,.15,1) infinite both}
-  html:not(.is-static) .hero-funnel .dchip-w2{animation:dirtyC var(--loop) cubic-bezier(.4,0,.15,1) infinite both}
-  html:not(.is-static) .hero-funnel .cchip{animation:cleanRide var(--loop) cubic-bezier(.35,0,.2,1) infinite both}
-  html:not(.is-static) .hero-funnel .qchip{animation:askRide var(--loop) cubic-bezier(.35,0,.2,1) infinite both}
-  html:not(.is-static) .hero-funnel .n-ingest .node-box{animation:hitIngest var(--loop) infinite both}
-  html:not(.is-static) .hero-funnel .n-store .node-box{animation:hitStore var(--loop) infinite both}
-  html:not(.is-static) .hero-funnel .n-transform .node-box{animation:hitTransform var(--loop) infinite both}
-  html:not(.is-static) .hero-funnel .n-retrieve .node-box{animation:hitRetrieve var(--loop) infinite both}
-  html:not(.is-static) .hero-funnel .n-llm .node-box{animation:hitLlm var(--loop) infinite both}
-  html:not(.is-static) .hero-funnel .n-guard .node-box{animation:hitGuard var(--loop) infinite both}
-  html:not(.is-static) .hero-funnel .g-check{display:block;animation:guardCheck var(--loop) infinite both}
-  html:not(.is-static) .hero-funnel .q-arrow path{animation:qDraw var(--loop) infinite both;stroke-dasharray:1;stroke-dashoffset:1}
-  html:not(.is-static) .hero-funnel .q-lab{animation:qLab var(--loop) infinite both}
-  html:not(.is-static) .hero-funnel .ev-up,
+  html.js:not(.is-static) .hero-funnel .hot-path{animation:drawHot var(--loop) infinite both}
+  html.js:not(.is-static) .hero-funnel .hot-path[data-k="files"]{animation-delay:.22s}
+  html.js:not(.is-static) .hero-funnel .hot-path[data-k="apis"]{animation-delay:.12s}
+  html.js:not(.is-static) .hero-funnel .hot-path[data-k="sheets"]{animation-delay:.35s}
+  html.js:not(.is-static) .hero-funnel .hot-path[data-k="appdb"]{animation-delay:.45s}
+  html.js:not(.is-static) .hero-funnel .hot-path[data-k="docs"]{animation-delay:.6s}
+  html.js:not(.is-static) .hero-funnel .hot-path[data-k="logs"]{animation-delay:.7s}
+  html.js:not(.is-static) .hero-funnel .src-line:not(.in){animation:lineWake var(--loop) infinite both}
+  html.js:not(.is-static) .hero-funnel .funnel-stroke{animation:funnelPulse var(--loop) infinite both}
+  html.js:not(.is-static) .hero-funnel .dchip-w0{animation:dirtyA var(--loop) cubic-bezier(.4,0,.15,1) infinite both}
+  html.js:not(.is-static) .hero-funnel .dchip-w1{animation:dirtyB var(--loop) cubic-bezier(.4,0,.15,1) infinite both}
+  html.js:not(.is-static) .hero-funnel .dchip-w2{animation:dirtyC var(--loop) cubic-bezier(.4,0,.15,1) infinite both}
+  html.js:not(.is-static) .hero-funnel .cchip{animation:cleanRide var(--loop) cubic-bezier(.35,0,.2,1) infinite both}
+  html.js:not(.is-static) .hero-funnel .qchip{animation:askRide var(--loop) cubic-bezier(.35,0,.2,1) infinite both}
+  html.js:not(.is-static) .hero-funnel .n-ingest .node-box{animation:hitIngest var(--loop) infinite both}
+  html.js:not(.is-static) .hero-funnel .n-store .node-box{animation:hitStore var(--loop) infinite both}
+  html.js:not(.is-static) .hero-funnel .n-transform .node-box{animation:hitTransform var(--loop) infinite both}
+  html.js:not(.is-static) .hero-funnel .n-retrieve .node-box{animation:hitRetrieve var(--loop) infinite both}
+  html.js:not(.is-static) .hero-funnel .n-llm .node-box{animation:hitLlm var(--loop) infinite both}
+  html.js:not(.is-static) .hero-funnel .n-guard .node-box{animation:hitGuard var(--loop) infinite both}
+  html.js:not(.is-static) .hero-funnel .g-check{display:block;animation:guardCheck var(--loop) infinite both}
+  html.js:not(.is-static) .hero-funnel .q-arrow path{animation:qDraw var(--loop) infinite both;stroke-dasharray:1;stroke-dashoffset:1}
+  html.js:not(.is-static) .hero-funnel .q-lab{animation:qLab var(--loop) infinite both}
+  html.js:not(.is-static) .hero-funnel .ev-up,
 .hero-funnel .ev-h,
 .hero-funnel .ev-in,
 .hero-funnel .e-lab{animation:evalsPulse var(--loop) infinite both}
-  html:not(.is-static) .hero-funnel .n-answer .node-box{animation:ansBox var(--loop) infinite both}
-  html:not(.is-static) .hero-funnel .n-answer .node-box span{animation:ansTx var(--loop) infinite both}
-  html:not(.is-static) .hero-funnel .n-answer .ans-chip{display:flex;animation:ansChip var(--loop) infinite both}
+  html.js:not(.is-static) .hero-funnel .n-answer .node-box{animation:ansBox var(--loop) infinite both}
+  html.js:not(.is-static) .hero-funnel .n-answer .node-box span{animation:ansTx var(--loop) infinite both}
+  html.js:not(.is-static) .hero-funnel .n-answer .ans-chip{display:flex;animation:ansChip var(--loop) infinite both}
 }
 @keyframes dirtyA{
   0%,4%{offset-distance:0%;opacity:0}
@@ -356,20 +356,20 @@ html.is-static .hero-funnel .hot-path{display:none!important;opacity:0!important
   .hero-funnel .m-answer .ans-q{display:block;color:var(--muted);font-size:12px;white-space:normal}
   .hero-funnel .m-answer .ans-a,
 .hero-funnel .m-answer .ans-n{white-space:normal}
-  html.is-static .hero-funnel .m-answer,
+  html:is(.is-static,:not(.js)) .hero-funnel .m-answer,
 .hero-funnel.is-end .m-answer{background:var(--tint);border-color:#3d5f8a}
-  html.is-static .hero-funnel .m-answer h3,
+  html:is(.is-static,:not(.js)) .hero-funnel .m-answer h3,
 .hero-funnel.is-end .m-answer h3{color:var(--accent)}
-  html.is-static .hero-funnel .m-answer .ans-chip,
+  html:is(.is-static,:not(.js)) .hero-funnel .m-answer .ans-chip,
 .hero-funnel.is-end .m-answer .ans-chip{opacity:1}
   .hero-funnel .c-links .k{display:block;margin-bottom:2px}
 }
 @media screen and (prefers-reduced-motion:no-preference) and (max-width:760px){
-  html:not(.is-static) .hero-funnel .m-answer{animation:ansBox var(--loop) infinite both}
-  html:not(.is-static) .hero-funnel .m-answer h3{animation:ansTx var(--loop) infinite both}
-  html:not(.is-static) .hero-funnel .m-answer .ans-chip{display:flex;animation:ansChip var(--loop) infinite both}
-  html:not(.is-static) .hero-funnel .m-data{animation:hitData var(--loop) infinite both}
-  html:not(.is-static) .hero-funnel .m-ai{animation:hitAi var(--loop) infinite both}
+  html.js:not(.is-static) .hero-funnel .m-answer{animation:ansBox var(--loop) infinite both}
+  html.js:not(.is-static) .hero-funnel .m-answer h3{animation:ansTx var(--loop) infinite both}
+  html.js:not(.is-static) .hero-funnel .m-answer .ans-chip{display:flex;animation:ansChip var(--loop) infinite both}
+  html.js:not(.is-static) .hero-funnel .m-data{animation:hitData var(--loop) infinite both}
+  html.js:not(.is-static) .hero-funnel .m-ai{animation:hitAi var(--loop) infinite both}
 }
 @keyframes hitData{
   0%,36%,64%,100%{background:var(--track);border-color:var(--track-line);box-shadow:none}
