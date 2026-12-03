@@ -122,7 +122,7 @@ const contactSection = `<section class="contact wrap" id="contact" aria-labelled
 <ul class="c-links">${contactLinks}</ul></div>
 </section>`;
 
-const footer = `<footer class="foot"><div class="wrap foot-in"><p>${escq(p.name)} · <a href="${esc(p.linkedin)}">LinkedIn</a> · <a href="https://github.com/Frndo1203">GitHub</a> · ${escq(C.year)}</p></div></footer>`;
+const footer = `<footer class="foot"><div class="wrap foot-in"><p>${escq(p.name)} · <a href="${esc(p.linkedin)}" rel="me">LinkedIn</a> · <a href="https://github.com/Frndo1203" rel="me">GitHub</a> · ${escq(C.year)}</p></div></footer>`;
 
 const wrap = (inner) => `\n${inner}\n    `;
 
