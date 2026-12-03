@@ -137,87 +137,6 @@ a:focus-visible, button:focus-visible {
   border-top: 2px solid var(--text);
 }
 
-/* hero */
-.hero {
-  position: relative;
-  padding: 112px 0 104px;
-  border-bottom: 1px solid var(--line);
-  overflow: hidden;
-}
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 32px 32px;
-  opacity: 0.4;
-  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
-  pointer-events: none;
-}
-.hero .wrap {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  column-gap: var(--gutter);
-  align-items: end;
-}
-.hero-copy { grid-column: 1 / span 8; }
-.hero h1 {
-  font-weight: 600;
-  font-size: 88px;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-}
-.hero .role {
-  margin-top: var(--s3);
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.3;
-}
-.hero .tagline {
-  margin-top: var(--s2);
-  font-size: 22px;
-  line-height: 1.4;
-  max-width: 40ch;
-}
-.hero .summary {
-  margin-top: var(--s2);
-  color: var(--muted);
-  font-size: 17px;
-  max-width: 56ch;
-}
-.actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s4); }
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 var(--s3);
-  border-radius: var(--radius);
-  font: 600 16px/1 var(--font);
-  text-decoration: none;
-  border: 1px solid transparent;
-}
-.btn-primary { background: var(--accent); color: var(--ground); }
-.btn-secondary { border-color: var(--outline); color: var(--text); }
-.btn-secondary:hover { border-color: var(--text); }
-.btn-ghost { color: var(--text); text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--outline); padding: 0 var(--s2); }
-.btn-ghost:hover { text-decoration-color: var(--text); }
-.location { margin-top: var(--s3); color: var(--muted); font-size: 15px; }
-
-.titleblock {
-  grid-column: 10 / span 3;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-.titleblock div { padding: 14px var(--s2); border-top: 1px solid var(--line); }
-.titleblock div:first-child { border-top: 0; }
-.titleblock dt { color: var(--muted); font-size: 14px; line-height: 1.4; }
-.titleblock dd { margin-top: 2px; font-size: 15px; line-height: 1.45; }
 
 /* sections */
 .section { padding: var(--s12) 0; border-bottom: 1px solid var(--line); }
@@ -398,17 +317,7 @@ a:focus-visible, button:focus-visible {
   :root { --ease: cubic-bezier(0.22, 1, 0.36, 1); --t-micro: 120ms; --t-ui: 200ms; --t-reveal: 420ms; }
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   @keyframes flow { to { stroke-dashoffset: -8; } }
-  @keyframes grid-in { from { opacity: 0; } to { opacity: 0.4; } }
 
-  /* hero entrance: seven items, 70 ms apart, last one ends under 900 ms */
-  .reveal { animation: rise var(--t-reveal) var(--ease) both; }
-  .hero-copy > :nth-child(2) { animation-delay: 70ms; }
-  .hero-copy > :nth-child(3) { animation-delay: 140ms; }
-  .hero-copy > :nth-child(4) { animation-delay: 210ms; }
-  .hero-copy > :nth-child(5) { animation-delay: 280ms; }
-  .hero-copy > :nth-child(6) { animation-delay: 350ms; }
-  .titleblock.reveal { animation-delay: 280ms; }
-  .hero::before { animation: grid-in 1600ms var(--ease) both; }
 
   /* scroll reveal: .in is added once by IntersectionObserver */
   .rv {
@@ -431,7 +340,6 @@ a:focus-visible, button:focus-visible {
   .card:not(.live) .d-edge { animation-play-state: paused; }
 
   /* hover states */
-  .btn { transition: border-color var(--t-micro) var(--ease), color var(--t-micro) var(--ease); }
   .nav a { transition: color var(--t-micro) var(--ease); }
   .site-header .nav {
     transition: opacity var(--t-micro) var(--ease),
@@ -442,7 +350,6 @@ a:focus-visible, button:focus-visible {
     transition: text-decoration-color var(--t-micro) var(--ease);
   }
 }
-.btn-primary:hover { border-color: var(--text); }
 .card:not(.slot):hover { border-color: var(--outline); }
 .earlier-group a:hover { text-decoration-color: var(--text); }
 .d-packet { fill: var(--muted); }
@@ -451,11 +358,6 @@ a:focus-visible, button:focus-visible {
 
 /* narrow desktop */
 @media (max-width: 1100px) {
-  .hero h1 { font-size: 72px; }
-  .hero-copy { grid-column: 1 / span 12; }
-  .titleblock { grid-column: 1 / span 12; margin-top: var(--s6); display: grid; grid-template-columns: repeat(3, 1fr); }
-  .titleblock div { border-top: 0; border-left: 1px solid var(--line); }
-  .titleblock div:first-child { border-left: 0; }
   .grid { grid-template-columns: 1fr; }
 }
 
@@ -497,15 +399,6 @@ a:focus-visible, button:focus-visible {
     transform: none;
   }
 
-  .hero { padding: 56px 0 56px; }
-  .hero h1 { font-size: 44px; line-height: 1.05; }
-  .hero .role { font-size: 20px; margin-top: var(--s2); }
-  .hero .tagline { font-size: 19px; }
-  .hero .summary { font-size: 16px; }
-  .actions .btn { flex: 1 1 100%; }
-  .titleblock { display: block; }
-  .titleblock div { border-left: 0; border-top: 1px solid var(--line); }
-  .titleblock div:first-child { border-top: 0; }
 
   .section { padding: 72px 0; }
   .section h2 { font-size: 32px; margin-bottom: var(--s4); }
@@ -572,11 +465,10 @@ a:focus-visible, button:focus-visible {
 @media print {
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   html, body { font-size: 11px; line-height: 1.4; background: var(--ground); color: var(--text); }
-  .reveal, .rv, .hero::before, .d-edge, .site-header .nav {
+  .reveal, .rv, .d-edge, .site-header .nav {
     animation: none !important; transition: none !important;
   }
   .reveal, .rv { opacity: 1 !important; transform: none !important; }
-  .hero::before { opacity: 0.4; }
   .timeline.tl-anim::before { transform: none !important; }
   .d-packet { display: none !important; }
 
@@ -601,31 +493,6 @@ a:focus-visible, button:focus-visible {
     transform: none !important;
   }
   .nav a { display: inline !important; padding: 0 !important; border: 0 !important; font-size: 11px; }
-
-  .hero { padding: 20px 0 16px; }
-  .hero .wrap {
-    display: grid !important;
-    grid-template-columns: 1.4fr 0.8fr;
-    column-gap: 16px;
-    align-items: end;
-  }
-  .hero-copy { grid-column: auto !important; }
-  .hero h1 { font-size: 28px !important; line-height: 1.05 !important; }
-  .hero .role { font-size: 14px !important; margin-top: 8px !important; }
-  .hero .tagline { font-size: 13px !important; max-width: none; }
-  .hero .summary { font-size: 11px !important; }
-  .actions { margin-top: 12px; gap: 8px; }
-  .actions .btn { flex: 0 0 auto !important; min-height: 28px; padding: 0 12px; font-size: 11px; }
-  .location { margin-top: 8px; font-size: 10px; }
-  .titleblock {
-    grid-column: auto !important;
-    margin-top: 0 !important;
-    display: block !important;
-  }
-  .titleblock div { padding: 6px 10px; border-left: 0; border-top: 1px solid var(--line); }
-  .titleblock div:first-child { border-top: 0; }
-  .titleblock dt { font-size: 10px; }
-  .titleblock dd { font-size: 11px; }
 
   .section { padding: 16px 0 !important; }
   .section h2 { font-size: 18px !important; margin-bottom: 12px !important; }
