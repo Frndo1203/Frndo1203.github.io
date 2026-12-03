@@ -193,18 +193,18 @@ ${fragment(`diagram-${slug}.html`)}
 </article>`;
 }).join("\n");
 
-const earlier = (D.earlier && D.earlier.length)
-  ? `<h3 class="earlier-title">Earlier work</h3><div class="earlier-groups">${
-      D.earlier.map((g) =>
-        `<div class="earlier-group"><h4>${esc(g.group)}</h4><ul>${
-          g.repos.map((r) =>
-            `<li><a href="https://github.com/Frndo1203/${esc(r.name)}"><span class="repo">${esc(r.name)}</span></a>` +
-            `<span class="yr">${esc(r.year)}</span><p>${esc(r.line)}</p></li>`
-          ).join("")
-        }</ul></div>`
-      ).join("")
-    }</div>`
-  : "";
+/* Earlier work: names and years only, no repo links (as in the spec). */
+const earlier = `<div class="earlier">
+<h3>Earlier work</h3>
+<div class="egroups">
+${D.earlier.map((g) => `<div>
+<h4>${escq(g.group)}</h4>
+<ul>
+${g.repos.map((r) => `<li><strong>${escq(r.name)} <span class="eyear">${escq(r.year)}</span></strong> ${escq(r.line)}</li>`).join("\n")}
+</ul>
+</div>`).join("\n")}
+</div>
+</div>`;
 
 const about = `
     <div class="left"><p>${esc(A.paragraph)}</p></div>
@@ -272,7 +272,8 @@ ${workSection}
 <div class="pgrid">${cards}
 </div>
 
-<div class="earlier" id="earlier">${wrap(earlier)}</div>
+${earlier}
+
 </section>
 
   <section class="section" id="about" aria-labelledby="about-title">

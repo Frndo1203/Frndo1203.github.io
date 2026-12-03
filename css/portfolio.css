@@ -209,7 +209,6 @@ a:focus-visible, button:focus-visible {
                 visibility var(--t-micro) var(--ease);
   }
 }
-.earlier-group a:hover { text-decoration-color: var(--text); }
 
 
 /* narrow desktop */
@@ -263,18 +262,6 @@ a:focus-visible, button:focus-visible {
 /* Desktop: one project per row, text left and diagram right, so diagrams read at full size */
 
 /* earlier work: compact grouped list under the featured projects */
-.earlier { margin-top: var(--s6); }
-.earlier-title { font-size: 24px; font-weight: 600; margin-bottom: var(--s3); }
-.earlier-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
-.earlier-group h4 { font-size: 15px; font-weight: 500; color: var(--muted); padding-bottom: var(--s1); border-bottom: 1px solid var(--line); margin-bottom: var(--s2); }
-.earlier-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
-.earlier-group li { display: grid; grid-template-columns: 1fr auto; column-gap: var(--s1); }
-.earlier-group .repo { font-family: var(--mono); font-size: 14px; color: var(--text); }
-.earlier-group a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--outline); }
-.earlier-group .yr { color: var(--muted); font-size: 14px; }
-.earlier-group p { grid-column: 1 / -1; color: var(--muted); font-size: 15px; line-height: 1.5; margin-top: 2px; }
-@media (max-width: 1100px) { .earlier-groups { grid-template-columns: 1fr; gap: var(--s3); } 
-}
 @media (max-width: 760px) {
   .site-footer .wrap { flex-wrap: wrap; }
   .site-footer .foot-links { order: 3; margin-left: 0; width: 100%; }
@@ -314,13 +301,6 @@ a:focus-visible, button:focus-visible {
 
   .section { padding: 16px 0 !important; }
   .section h2 { font-size: 18px !important; margin-bottom: 12px !important; }
-
-  .earlier { margin-top: 12px; break-inside: avoid; page-break-inside: avoid; }
-  .earlier-title { font-size: 14px !important; margin-bottom: 8px !important; break-after: avoid; page-break-after: avoid; }
-  .earlier-groups { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
-  .earlier-group { break-inside: avoid; page-break-inside: avoid; }
-  .earlier-group h4 { font-size: 10px; }
-  .earlier-group .repo, .earlier-group .yr, .earlier-group p { font-size: 10px; }
 
   .about { display: grid !important; grid-template-columns: 1fr 1fr !important; column-gap: 16px !important; }
   .about .left p { font-size: 12px !important; max-width: none !important; margin-bottom: 0 !important; }
