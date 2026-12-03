@@ -1,6 +1,10 @@
 /* Hero funnel (direction C, motion v2). Ported from the frozen spec final/hero-funil-v2.html.
    Everything is scoped under .hero-funnel so the rest of the page keeps its own tokens.
    Palette and type below are the spec's, local to the hero. */
+/* Local fonts (SIL OFL 1.1, latin subset, variable weight). Licenses: fonts/OFL-*.txt */
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url("../fonts/familjen-grotesk-latin-var.woff2") format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/hanken-grotesk-latin-var.woff2") format("woff2")}
+@font-face{font-family:"Azeret Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/azeret-mono-latin-var.woff2") format("woff2")}
 .hero-funnel{background:var(--ground);color:var(--text);font:400 16px/1.6 var(--body)}
 .hero-funnel .wrap{width:auto;max-width:1344px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
 .hero-funnel svg{display:inline;max-width:none}
