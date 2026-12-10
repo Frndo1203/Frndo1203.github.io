@@ -1,33 +1,33 @@
-# Portfolio — Fernando Oliveira
+# Fernando Oliveira, portfolio
 
-Site estático pessoal (Senior Data & AI Engineer), no ar em [https://frndo1203.github.io/](https://frndo1203.github.io/). O GitHub Pages serve a branch `main` pela raiz do repositório `Frndo1203/Frndo1203.github.io`.
+Personal site, plain static files. No framework, no build step, no external libraries.
 
-O texto vive em `js/content.js`; a marcação segue a spec congelada da página (direção C). Os diagramas (hero e projetos) e o sprite de ícones são fragmentos da spec em `scripts/hero-funnel.html` e `scripts/page/`. A página funciona sem JavaScript: tudo já está no `index.html`. Com JavaScript, entram as animações do hero e dos diagramas, respeitando `?static=1`, `prefers-reduced-motion` e `@media print`.
-
-## Rodar localmente
-
-Não há passo de build obrigatório. Na raiz deste repositório:
+## Run locally
 
 ```bash
-python3 -m http.server 8080
+python3 -m http.server 8123
 ```
 
-Abra http://localhost:8080/.
+Open http://localhost:8123/. Serve it over http: the diagram icons are loaded with fetch, so opening index.html from disk will not show them.
 
-Se você alterar `js/content.js` e quiser atualizar o HTML estático, rode (Node, sem dependências):
+URL options:
 
-```bash
-node scripts/build.mjs
-```
+- `?static=1` shows the final state with no motion. The same state is used for `prefers-reduced-motion` and for print.
+- `?cap=1` turns off the scroll smoothing so screenshots are repeatable.
 
-Fontes Familjen Grotesk, Hanken Grotesk e Azeret Mono (OFL, licenças junto) estão em `fonts/`.
+## Structure
 
-## Publicar
+- `index.html`: markup. The project cards, earlier-work rows and work list are written out in the HTML, so they show without JavaScript.
+- `css/`: `fonts.css`, `base.css` (tokens, nav), `tunnel.css` (hero), `sections.css`, `diagrams.css`. Link order matters.
+- `js/`: ES modules. `mode.js` runs first in the head. `main.js` starts `ui.js` (filters, reveals, menu) and `tunnel.js` (scroll tunnel, project cards). `diagrams.js` draws the architecture diagrams.
+- `assets/icons/`: diagram icons. Simple Icons (CC0) for Airflow, Claude, dbt, DuckDB, FastAPI, Fly.io, MCP, PostgreSQL, Prefect and dlt (not used). `evidence.svg` and `pluggy.svg` are generic glyphs drawn for this site. Brand names belong to their owners.
+- `fonts/`: Instrument Serif, Instrument Sans and DM Mono, latin subset, with their OFL licenses.
+- `assets/favicon/`, `cv/Fernando_Oliveira_CV.pdf`: kept from the previous site.
 
-O site público é o repositório `Frndo1203/Frndo1203.github.io`, Pages na branch `main`, pasta `/`. Caminhos de CSS, JS e imagens são relativos. Não há domínio customizado.
+## Open placeholders
 
-Este diretório (`portfolio-fernando`) é a cópia de trabalho local, sem remoto. Para atualizar o site no ar, copie os arquivos para aquele repositório, faça um commit por cima do `main` e um push normal (sem force-push).
+Search for `data-pending` in `index.html` and `js/diagrams.js`. Each one has a comment saying what is missing: email, photo, the Forge and financas sub-labels, the Pitwall and pokemon-tcg GitHub links, the Contact "Get in touch" target and the "Full CV" button.
 
-## CV
+## Publishing
 
-O PDF do currículo fica em `cv/Fernando_Oliveira_CV.pdf` (sem telefone). O link "Full CV" aponta para esse arquivo.
+Not done from this repo yet. Publishing needs the owner's ok. The previous site is kept in the local tag `backup-site-pre-tunel-2026-12-10`.
