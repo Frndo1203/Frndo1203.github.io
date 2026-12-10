@@ -5,7 +5,7 @@ import { H, STATIC, CAP, $, $$, clamp, sm, eio, lerp, esc } from './util.js';
 import { diagSVG, ixUpdate } from './diagrams.js';
 
 export function initTunnel() {
-var PROJ=$$("#pcards .pc").map(function(a){var r=$(".rn",a);return {n:$("h3",a).textContent,st:$(".chip",a).textContent,d:$("p",a).textContent,k:$(".stk",a).textContent,r:r?r.textContent:"",pend:r&&r.getAttribute("data-pending")||""}});
+var PROJ=$$("#pcards .pc").map(function(a){var r=$(".rn",a);return {n:$("h3",a).textContent,st:$(".chip",a).textContent,d:$("p",a).textContent,k:$(".stk",a).textContent,r:r?r.textContent:"",h:r&&$("a",r)?$("a",r).getAttribute("href"):"",pend:r&&r.getAttribute("data-pending")||""}});
 var htEl=$("#htxt"),nmEl=$("#hname"),sdEl=$("#hside"),hintEl=$("#hint"),fogEl=$(".fog"),cntEl=$("#cnt"),plineEl=$("#pline"),endEl=$("#endtxt");
 var tunnel=$("#top"),stage=$("#stage"),world=$("#world");
 var mobile=false,SW=1440,SH=828,D=7600,Sfull=1;
@@ -45,8 +45,8 @@ function build(){
  var nbg=innerWidth<=700?10:18;
  BG.slice(0,nbg).forEach(function(b,i){var e=document.createElement("div");e.className="pl";e.innerHTML='<span class="i">'+String(i+1).padStart(2,"0")+'</span><span class="n">'+esc(b[0])+'</span><span class="m">'+esc(b[1])+'</span>';world.appendChild(e);bgEls.push({e:e,s:b[2]})});
  PROJ.forEach(function(p,i){var e=document.createElement("div");e.className="pl f";
-  e.innerHTML='<div class="ft"><span class="idx">0'+(i+1)+' / 04</span><span class="chip"><i></i>'+esc(p.st)+'</span></div><div class="sp"></div><div class="seq"><div class="scopy"><div class="fn'+(p.n.length>9?' long':'')+'">'+esc(p.n)+'</div><div class="fx"><p class="fd">'+esc(p.d)+'</p><p class="fs">'+esc(p.k)+'</p>'+(p.r?'<div class="ff"><span class="pill"'+(p.pend?' data-pending="'+p.pend+'"':'')+'>'+esc(p.r)+'</span></div>':'')+'</div></div><div class="dg">'+diagSVG(i,false)+diagSVG(i,true)+'</div></div>';
-  world.appendChild(e);ftEls.push({e:e,f:FEAT[i],i:i})});
+  e.innerHTML='<div class="ft"><span class="idx">0'+(i+1)+' / 04</span><span class="chip"><i></i>'+esc(p.st)+'</span></div><div class="sp"></div><div class="seq"><div class="scopy"><div class="fn'+(p.n.length>9?' long':'')+'">'+esc(p.n)+'</div><div class="fx"><p class="fd">'+esc(p.d)+'</p><p class="fs">'+esc(p.k)+'</p>'+(p.r?'<div class="ff">'+(p.h?'<a class="pill" href="'+esc(p.h)+'" target="_blank" rel="noopener" tabindex="-1">'+esc(p.r)+'</a>':'<span class="pill"'+(p.pend?' data-pending="'+p.pend+'"':'')+'>'+esc(p.r)+'</span>')+'</div>':'')+'</div></div><div class="dg">'+diagSVG(i,false)+diagSVG(i,true)+'</div></div>';
+  world.appendChild(e);ftEls.push({e:e,f:FEAT[i],i:i,a:e.querySelector("a.pill")})});
 }
 /* camera table (slows while a case is open) */
 var N=1600,TAB=new Float32Array(N+1);
@@ -79,6 +79,8 @@ function render(p){
  nm.style.opacity=intro;nm.style.transform="translateY("+(-ty*.8)+"px)";
  sd.style.opacity=intro;sd.style.transform="translateY("+(-ty*.8)+"px)";
  hint.style.opacity=.8*intro;fogEl.style.opacity=intro;
+/* once the intro has faded, its boxes must not catch clicks meant for the open card behind them */
+ var ipe=intro>.05?"":"none";ht.style.pointerEvents=ipe;nm.style.pointerEvents=ipe;sd.style.pointerEvents=ipe;
  /* parallax */
  stage.style.perspectiveOrigin=(50+mx*2.2).toFixed(2)+"% "+(50+my*2.2).toFixed(2)+"%";
  /* bg planes */
@@ -142,6 +144,10 @@ function render(p){
   e.style.setProperty("--pkt",pkt.toFixed(3));
   e.style.setProperty("--po",(STATIC?0:1).toFixed(3));
   e.classList.toggle("front",front);
+  /* the tunnel pill is a link only while its card is open in front; otherwise it is out of the tab order */
+  var live=front&&!STATIC&&op>.9;
+  e.classList.toggle("live",live);
+  if(o.a)o.a.tabIndex=live?0:-1;
  });
  if(!STATIC){
   var idx=clamp(Math.floor((p-WIN0+.02)/WSTEP),0,3);

@@ -20,6 +20,11 @@
 .f .fs{font:400 13px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#5d6258}
 .f .ff{display:flex;justify-content:flex-end;margin-top:6px}
 .f .ff .pill{border-color:var(--ink);color:var(--ink)}
+/* repo pill as a link: clickable only while its card is open in front (js adds .live), never on the wall */
+#world .pl.f .ff a.pill{pointer-events:none}
+html:not(.st) #world .pl.f.front.live .ff a.pill{pointer-events:auto;cursor:pointer}
+.f .ff a.pill:hover{text-decoration:underline}
+.f .ff a.pill:focus-visible{outline-color:var(--ink)}
 .fog{position:absolute;inset:0;z-index:2;pointer-events:none;
  background:radial-gradient(ellipse 36% 22% at 50% 50%,rgba(14,18,16,.9) 0,rgba(14,18,16,.62) 55%,rgba(14,18,16,0) 100%),
  linear-gradient(to top,rgba(14,18,16,.82) 0,rgba(14,18,16,0) 34%)}
