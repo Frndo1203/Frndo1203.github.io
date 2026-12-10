@@ -6,13 +6,14 @@ import { esc, lerp } from './util.js';
 
 var DIAG=[
  /* Pitwall — README: fault injector -> lab pipeline -> evidence bundle -> LLM agent -> root cause + diff -> human */
- {cols:4,gx:60,gy:38,nh:72,fs:17.5,
+ {cols:4,gx:60,gy:38,nh:72,fs:17.5,mnh:76,
+  /* mw = the sub-label split in two lines on mobile, where one line would touch the node edge at 14px */
   nodes:[
   {id:"fa",l:"FastAPI mocks",s:"billing · CRM · events",i:"fastapi",c:0,r:0,st:1,m:[0,0]},
   {id:"py",l:"Python ingestion",s:"raw tables + DLQ",c:1,r:0,st:2,m:[1,0]},
-  {id:"af",l:"Airflow 3",s:"LocalExecutor · Docker",i:"airflow",c:2,r:0,st:3,m:[1,1]},
+  {id:"af",l:"Airflow 3",s:"LocalExecutor · Docker",mw:["LocalExecutor ·","Docker"],i:"airflow",c:2,r:0,st:3,m:[1,1]},
   {id:"dq",l:"DLQ table",s:"corrupt payloads",k:"s",c:1,r:1,st:3},
-  {id:"dd",l:"DuckDB",s:"stands in for BigQuery",i:"duckdb",c:3,r:0,st:4,m:[0,1]},
+  {id:"dd",l:"DuckDB",s:"stands in for BigQuery",mw:["stands in for","BigQuery"],i:"duckdb",c:3,r:0,st:4,m:[0,1]},
   {id:"db",l:"dbt",s:"models · tests",i:"dbt",c:3,r:1,st:5,m:[0,2]},
   {id:"ag",l:"LLM agent",s:"reads the evidence",c:2,r:1,st:6,hl:1,m:[1,2]},
   {id:"rc",l:"Root cause + diff",s:"evidence attached",k:"o",c:2,r:2,st:7,m:[1,3]},
@@ -86,13 +87,13 @@ function nodeSVG(p,G,mob){
    o+='<text class="nl g" x="14" y="'+yy+'">'+esc(g[0])+'</text><text class="ns g" x="14" y="'+(yy+17)+'">'+esc(g[1])+'</text>'});
   return o+'</g>';
  }
- var isz=mob?20:26,ip=mob?10:14,base=mob?56:72,t0=(h-base)/2,hasI=n.i||n.mg,sub=mob?(n.ms||n.s):n.s;
+ var isz=mob?20:26,ip=mob?10:14,base=mob?(n.mw?73:56):72,t0=(h-base)/2,hasI=n.i||n.mg,sub=mob?(n.ms||n.s):n.s;
  var fs=mob?14.5:(G.fs||17.5),lx=ip;
  if(n.i){o+=iconSVG(n.i,ip,t0+ip,isz);lx=ip+isz+(mob?8:12)}
  else if(n.mg){var mw=mob?34:42;o+='<g class="dmono"><rect x="'+ip+'" y="'+(t0+ip)+'" width="'+mw+'" height="'+isz+'" rx="5"/><text x="'+(ip+mw/2)+'" y="'+(t0+ip+isz/2+(mob?3.5:4))+'" text-anchor="middle">'+esc(n.mg)+'</text></g>';lx=ip+mw+(mob?8:12)}
  var ly=sub?t0+(mob?ip+isz/2+5:ip+isz/2+6):h/2+(mob?5:6);
  o+='<text class="nl" style="font-size:'+fs+'px" x="'+lx+'" y="'+ly+'">'+esc(n.l)+'</text>';
- if(sub)o+='<text class="ns'+(mob?' mb':'')+'"'+' x="'+ip+'" y="'+(t0+base-(mob?9:13))+'">'+esc(sub)+'</text>';
+ if(sub){var sy=t0+base-(mob?9:13),sl=mob&&n.mw?n.mw:[sub];o+='<text class="ns'+(mob?' mb':'')+'" x="'+ip+'" y="'+(sl.length>1?sy-17:sy)+'">'+sl.map(function(t,k){return '<tspan x="'+ip+'"'+(k?' dy="17"':'')+'>'+esc(t)+'</tspan>'}).join('')+'</text>'}
  return o+'</g>';
 }
 /* ---- themed intros (one per project), keyframes [ip,x,y,rot,scale,opacity], driven from the render loop ---- */
