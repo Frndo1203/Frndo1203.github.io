@@ -112,7 +112,10 @@ function render(p){
   }else{
    var wx=F.wx*(mobile?.2:wxs),wy=mobile?F.wy*.3+30:F.wy*wys;
    var nat=zw+cam;
-   if(t<=0){x=wx;y=wy;ez=nat;ry=F.ry;rx=F.rx;sc=s0;op=.9*sm(-3300,-2300,ez)}
+   if(t<=0){x=wx;y=wy;ez=nat;ry=F.ry;rx=F.rx;sc=s0;op=.9*sm(-3300,-2300,ez);
+    /* a card waiting on the wall fades while another card is open in front, like the dark planes do */
+    var fr=0;for(var q=0;q<4;q++){if(q===i)continue;var tq=(p-(WIN0+WSTEP*q))/WINL;if(tq>0&&tq<1)fr=Math.max(fr,sm(.04,.14,tq)*(1-sm(.86,.97,tq)))}
+    op*=1-fr}
    else if(t<1){
     if(t<OPEN_START){var k=eio(t/OPEN_START);x=wx*(1-k);y=wy*(1-k);ez=nat*(1-k);ry=F.ry*(1-k);rx=F.rx*(1-k);sc=lerp(s0,1,k);op=.9+.1*k}
     else if(t<EXIT_START){x=0;y=0;ez=0;ry=0;rx=0;sc=1+.02*((t-OPEN_START)/(EXIT_START-OPEN_START));op=1}
