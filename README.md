@@ -8,11 +8,11 @@ Personal site, plain static files. No framework, no build step, no external libr
 python3 -m http.server 8123
 ```
 
-Open http://localhost:8123/. Serve it over http: the diagram icons are loaded with fetch, so opening index.html from disk will not show them.
+Open http://localhost:8123/. Always preview over http, never from file://: the icons load with fetch and ES modules do not run from file://, so the page would come up broken.
 
 URL options:
 
-- `?static=1` shows the final state with no motion. The same state is used for `prefers-reduced-motion` and for print.
+- `?static=1` shows the final state with no motion. The same state is used for `prefers-reduced-motion` and for print (print switches to it for the duration of the print).
 - `?cap=1` turns off the scroll smoothing so screenshots are repeatable.
 
 ## Structure

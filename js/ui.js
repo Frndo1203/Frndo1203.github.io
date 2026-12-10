@@ -59,4 +59,9 @@ if(fine){
 }
 addEventListener("scroll",rulerUpdate,{passive:true});addEventListener("resize",rulerUpdate);
 rulerUpdate();
+/* print: settle the parts that normally finish on scroll */
+return function settleForPrint(){
+ $$(".v[data-n]").forEach(function(el){el.textContent=el.getAttribute("data-n")+el.getAttribute("data-s")});
+ pg.classList.add("in");rulerUpdate();
+};
 }

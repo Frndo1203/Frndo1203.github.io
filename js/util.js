@@ -1,5 +1,7 @@
 export const H = document.documentElement;
-export const STATIC = H.classList.contains('st');
+/* live binding: print switches it on for the duration of the print */
+export let STATIC = H.classList.contains('st');
+export function setStatic(v) { STATIC = v; }
 export const CAP = H.classList.contains('cap');
 export const $ = (s, r) => (r || document).querySelector(s);
 export const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));

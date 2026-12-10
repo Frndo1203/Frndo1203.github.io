@@ -148,8 +148,9 @@ function render(p){
   var et=endEl;et.style.opacity=ee;et.style.transform="translateY("+(-50+(1-ee)*6)+"%)";et.style.pointerEvents=ee>.6?"auto":"none";
  }
 }
-window.__tunnelRender=function(){cur=tgt=progress();render(cur)};
+window.__tunnelRender=function(){cur=tgt=STATIC?0:progress();render(cur)};
 function loop(){
+ if(STATIC){requestAnimationFrame(loop);return}
  tgt=progress();
  var d=tgt-cur;
  var pm=(!CAP&&!STATIC)?.085:1;
