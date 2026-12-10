@@ -1,0 +1,75 @@
+/* card build-up sequence */
+.f .seq{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:center}
+.f .scopy{align-self:end}
+.f .fn{opacity:var(--bt,0);transform:translateY(calc((1 - var(--bt,0))*18px));margin-bottom:22px}
+.f .fx{opacity:calc(var(--bd,0)*(1 - var(--ex,0)))}
+.f .dg{justify-self:center;align-self:center;width:100%;max-width:1000px}
+.dsvg{width:100%;height:auto;display:block;overflow:visible}
+.dmob{display:none}
+.dsvg .nb{fill:transparent;stroke:rgba(14,18,16,.55);stroke-width:1.5}
+.dsvg .dn.hl .nb{stroke:var(--ink);stroke-width:2.2}
+.dsvg .dn.out .nb{fill:rgba(14,18,16,.07);stroke:var(--ink)}
+.dsvg .dn.sto .nb{stroke-dasharray:5 4}
+.dsvg .dacc{fill:var(--lime);stroke:var(--ink);stroke-width:1}
+.dsvg .nl{font:600 17.5px var(--sans);fill:var(--ink)}
+.dsvg .nl.g{font-size:14.5px}
+.dsvg .ns{font:400 12.5px var(--sans);fill:rgba(14,18,16,.62)}
+.dsvg .ns.g{font-size:11.5px}
+.dsvg .ns.mb{font-size:10.5px}
+.dsvg .nk{font:400 11.5px var(--mono);letter-spacing:.08em;fill:rgba(14,18,16,.6)}
+.dsvg .gl{stroke:rgba(14,18,16,.25);stroke-width:1}
+.dsvg .ic{color:var(--ink);fill:currentColor;overflow:visible}
+.dsvg .dmono rect{fill:none;stroke:var(--ink);stroke-width:1.4}
+.dsvg .dmono text{font:500 12px var(--mono);fill:var(--ink)}
+.dsvg .dfr{fill:none;stroke:rgba(14,18,16,.4);stroke-width:1.3;stroke-dasharray:2 5}
+.dsvg .de{fill:none;stroke:rgba(14,18,16,.7);stroke-width:1.8;stroke-dasharray:1;stroke-dashoffset:calc(1 - clamp(0, (var(--dp,0)*var(--steps) - (var(--ds,1) - 1)) , 1))}
+.dsvg .dn{opacity:calc(clamp(0,(var(--dn,0)*var(--steps) - var(--ds,1) + 1)*1.2,1))}
+.dsvg .dp{fill:var(--lime);stroke:var(--ink);stroke-width:1;offset-rotate:0deg;
+  --lp:clamp(0,(var(--pkt,0)*var(--steps) - (var(--ds) - 1)),1);
+  offset-distance:calc(var(--lp)*100%);
+  opacity:calc(var(--po,0)*clamp(0,var(--lp)*8,1)*clamp(0,(1 - var(--lp))*8,1))}
+.dsvg .ixg{pointer-events:none}
+.dsvg .cd{fill:#F6F1E3;stroke:var(--ink);stroke-width:1.5}
+.dsvg .cl{fill:none;stroke:rgba(14,18,16,.55);stroke-width:1.3}
+.dsvg .th{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.dsvg .sq{fill:var(--lime);stroke:var(--ink);stroke-width:1.2}
+.dsvg .tk{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.dsvg .st{fill:none;stroke:var(--ink);stroke-width:2.4}
+.dsvg .ts{fill:#F6F1E3;stroke:#C2402D;stroke-width:1.4}
+.dsvg .rd{fill:#C2402D}
+.dsvg .tt{font:400 12.5px var(--mono);fill:var(--ink);letter-spacing:.02em}
+@media (max-width:720px){
+ .f .seq{grid-template-columns:1fr;gap:22px;align-content:end}
+ .f .dg{justify-self:center;max-width:340px}
+ .ddesk{display:none}.dmob{display:block}
+ .dsvg .nl{font-size:14.5px}
+}
+
+/* card layout: header on top, title + description left, diagram right, vertically centred */
+.pl.f{padding:36px 48px 40px}
+.f .sp{display:none}
+.f .seq{flex:1;display:flex;flex-direction:column;justify-content:center;gap:44px;align-items:stretch}
+.f .scopy{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:48px;align-items:end;width:100%}
+.f .fn{grid-column:1;align-self:end}
+.f .fx{grid-column:2;align-self:end;padding-bottom:10px}
+.f .fn{font-size:calc(var(--fs-xl)*.72);white-space:nowrap;hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal;margin-bottom:20px}
+.f .fd{max-width:22em}
+.f .fn.long{font-size:calc(var(--fs-xl)*.5)}
+.f .ff{justify-content:flex-start;margin-top:18px}
+@media (max-width:700px){
+ .pl.f{padding:22px 22px 24px}
+ .f .seq{grid-template-columns:1fr;gap:18px;align-content:start;padding-top:18px}
+ .f .scopy{grid-template-columns:1fr}
+ .f .seq{gap:18px;justify-content:flex-start}
+ .f .fx{grid-column:1;padding-bottom:0}
+ .f .fn{font-size:56px;margin-bottom:12px}
+ .f .fd{font-size:16px;max-width:none}
+ .f .fs,.f .ff{display:none}
+ .f .ff{margin-top:10px}
+ .f .dg{max-width:330px;margin-top:6px}
+}
+html.st .dsvg .de{stroke-dashoffset:0}
+html.st .dsvg .dn{opacity:1}
+html.st .dsvg .dp{opacity:0}
+html.st .dsvg .ixg{display:none}
+html.st .f .fn,html.st .f .fx{opacity:1;transform:none}
