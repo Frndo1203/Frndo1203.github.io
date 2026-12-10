@@ -39,7 +39,7 @@ var DIAG=[
   {id:"fl",l:"Fly.io",s:"hosts the server",i:"flyio",c:3,r:1,st:5,m:[0,2]}],
   edges:[["pl","sy",2],["sy","dd",3],["lc","dd",3],["dd","mc",4],["mc","fl",5]]},
  /* pokemon-tcg — README + requirements spec (docs/superpowers/specs/2026-10-17) */
- {cols:5,gx:44,gy:38,nh:72,fs:16,sfs:12,
+ {cols:5,gx:44,gy:38,nh:72,fs:16,
   nodes:[
   {id:"gp",l:"Public APIs",s:"4 sources",grp:[["TCGdex","catalog · EUR prices"],["PokeAPI","legendary flag"],["MYP Cards","BRL prices"],["PTAX","EUR/BRL rate"]],c:0,r:0,rs:3,st:1,m:[0,0]},
   {id:"pf",l:"Prefect",s:"atualizar_precos",i:"prefect",c:1,r:1,st:2,m:[1,0]},
@@ -92,7 +92,7 @@ function nodeSVG(p,G,mob){
  else if(n.mg){var mw=mob?34:42;o+='<g class="dmono"><rect x="'+ip+'" y="'+(t0+ip)+'" width="'+mw+'" height="'+isz+'" rx="5"/><text x="'+(ip+mw/2)+'" y="'+(t0+ip+isz/2+(mob?3.5:4))+'" text-anchor="middle">'+esc(n.mg)+'</text></g>';lx=ip+mw+(mob?8:12)}
  var ly=sub?t0+(mob?ip+isz/2+5:ip+isz/2+6):h/2+(mob?5:6);
  o+='<text class="nl" style="font-size:'+fs+'px" x="'+lx+'" y="'+ly+'">'+esc(n.l)+'</text>';
- if(sub)o+='<text class="ns'+(mob?' mb':'')+'"'+(!mob&&G.sfs?' style="font-size:'+G.sfs+'px"':'')+' x="'+ip+'" y="'+(t0+base-(mob?9:13))+'">'+esc(sub)+'</text>';
+ if(sub)o+='<text class="ns'+(mob?' mb':'')+'"'+' x="'+ip+'" y="'+(t0+base-(mob?9:13))+'">'+esc(sub)+'</text>';
  return o+'</g>';
 }
 /* ---- themed intros (one per project), keyframes [ip,x,y,rot,scale,opacity], driven from the render loop ---- */
