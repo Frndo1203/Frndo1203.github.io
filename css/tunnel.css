@@ -63,3 +63,7 @@ html:not(.st) #world .pl.f.front.live .ff a.pill{pointer-events:auto;cursor:poin
 html.st .tunnel{height:calc(100vh - var(--nav));min-height:640px}
 html.st .stage{position:relative;top:0;height:100%}
 html.st .endtxt,html.st .pline{display:none}
+
+/* Static copies of the four cards, written into index.html by build/prerender.mjs for the print layout (css/print.css).
+   Never shown on screen; with script, tunnel.js replaces #world and they are gone. */
+@media screen{#world .pl[data-pre]{display:none}}

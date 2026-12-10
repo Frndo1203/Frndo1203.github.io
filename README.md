@@ -21,6 +21,7 @@ URL options:
 - `css/`: `fonts.css`, `base.css` (tokens, nav), `tunnel.css` (hero), `sections.css`, `diagrams.css`. Link order matters.
 - `js/`: ES modules. `mode.js` runs first in the head. `main.js` starts `ui.js` (filters, reveals, menu) and `tunnel.js` (scroll tunnel, project cards). `diagrams.js` draws the architecture diagrams.
 - `assets/icons/`: diagram icons. Simple Icons (CC0) for Airflow, Claude, dbt, DuckDB, FastAPI, Fly.io, MCP, PostgreSQL, Prefect and dlt (not used). `evidence.svg` and `pluggy.svg` are generic glyphs drawn for this site. Brand names belong to their owners.
+- `build/prerender.mjs`: optional, offline. Writes the four tunnel cards with their diagrams into `index.html` (inside `#world`) so the A4 print works without JavaScript. They are hidden on screen and replaced by the script. Run `node build/prerender.mjs` after changing the project text in `#pcards`, `js/diagrams.js`, `js/cards.js` or `assets/icons/`. `--check` only reports whether `index.html` is up to date. The site is served fine without ever running it.
 - `fonts/`: Instrument Serif, Instrument Sans and DM Mono, latin subset, with their OFL licenses.
 - `assets/favicon/`, `cv/Fernando_Oliveira_CV.pdf`: kept from the previous site.
 

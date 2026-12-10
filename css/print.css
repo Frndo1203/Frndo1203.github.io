@@ -2,7 +2,8 @@
    Everything here sits inside @media print, so the screen layout is not touched.
    The "final state" rules below repeat the html.st rules (base.css, sections.css, diagrams.css, tunnel.css)
    because html.st is only set by script; keep the two in step.
-   html.js is set by js/mode.js. Without it there are no tunnel cards, so the #pcards grid stays and is printed as paper cards. */
+   The four tunnel cards are prerendered into #world in index.html (build/prerender.mjs), so print is the same with and without script.
+   The #pcards grid is hidden because the cards replace it. */
 @page{size:A4 portrait;margin:12mm}
 @media print{
  :root{--fs-xl:64px;--wrap:100%}
@@ -42,13 +43,7 @@
  .f .fn{font-size:var(--fs-xl)}
  .f .fn.long{font-size:calc(var(--fs-xl)*.5)}
  .f .ff a.pill{pointer-events:none}
- html.js #pcards{display:none}
-
- /* without script: the Projects grid is the only copy of the four projects, print it as paper cards */
- html:not(.js) .pcards{display:block}
- html:not(.js) .pc{margin:0 0 20px!important;min-height:0;background:#EDE6D6;color:var(--ink);border-color:var(--paper)}
- html:not(.js) .pc .num,html:not(.js) .pc .stk{color:#5d6258}
- html:not(.js) .pc .chip{color:var(--ink)!important}
+ #pcards{display:none}
 
  /* other sections: keep blocks whole */
  .ai,.fr,.nc,.ncards,.at,.fact,.crow,.er,.pc,.cvrow{break-inside:avoid}

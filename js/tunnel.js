@@ -2,7 +2,8 @@
    camera table, scroll progress and render loop. Moved from the locked mock; numbers and timings unchanged.
    The four projects are read back from the #pcards markup so the text lives in one place. */
 import { H, STATIC, CAP, $, $$, clamp, sm, eio, lerp, esc } from './util.js';
-import { diagSVG, ixUpdate } from './diagrams.js';
+import { ixUpdate } from './diagrams.js';
+import { cardHTML } from './cards.js';
 
 export function initTunnel() {
 var PROJ=$$("#pcards .pc").map(function(a){var r=$(".rn",a);return {n:$("h3",a).textContent,st:$(".chip",a).textContent,d:$("p",a).textContent,k:$(".stk",a).textContent,r:r?r.textContent:"",h:r&&$("a",r)?$("a",r).getAttribute("href"):"",pend:r&&r.getAttribute("data-pending")||""}});
@@ -45,7 +46,7 @@ function build(){
  var nbg=innerWidth<=700?10:18;
  BG.slice(0,nbg).forEach(function(b,i){var e=document.createElement("div");e.className="pl";e.innerHTML='<span class="i">'+String(i+1).padStart(2,"0")+'</span><span class="n">'+esc(b[0])+'</span><span class="m">'+esc(b[1])+'</span>';world.appendChild(e);bgEls.push({e:e,s:b[2]})});
  PROJ.forEach(function(p,i){var e=document.createElement("div");e.className="pl f";
-  e.innerHTML='<div class="ft"><span class="idx">0'+(i+1)+' / 04</span><span class="chip"><i></i>'+esc(p.st)+'</span></div><div class="sp"></div><div class="seq"><div class="scopy"><div class="fn'+(p.n.length>9?' long':'')+'">'+esc(p.n)+'</div><div class="fx"><p class="fd">'+esc(p.d)+'</p><p class="fs">'+esc(p.k)+'</p>'+(p.r?'<div class="ff">'+(p.h?'<a class="pill" href="'+esc(p.h)+'" target="_blank" rel="noopener" tabindex="-1">'+esc(p.r)+'</a>':'<span class="pill"'+(p.pend?' data-pending="'+p.pend+'"':'')+'>'+esc(p.r)+'</span>')+'</div>':'')+'</div></div><div class="dg">'+diagSVG(i,false)+diagSVG(i,true)+'</div></div>';
+  e.innerHTML=cardHTML(p,i);
   world.appendChild(e);ftEls.push({e:e,f:FEAT[i],i:i,a:e.querySelector("a.pill")})});
 }
 /* camera table (slows while a case is open) */
