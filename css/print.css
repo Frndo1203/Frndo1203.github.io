@@ -4,9 +4,10 @@
    because html.st is only set by script; keep the two in step.
    The four tunnel cards are prerendered into #world in index.html (build/prerender.mjs), so print is the same with and without script.
    The #pcards grid is hidden because the cards replace it. */
-@page{size:A4 portrait;margin:12mm}
+/* margin 0 so the dark background reaches the page edge; the 12mm of breathing room is padding inside the sections */
+@page{size:A4 portrait;margin:0}
 @media print{
- :root{--fs-xl:64px;--wrap:100%}
+ :root{--fs-xl:64px;--wrap:calc(100% - 2*var(--pm));--pm:12mm}
  html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:visible}
 
  /* final state, same as html.st */
@@ -22,7 +23,7 @@
 
  /* page 1: hero, stacked and left-aligned */
  .tunnel{height:auto!important;min-height:0!important}
- .stage{position:static!important;height:auto!important;min-height:0!important;overflow:visible!important;perspective:none!important;background:none;display:flex;flex-direction:column;align-items:flex-start;padding:0 0 16mm}
+ .stage{position:static!important;height:auto!important;min-height:0!important;overflow:visible!important;perspective:none!important;background:none;display:flex;flex-direction:column;align-items:flex-start;padding:var(--pm) var(--pm) 16mm}
  .world{position:static!important;display:contents}
  .htxt,.name,.side p,.btns,.side .loc{position:static!important;transform:none!important;opacity:1!important;text-align:left;margin:0;padding:0;width:auto;pointer-events:auto!important}
  .htxt{order:1;margin-top:8mm}
@@ -38,7 +39,12 @@
  #world .pl.f{order:10;position:static!important;transform:none!important;opacity:1!important;visibility:visible!important;filter:none!important;
   width:100%!important;height:auto!important;margin:0!important;display:flex;
   --bt:1!important;--bd:1!important;--dn:1!important;--dp:1!important;--pkt:0!important;--po:0!important;--ex:0!important;--to:1!important;
-  background:#EDE6D6;break-before:page;break-inside:avoid;padding:36px 36px 32px}
+  background:#EDE6D6;break-inside:avoid;padding:36px 36px 32px}
+ #world .pl.f ~ .pl.f{break-before:page;margin-top:var(--pm)!important}
+ /* the Projects heading comes before the cards; the one in the Projects section is hidden */
+ .phead{display:flex;order:9;justify-content:space-between;align-items:flex-end;width:100%;break-before:page;break-after:avoid;margin:0 0 8mm;padding-top:var(--pm)}
+ .phead h2{font:400 var(--fs-h2)/.9 var(--display);letter-spacing:-.03em}
+ .proj>.wrap>.sh{display:none}
  .f .dg{max-width:none;width:100%}
  .f .fn{font-size:var(--fs-xl)}
  .f .fn.long{font-size:calc(var(--fs-xl)*.5)}
@@ -53,9 +59,13 @@
  .ai:last-child{break-after:avoid}
  .ah{padding:20px 0}
  .ap ul{padding-bottom:20px}
+ .pos{break-before:page}
  .acc{break-after:avoid}
  .cvrow{break-before:avoid;margin-top:24px}
  .erows{break-before:avoid}
- .contact{padding-bottom:0}
- footer{padding-bottom:0}
+ .ag,.at{display:block}
+ .at .lead{margin-bottom:32px;max-width:none}
+ .at .facts{max-width:none}
+ /* 12mm of room at the top and bottom of every page, also where a section continues on the next page */
+ .pos,.proj,.work,.how,.nums,.about,.contact,footer{padding-top:var(--pm);padding-bottom:var(--pm);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 }

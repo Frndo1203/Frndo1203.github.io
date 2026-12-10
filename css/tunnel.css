@@ -25,6 +25,7 @@
 html:not(.st) #world .pl.f.front.live .ff a.pill{pointer-events:auto;cursor:pointer}
 .f .ff a.pill:hover{text-decoration:underline}
 .f .ff a.pill:focus-visible{outline-color:var(--ink)}
+.phead{display:none}
 .fog{position:absolute;inset:0;z-index:2;pointer-events:none;
  background:radial-gradient(ellipse 36% 22% at 50% 50%,rgba(14,18,16,.9) 0,rgba(14,18,16,.62) 55%,rgba(14,18,16,0) 100%),
  linear-gradient(to top,rgba(14,18,16,.82) 0,rgba(14,18,16,0) 34%)}
