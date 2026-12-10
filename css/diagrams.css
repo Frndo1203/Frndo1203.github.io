@@ -11,7 +11,7 @@
 .dsvg .dn.out .nb{fill:rgba(14,18,16,.07);stroke:var(--ink)}
 .dsvg .dn.sto .nb{stroke-dasharray:5 4}
 .dsvg .dacc{fill:var(--lime);stroke:var(--ink);stroke-width:1}
-.dsvg .nl{font:600 17.5px var(--sans);fill:var(--ink)}
+.dsvg .nl{font:500 17.5px var(--sans);fill:var(--ink)}
 .dsvg .nl.g{font-size:14.5px}
 .dsvg .ns{font:400 12.5px var(--sans);fill:rgba(14,18,16,.62)}
 .dsvg .ns.g{font-size:11.5px}

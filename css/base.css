@@ -14,7 +14,7 @@
  ======================================================================= */
 :root{
  --bg:#0E1210;--bg-2:#131A16;--line:rgba(237,230,214,.16);--paper:#EDE6D6;--muted:#8C9187;--ink:#0E1210;--lime:#C9E265;
- --display:"Instrument Serif",Georgia,serif;--text:"Instrument Sans",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace;
+ --display:"Instrument Serif",Georgia,serif;--text:"Instrument Sans",system-ui,sans-serif;--sans:var(--text);--mono:"DM Mono",ui-monospace,monospace;
  --fs-xl:156px;--fs-dl:78px;--fs-h2:72px;--fs-h3:34px;--fs-lead:22px;--fs-body:17px;--fs-small:14px;--fs-mono:12px;
  --pad:144px;--wrap:min(1200px,100% - 80px);--nav:72px;--gut:24px;
  --dur-1:200ms;--dur-2:400ms;--dur-3:700ms;--dur-4:1200ms;
