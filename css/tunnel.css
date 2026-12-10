@@ -63,4 +63,3 @@ html:not(.st) #world .pl.f.front.live .ff a.pill{pointer-events:auto;cursor:poin
 html.st .tunnel{height:calc(100vh - var(--nav));min-height:640px}
 html.st .stage{position:relative;top:0;height:100%}
 html.st .endtxt,html.st .pline{display:none}
-@media print{.tunnel{height:calc(100vh - var(--nav))!important;min-height:640px}.stage{position:relative!important;top:0!important;height:100%!important}.endtxt,.pline,.nav{display:none!important}.rv{opacity:1!important;transform:none!important}}

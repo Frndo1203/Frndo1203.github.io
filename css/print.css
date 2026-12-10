@@ -1,0 +1,66 @@
+/* PRINT: A4 portrait, final state, no script needed.
+   Everything here sits inside @media print, so the screen layout is not touched.
+   The "final state" rules below repeat the html.st rules (base.css, sections.css, diagrams.css, tunnel.css)
+   because html.st is only set by script; keep the two in step.
+   html.js is set by js/mode.js. Without it there are no tunnel cards, so the #pcards grid stays and is printed as paper cards. */
+@page{size:A4 portrait;margin:12mm}
+@media print{
+ :root{--fs-xl:64px;--wrap:100%}
+ html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:visible}
+
+ /* final state, same as html.st */
+ .rv{opacity:1!important;transform:none!important;transition:none!important}
+ .pgrid path{stroke-dashoffset:0;transition:none}
+ .ap{transition:none}
+ .ruler b{transform:none}
+ .dsvg .de{stroke-dashoffset:0}
+ .dsvg .dn{opacity:1}
+ .dsvg .dp,.dsvg .ixg{opacity:0;display:none}
+ .f .fn,.f .fx{opacity:1;transform:none}
+ .nav,.skip,.plate,.endtxt,.pline,.hbar,.fog,#world .pl:not(.f){display:none!important}
+
+ /* page 1: hero, stacked and left-aligned */
+ .tunnel{height:auto!important;min-height:0!important}
+ .stage{position:static!important;height:auto!important;min-height:0!important;overflow:visible!important;perspective:none!important;background:none;display:flex;flex-direction:column;align-items:flex-start;padding:0 0 16mm}
+ .world{position:static!important;display:contents}
+ .htxt,.name,.side p,.btns,.side .loc{position:static!important;transform:none!important;opacity:1!important;text-align:left;margin:0;padding:0;width:auto;pointer-events:auto!important}
+ .htxt{order:1;margin-top:8mm}
+ .htxt .mono{margin-bottom:22px}
+ .tag{margin:0;max-width:none;text-wrap:wrap}
+ .side{display:contents}
+ .side p:not(.loc){order:2;margin-top:24px!important;max-width:34em;font-size:16px}
+ .name{order:3;margin-top:40px!important;white-space:normal;font-size:var(--fs-xl)}
+ .btns{order:4;margin-top:24px!important;margin-bottom:0}
+ .side .loc{order:5;margin-top:16px!important}
+
+ /* one project card per page, final state, paper */
+ #world .pl.f{order:10;position:static!important;transform:none!important;opacity:1!important;visibility:visible!important;filter:none!important;
+  width:100%!important;height:auto!important;margin:0!important;display:flex;
+  --bt:1!important;--bd:1!important;--dn:1!important;--dp:1!important;--pkt:0!important;--po:0!important;--ex:0!important;--to:1!important;
+  background:#EDE6D6;break-before:page;break-inside:avoid;padding:36px 36px 32px}
+ .f .dg{max-width:none;width:100%}
+ .f .fn{font-size:var(--fs-xl)}
+ .f .fn.long{font-size:calc(var(--fs-xl)*.5)}
+ .f .ff a.pill{pointer-events:none}
+ html.js #pcards{display:none}
+
+ /* without script: the Projects grid is the only copy of the four projects, print it as paper cards */
+ html:not(.js) .pcards{display:block}
+ html:not(.js) .pc{margin:0 0 20px!important;min-height:0;background:#EDE6D6;color:var(--ink);border-color:var(--paper)}
+ html:not(.js) .pc .num,html:not(.js) .pc .stk{color:#5d6258}
+ html:not(.js) .pc .chip{color:var(--ink)!important}
+
+ /* other sections: keep blocks whole */
+ .ai,.fr,.nc,.ncards,.at,.fact,.crow,.er,.pc,.cvrow{break-inside:avoid}
+ .how,.about,.contact,.pos{break-inside:avoid}
+ .sh,.ear .top,.how h2{break-after:avoid}
+ .ear .top{break-inside:avoid}
+ .ai:last-child{break-after:avoid}
+ .ah{padding:20px 0}
+ .ap ul{padding-bottom:20px}
+ .acc{break-after:avoid}
+ .cvrow{break-before:avoid;margin-top:24px}
+ .erows{break-before:avoid}
+ .contact{padding-bottom:0}
+ footer{padding-bottom:0}
+}
