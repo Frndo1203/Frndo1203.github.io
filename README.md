@@ -26,7 +26,7 @@ URL options:
 
 ## Open placeholders
 
-Search for `data-pending` in `index.html` and `js/diagrams.js`. Each one has a comment saying what is missing: email, photo, the Forge and financas sub-labels, the Pitwall and pokemon-tcg GitHub links, the Contact "Get in touch" target and the "Full CV" button.
+Search for `data-pending` in `index.html` and `js/diagrams.js`. Two are left: `verificar-forge` and `verificar-financas`, the node sub-labels of the Forge and financas diagrams, still to be confirmed.
 
 ## Publishing
 
