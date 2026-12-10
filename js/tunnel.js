@@ -145,10 +145,9 @@ function render(p){
   e.style.setProperty("--pkt",pkt.toFixed(3));
   e.style.setProperty("--po",(STATIC?0:1).toFixed(3));
   e.classList.toggle("front",front);
-  /* the tunnel pill is a link only while its card is open in front; otherwise it is out of the tab order */
+  /* the tunnel pill is a link only while its card is open in front (pointer only; it stays out of the tab order, the Projects section has the same links) */
   var live=front&&!STATIC&&op>.9;
   e.classList.toggle("live",live);
-  if(o.a)o.a.tabIndex=live?0:-1;
  });
  if(!STATIC){
   var idx=clamp(Math.floor((p-WIN0+.02)/WSTEP),0,3);
