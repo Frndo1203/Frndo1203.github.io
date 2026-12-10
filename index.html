@@ -91,14 +91,12 @@
  <div class="wrap">
   <div class="sh rv"><h2>Projects</h2><span class="mono">04 selected</span></div>
   <div class="pcards" id="pcards">
-   <!-- github-pitwall: the Pitwall repo pill ("GitHub", text, no link) is not in the mock; nothing visible was added. Link candidate in T-015 item 4. -->
-   <article class="pc rv" data-pending="github-pitwall"><div class="top"><span class="num">01 / 04</span><span class="chip" style="color:var(--paper)"><i></i>In progress</span></div><h3>Pitwall</h3><p>An AI on-call engineer for data pipelines, evaluated against planted faults.</p><div class="stk">FastAPI, Python, Airflow, DuckDB, dbt, LLM agent</div></article>
+   <article class="pc rv"><div class="top"><span class="num">01 / 04</span><span class="chip" style="color:var(--paper)"><i></i>In progress</span></div><h3>Pitwall</h3><p>An AI on-call engineer for data pipelines, evaluated against planted faults.</p><div class="stk">FastAPI, Python, Airflow, DuckDB, dbt, LLM agent</div><div class="rn"><a href="https://github.com/Frndo1203/pitwall">GitHub</a></div></article>
    <!-- verificar-forge: node sub-labels in js/diagrams.js are still to be confirmed with Fernando. -->
    <article class="pc rv" data-pending="verificar-forge"><div class="top"><span class="num">02 / 04</span><span class="chip" style="color:var(--paper)"><i></i>Published, v1.2.0</span></div><h3>Forge</h3><p>A development-workflow plugin for Claude Code: dispatch, verify, correct.</p><div class="stk">Claude Code plugin</div><div class="rn">Private repository</div></article>
    <!-- verificar-financas: node sub-labels in js/diagrams.js are still to be confirmed with Fernando. -->
    <article class="pc rv" data-pending="verificar-financas"><div class="top"><span class="num">03 / 04</span><span class="chip" style="color:var(--paper)"><i></i>Running, private</span></div><h3>financas</h3><p>A personal finance tool on Open Finance data: a read-only sync, an analytics layer and an MCP server an assistant can query.</p><div class="stk">Python, DuckDB, MCP, OAuth, Fly.io, LLM categorizer</div><div class="rn">Private repository</div></article>
-   <!-- github-pokemon: "GitHub" repo pill is plain text, no link yet (T-015 item 4). -->
-   <article class="pc rv"><div class="top"><span class="num">04 / 04</span><span class="chip" style="color:var(--paper)"><i></i>Early stage</span></div><h3>pokemon-tcg</h3><p>Card collection tracker built as a data engineering design patterns lab.</p><div class="stk">Prefect, PostgreSQL, DuckDB, dbt, Evidence.dev</div><div class="rn" data-pending="github-pokemon">GitHub</div></article>
+   <article class="pc rv"><div class="top"><span class="num">04 / 04</span><span class="chip" style="color:var(--paper)"><i></i>Early stage</span></div><h3>pokemon-tcg</h3><p>Card collection tracker built as a data engineering design patterns lab.</p><div class="stk">Prefect, PostgreSQL, DuckDB, dbt, Evidence.dev</div><div class="rn"><a href="https://github.com/Frndo1203/pokemon-tcg">GitHub</a></div></article>
   </div>
   <div class="ear">
    <div class="top rv">
@@ -126,8 +124,7 @@
 
 <section class="work" id="work">
  <div class="wrap">
-  <!-- full-cv-missing: no "Full CV" button on purpose (not in the mock). cv/Fernando_Oliveira_CV.pdf is in the repo, not linked. T-015 item 6. -->
-  <div class="sh rv" data-pending="full-cv-missing"><h2>Work</h2><span class="mono">2020 to 2026</span></div>
+  <div class="sh rv"><h2>Work</h2><span class="mono">2020 to 2026</span></div>
   <div class="acc rv" id="acc">
    <div class="ai open"><button class="ah" aria-expanded="true" aria-controls="ap0"><span class="pd">May 2025 to July 2026</span><span class="co">RHEI</span><span class="ro">Data Engineer, contractor, remote, Canada</span><span class="pm"></span></button><div class="ap" id="ap0" role="region"><div><ul><li>Was the first data engineer on the social-media analytics platform behind Made, RHEI's AI product for content creators. Built it end to end: ingestion, lakehouse, streaming and AI enrichment.</li><li>Built real-time ingestion from AWS (ECS, Celery, SQS, SNS) into Databricks with Autoloader, PySpark and Delta Lake, which turned raw YouTube and TikTok activity into analytics-ready data.</li><li>Moved real-time LLM enrichment to Databricks ai_query Model Serving with response caching, which lowered OpenAI inference costs and removed a recurring cost-spike risk.</li></ul></div></div></div>
    <div class="ai"><button class="ah" aria-expanded="false" aria-controls="ap1"><span class="pd">May 2024 to May 2025</span><span class="co">Wiley</span><span class="ro">Senior Data Engineer, contractor, remote, United States</span><span class="pm"></span></button><div class="ap" id="ap1" role="region"><div><ul><li>Led the migration from Snowflake to a Trino and dbt lakehouse, which cut annual infrastructure costs by tens of thousands of dollars.</li><li>Built an ingestion engine (Spark, Airflow, Airbyte, Kubernetes) that cut onboarding time for new data sources by 80%.</li><li>Deployed OpenMetadata on Kubernetes with automated lineage and quality profiling, which saved about $300k a year in storage and pipeline costs.</li></ul></div></div></div>
@@ -137,6 +134,7 @@
    <div class="ai"><button class="ah" aria-expanded="false" aria-controls="ap5"><span class="pd">Apr 2021 to Dec 2021</span><span class="co">Serasa Experian</span><span class="ro">Junior Data Engineer, via DTI (consulting)</span><span class="pm"></span></button><div class="ap" id="ap5" role="region"><div><ul><li>Built end-to-end pipelines for the Black Friday dashboards that handled burst volumes during Brazil's largest e-commerce events.</li><li>Built validation steps that reconciled dashboard figures against source systems while the event was live.</li></ul></div></div></div>
    <div class="ai"><button class="ah" aria-expanded="false" aria-controls="ap6"><span class="pd">Feb 2020 to Apr 2021</span><span class="co">AutoTech, junior enterprise</span><span class="ro">Data Engineer, Mechatronics Engineering, IFCE</span><span class="pm"></span></button><div class="ap" id="ap6" role="region"><div><ul><li>Co-founded the company and led data engineering, covering data modeling and data visualization with Power BI, Python and SQL.</li><li>Built data solutions for construction companies that improved operational efficiency by 15% per building. Trained team members in Power BI and sold analytics dashboards to small businesses.</li></ul></div></div></div>
   </div>
+  <div class="cvrow rv"><a class="pill" href="cv/Fernando_Oliveira_CV.pdf">Full CV</a></div>
  </div>
 </section>
 
@@ -169,8 +167,6 @@
  <div class="wrap">
   <div class="sh rv"><h2>About</h2></div>
   <div class="ag">
-   <!-- photo: placeholder from the mock, no portrait yet. T-015 item 2. -->
-   <div class="ph rv" data-pending="photo" role="img" aria-label="Photo placeholder"><span>[PHOTO: B&amp;W portrait placeholder]</span></div>
    <div class="at rv">
     <p class="lead">I'm a data engineer with 6+ years of experience building production data platforms on Databricks, Spark, Snowflake, dbt and Airflow. I work as an embedded contract engineer with international teams. Much of my earlier work was with financial data, at XP Inc., Pluxee and Serasa Experian. At RHEI I was the first data engineer on the platform behind an AI product: a medallion lakehouse, streaming pipelines and LLM inference in production. I also build AI-agent tooling that speeds up how pipelines get built.</p>
     <div class="fact"><span class="mono">Experience</span><div>6+ years in data, since co-founding a junior enterprise at IFCE in February 2020</div></div>
@@ -186,12 +182,10 @@
   <div class="sh rv"><h2>Contact</h2></div>
   <div class="rv">
    <p class="lead">Email me or reach out on LinkedIn if you need a data engineer on your team.</p>
-   <!-- email: "[email]" is plain text, no mailto link yet. T-015 item 1. -->
-   <div class="crow"><span class="mono">Email</span><span data-pending="email">[email]</span></div>
+   <div class="crow"><span class="mono">Email</span><a href="mailto:oliveirafer06@gmail.com">oliveirafer06@gmail.com</a></div>
    <div class="crow"><span class="mono">LinkedIn</span><a href="https://linkedin.com/in/fernando-oliveira-software-engineer">linkedin.com/in/fernando-oliveira-software-engineer</a></div>
    <div class="crow"><span class="mono">GitHub</span><a href="https://github.com/Frndo1203">github.com/Frndo1203</a></div>
-   <!-- get-in-touch-contact: this pill points to its own section (#contact) until the email is chosen. T-015 item 5. -->
-   <a class="pill bigpill" data-pending="get-in-touch-contact" href="#contact">Get in touch</a>
+   <a class="pill bigpill" href="mailto:oliveirafer06@gmail.com">Get in touch</a>
   </div>
  </div>
 </section>
