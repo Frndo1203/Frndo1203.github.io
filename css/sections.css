@@ -119,12 +119,13 @@ html.st .ap{transition:none}
 /* ABOUT */
 .about{padding:0 0 var(--pad)}
 .ag{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut)}
-.at{grid-column:1/10}
-.at .lead{font-size:var(--fs-lead);line-height:1.45;max-width:34em;margin-bottom:48px}
+.at{grid-column:1/13;display:grid;grid-template-columns:subgrid;align-items:start}
+.at .lead{grid-column:1/8;font-size:var(--fs-lead);line-height:1.45;max-width:34em}
+.at .facts{grid-column:8/13}
 .fact{display:grid;grid-template-columns:150px 1fr;gap:var(--gut);padding:18px 0;border-top:1px solid var(--line)}
 .fact:last-child{border-bottom:1px solid var(--line)}
 .fact div{font-size:16px}
-@media (max-width:700px){.ag{display:block}.fact{grid-template-columns:1fr;gap:6px}}
+@media (max-width:700px){.ag,.at{display:block}.at .lead{margin-bottom:48px}.fact{grid-template-columns:1fr;gap:6px}}
 
 /* CONTACT */
 .contact{padding:0 0 var(--pad)}
