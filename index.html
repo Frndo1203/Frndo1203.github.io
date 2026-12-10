@@ -2,380 +2,211 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fernando Oliveira, Senior Data &amp; AI Engineer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fernando Oliveira · Senior Data &amp; AI Engineer</title>
 <meta name="description" content="Data platforms and AI systems, built to run in production.">
-<meta name="theme-color" content="#0E0E10">
+<meta name="theme-color" content="#0E1210">
 <link rel="icon" href="assets/favicon/favicon-32.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="assets/favicon/favicon-16.png" type="image/png" sizes="16x16">
 <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
-<script>(function(d){d.classList.add("js");if(/[?&]static=1/.test(location.search))d.classList.add("is-static")})(document.documentElement)</script>
-<link rel="stylesheet" href="css/portfolio.css">
-<link rel="stylesheet" href="css/hero-funil.css">
-<link rel="stylesheet" href="css/pagina.css">
+<link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-400-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<script src="js/mode.js"></script>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/tunnel.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/diagrams.css">
+<noscript><style>
+/* Without JavaScript: everything visible, hero is one screen, menu button hidden (footer repeats the links). */
+.rv{opacity:1;transform:none}
+.pgrid path{stroke-dashoffset:0}
+.tunnel{height:calc(100vh - var(--nav));min-height:640px}
+.stage{position:relative;top:0;height:100%}
+.endtxt,.pline{display:none}
+.nav .menu{display:none!important}
+</style></noscript>
 </head>
-<body id="top">
-<a class="skip" href="#main">Skip to content</a>
+<body>
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="#top">Fernando Oliveira</a>
-    <nav class="nav" id="nav" aria-label="Main">
-<a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a>
-    </nav>
-    <button class="menu-btn" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><i aria-hidden="true"></i>Menu</button>
+<a class="skip" href="#positioning">Skip to content</a>
+
+<header class="nav" id="nav">
+ <div class="wrap">
+  <a class="wm" href="#top">Fernando Oliveira</a>
+  <div class="r">
+   <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+   </ul>
+   <a class="pill" href="#contact">Get in touch</a>
+   <button class="pill menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
+ </div>
 </header>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-airflow" viewBox="0 0 24 24"><path d="M17.195 16.822l4.002-4.102C23.55 10.308 23.934 5.154 24 .43a.396.396 0 0 0-.246-.373.392.392 0 0 0-.437.09l-6.495 6.658-4.102-4.003C10.309.45 5.154.066.43 0H.423a.397.397 0 0 0-.277.683l6.658 6.494-4.003 4.103C.45 13.692.065 18.846 0 23.57a.398.398 0 0 0 .683.282l6.494-6.657 3.934 3.837.17.165c2.41 2.353 7.565 2.737 12.288 2.803h.006a.397.397 0 0 0 .277-.683l-6.657-6.495zm-.409-9.476c.04.115.05.24.031.344-.17.96-1.593 2.538-4.304 3.87a.597.597 0 0 0-.08-.079c1.432-3.155 1.828-5.61 1.175-7.322l3.058 2.984.12.203zm-.131 9.44a.73.73 0 0 1-.347.031c-.96-.171-2.537-1.594-3.87-4.307a.656.656 0 0 0 .08-.078l-.001.001c3.155 1.432 5.61 1.83 7.324 1.174l-2.969 3.043M23.568.392a.05.05 0 0 1 .052-.011c.018.006.03.024.029.043-.065 4.655-.437 9.726-2.703 12.05-1.53 1.565-4.326 1.419-8.283-.377.006-.037.021-.07.02-.108 0-.044-.017-.082-.026-.123 2.83-1.39 4.315-3.037 4.506-4.115.057-.322-.009-.542-.102-.688l6.507-6.67V.392zM.393.43A.045.045 0 0 1 .382.38C.39.36.403.343.425.35c4.655.065 9.727.438 12.05 2.703l.002.002c1.56 1.527 1.415 4.323-.379 8.28-.033-.005-.062-.02-.097-.02h-.008c-.045.001-.084.019-.126.027-1.39-2.83-3.037-4.314-4.115-4.506-.323-.057-.542.01-.688.103L.393.43zm11.94 11.563a.331.331 0 0 1-.327.335H12a.332.332 0 0 1-.004-.661c.172.016.333.144.335.326h.002zm-5.12 4.661a.722.722 0 0 1-.03-.345c.17-.96 1.595-2.54 4.309-3.873.013.016.019.035.033.05.013.012.03.017.044.028-1.434 3.158-1.83 5.613-1.177 7.326l-3.041-2.967m-.006-9.659a.735.735 0 0 1 .345-.031c.961.17 2.54 1.594 3.871 4.306a.597.597 0 0 0-.079.08c-2.167-.983-4.007-1.484-5.498-1.484-.68 0-1.289.103-1.825.308L7.128 7.35M.43 23.607c-.018.018-.038.015-.052.01-.019-.007-.028-.021-.028-.043.065-4.654.437-9.725 2.703-12.049 1.527-1.565 4.325-1.419 8.286.378-.006.035-.02.067-.02.104 0 .043.018.083.026.124-2.831 1.391-4.317 3.04-4.51 4.117-.057.322.01.542.103.688L.43 23.607zm23.144.042c-4.655-.065-9.726-.437-12.05-2.703l-.005-.006c-1.56-1.526-1.412-4.322.383-8.279.033.005.064.02.098.02h.009c.043 0 .08-.018.122-.027 1.39 2.832 3.036 4.317 4.115 4.51.083.014.16.021.23.021a.776.776 0 0 0 .45-.133l6.68 6.516c.02.02.016.04.01.052a.042.042 0 0 1-.042.029z"/></symbol>
-<symbol id="i-dbt" viewBox="0 0 24 24"><path d="M17.9004 9.3763a8.1488 8.1488 0 0 0-3.0421-3.1206l1.7708.8385a10.2874 10.2874 0 0 1 3.74 3.0007l3.234-5.9295a2.8546 2.8546 0 0 0-.0611-2.9604C22.7566.0371 21.2112-.3409 19.9754.3327l-5.8749 3.2101a4.3612 4.3612 0 0 1-4.1761 0L4.1769.408a2.8545 2.8545 0 0 0-2.9592.0632c-1.1673.7853-1.5452 2.33-.8723 3.5655L3.55 9.9106a4.3612 4.3612 0 0 1 0 4.1772l-3.1272 5.743a2.86 2.86 0 0 0 .085 2.9974c.794 1.1438 2.3225 1.5054 3.5448.8385l6.0581-3.3049a10.2877 10.2877 0 0 1-3.0051-3.7454l-.8374-1.7708a8.148 8.148 0 0 0 3.1206 3.0421l10.5832 5.779c1.2213.666 2.7481.3055 3.5426-.8363a2.8699 2.8699 0 0 0 .0796-3.0018L17.9004 9.3763zm3.3801-7.7351c.6022 0 1.0904.4882 1.0904 1.0904s-.4882 1.0904-1.0904 1.0904-1.0904-.4882-1.0904-1.0904.4882-1.0904 1.0904-1.0904zM2.7442 3.822c-.6022 0-1.0904-.4882-1.0904-1.0904s.4882-1.0904 1.0904-1.0904 1.0904.4882 1.0904 1.0904S3.3464 3.822 2.7442 3.822zm0 18.5363c-.6022 0-1.0904-.4882-1.0904-1.0904 0-.6022.4882-1.0904 1.0904-1.0904s1.0904.4882 1.0904 1.0904c0 .6022-.4882 1.0904-1.0904 1.0904zm10.3585-11.4489c-1.2008-.0035-2.177.9672-2.1805 2.1679a2.1738 2.1738 0 0 0 .7052 1.6091c-1.4872-.2091-2.5234-1.5843-2.3142-3.0716.2091-1.4872 1.5843-2.5234 3.0716-2.3142a2.7194 2.7194 0 0 1 2.3142 2.3142 2.1623 2.1623 0 0 0-1.5963-.7054zm8.1778 11.4489c-.6022 0-1.0904-.4882-1.0904-1.0904 0-.6022.4882-1.0904 1.0904-1.0904s1.0904.4882 1.0904 1.0904c0 .6022-.4882 1.0904-1.0904 1.0904z"/></symbol>
-<symbol id="i-duckdb" viewBox="0 0 24 24"><path d="M12 0C5.363 0 0 5.363 0 12s5.363 12 12 12 12-5.363 12-12S18.637 0 12 0zM9.502 7.03a4.974 4.974 0 0 1 4.97 4.97 4.974 4.974 0 0 1-4.97 4.97A4.974 4.974 0 0 1 4.532 12a4.974 4.974 0 0 1 4.97-4.97zm6.563 3.183h2.351c.98 0 1.787.782 1.787 1.762s-.807 1.789-1.787 1.789h-2.351v-3.551z"/></symbol>
-<symbol id="i-prefect" viewBox="0 0 24 24"><path d="M12 8.003 4.288 4.002 12 0l7.713 4v8.004L12 16v8l-7.71-4v-8L12 16V8.003Z"/></symbol>
-<symbol id="i-postgresql" viewBox="0 0 24 24"><path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></symbol>
-<symbol id="i-flyio" viewBox="0 0 24 24"><path d="M11.987 0c-2.45-.01-5.002.925-6.541 2.897-1.17 1.502-1.664 3.474-1.49 5.356.29 2.112 1.476 3.96 2.676 5.672a41.5 41.5 0 0 0 4.216 4.831c-1.063.832-1.943 2.286-1.357 3.644.821 2.32 4.665 2.05 5.122-.372.39-1.288-.694-2.533-1.428-3.309 2.388-2.431 4.706-5.036 6.17-8.145.595-1.32.902-2.802.614-4.24-.28-2.341-1.823-4.473-3.967-5.46C14.76.266 13.364.016 11.987 0m-.236 1.577v15.534C9.881 13.483 7.724 9.266 8.73 5.069c.35-1.539 1.253-3.309 3.02-3.492m1.996.04c1.534.357 3.031 1.096 3.906 2.48 1.3 1.93 1.318 4.55.1 6.521-1.268 2.395-3.06 4.463-4.916 6.415 1.472-2.974 3.074-6.106 3.182-9.5-.043-2.08-.438-4.612-2.272-5.916M11.97 20.103c.848.342 1.597 1.983.153 2.173-.664.15-1.367-.599-.995-1.222.213-.355.488-.73.842-.95"/></symbol>
-</svg>
 
 <main id="main">
-  <section class="hero hero-funnel" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
-<div class="hero-copy">
+<section class="tunnel" id="top" aria-label="Introduction">
+ <div class="stage" id="stage">
+  <div class="world" id="world" aria-hidden="true"></div>
+  <div class="fog"></div>
+  <div class="htxt" id="htxt">
+   <span class="mono">Senior Data &amp; AI Engineer</span>
+   <p class="tag">Data platforms and AI systems, built to run in production.</p>
+  </div>
+  <h1 class="name" id="hname">Fernando Oliveira</h1>
+  <div class="side" id="hside">
+   <p>Real-time streaming, lakehouse and Snowflake and dbt architectures, and cost-aware AI data engineering.</p>
+   <div class="btns"><a class="btn f1" href="#projects">See projects</a><a class="btn" href="#contact">Get in touch</a></div>
+   <p class="loc">Fortaleza, Brazil. Working remotely with teams across the Americas and Europe.</p>
+  </div>
+  <div class="endtxt" id="endtxt"><p>See the four projects.</p><a class="pill" href="#projects" style="background:var(--paper);color:var(--ink)">See projects</a></div>
+  <div class="hbar"><span class="mono" id="hint" style="color:var(--paper);opacity:.8">scroll to enter</span><span class="cnt" id="cnt">01 <i>/ 04</i></span></div>
+  <div class="pline" id="pline"></div>
+ </div>
+</section>
 
-<h1 id="hero-title">Fernando Oliveira</h1>
-<p class="role">Senior Data &amp; AI Engineer</p>
-<p class="tagline">Data platforms and AI systems, built to run in production.</p>
-<p class="summary">Real-time streaming, lakehouse and Snowflake and dbt architectures, and cost-aware AI data engineering.</p>
-<p class="actions"><a class="btn btn-p" href="#projects">See projects</a><a class="btn btn-s" href="#contact">Get in touch</a><a class="btn btn-g" href="https://www.linkedin.com/in/fernando-oliveira-software-engineer/" rel="me">LinkedIn</a></p>
-<p class="loc">Fortaleza, Brazil. Working remotely with teams across the Americas and Europe.</p>
-</div>
-<div class="hero-flow">
-<p class="sample">Sample data</p>
-<div class="flow" role="img" aria-label="Sample data flow. Seven generic sources — Events, Files, APIs, Spreadsheets, App DB, Docs and Logs — converge through a funnel into Ingest and Store, then Transform, Retrieve, LLM, Guardrails and Answer. A question enters at Retrieve. A dashed evals loop returns from Answer to Retrieve. Only the Answer node lights up.">
-<div class="flow-desk" role="presentation">
-<ul class="sources">
-<li class="src" data-k="events"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="8" r="1.4"/><circle cx="12" cy="5" r="1.4"/><circle cx="18" cy="9" r="1.4"/><path d="M4 16h5M11 15h4M16 18h4"/></svg><span class="src-lab">Events</span><span class="dot" aria-hidden="true"></span></li>
-<li class="src" data-k="files"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h7l3 3v13H8z"/><path d="M15 4v3h3"/><path d="M10 12h6M10 15h4"/></svg><span class="src-lab">Files</span><span class="dot" aria-hidden="true"></span></li>
-<li class="src" data-k="apis"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8V5h8v3M8 16v3h8v-3"/><rect x="6" y="8" width="12" height="8" rx="1"/></svg><span class="src-lab">APIs</span><span class="dot" aria-hidden="true"></span></li>
-<li class="src" data-k="sheets"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="1"/><path d="M5 9h14M5 14h14M10 4v16"/></svg><span class="src-lab">Spreadsheets</span><span class="dot" aria-hidden="true"></span></li>
-<li class="src" data-k="appdb"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12M6 12h12M6 17h12"/><path d="M6 5v14M18 5v14"/></svg><span class="src-lab">App DB</span><span class="dot" aria-hidden="true"></span></li>
-<li class="src" data-k="docs"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h8l3 3v13H7z"/><path d="M15 4v3h3"/><path d="M9 12h8M9 15h6"/></svg><span class="src-lab">Docs</span><span class="dot" aria-hidden="true"></span></li>
-<li class="src" data-k="logs"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12M6 12h9M6 17h11"/></svg><span class="src-lab">Logs</span><span class="dot" aria-hidden="true"></span></li>
-</ul>
-<div class="funnel-col" aria-hidden="true">
-<svg viewBox="0 0 100 100" preserveAspectRatio="none">
-  <path class="funnel-fill" d="M0,6 L100,44 L100,56 L0,94 Z"/>
-  <path class="funnel-stroke" d="M0,6 L100,44 L100,56 L0,94"/>
-  <path class="src-line" id="p-events" data-k="events" d="M0,7.143 Q42,36.286 100,50"/>
-  <path class="hot-path" id="h-events" data-k="events" pathLength="1" d="M0,7.143 Q42,36.286 100,50"/>
-  <path class="src-line" id="p-files" data-k="files" d="M0,21.429 Q42,40.857 100,50"/>
-  <path class="hot-path" id="h-files" data-k="files" pathLength="1" d="M0,21.429 Q42,40.857 100,50"/>
-  <path class="src-line" id="p-apis" data-k="apis" d="M0,35.714 Q42,45.428 100,50"/>
-  <path class="hot-path" id="h-apis" data-k="apis" pathLength="1" d="M0,35.714 Q42,45.428 100,50"/>
-  <path class="src-line" id="p-sheets" data-k="sheets" d="M0,50.0 Q42,50.0 100,50"/>
-  <path class="hot-path" id="h-sheets" data-k="sheets" pathLength="1" d="M0,50.0 Q42,50.0 100,50"/>
-  <path class="src-line" id="p-appdb" data-k="appdb" d="M0,64.286 Q42,54.572 100,50"/>
-  <path class="hot-path" id="h-appdb" data-k="appdb" pathLength="1" d="M0,64.286 Q42,54.572 100,50"/>
-  <path class="src-line" id="p-docs" data-k="docs" d="M0,78.571 Q42,59.143 100,50"/>
-  <path class="hot-path" id="h-docs" data-k="docs" pathLength="1" d="M0,78.571 Q42,59.143 100,50"/>
-  <path class="src-line" id="p-logs" data-k="logs" d="M0,92.857 Q42,63.714 100,50"/>
-  <path class="hot-path" id="h-logs" data-k="logs" pathLength="1" d="M0,92.857 Q42,63.714 100,50"/>
-</svg>
-</div>
-<div class="motion" aria-hidden="true">
-<span class="dchip dchip-w0" data-k="events">12/03/99</span>
-<span class="dchip dchip-w0" data-k="files">Mar 12 '99</span>
-<span class="dchip dchip-w0" data-k="apis">N/A</span>
-<span class="dchip dchip-w1" data-k="sheets">$1.200</span>
-<span class="dchip dchip-w1" data-k="appdb">null</span>
-<span class="dchip dchip-w2" data-k="docs">dup</span>
-<span class="dchip dchip-w2" data-k="logs">1.200,00</span>
-<span class="cchip" data-role="clean">[n] active customers</span>
-<span class="qchip" data-role="ask">Active customers last month?</span>
-</div>
-<div class="chain">
-  <div class="chain-mid" aria-hidden="true">
-<svg class="q-arrow" viewBox="0 0 100 68" preserveAspectRatio="none">
-  <defs>
-    <marker id="arr-q" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0 0l8 4-8 4z" fill="currentColor"/>
-    </marker>
-  </defs>
-  <path class="chain-line" pathLength="1" marker-end="url(#arr-q)" d="M32,28 V65"/>
-</svg>
-<span class="q-lab">question</span>
-<span class="tf-down"></span><span class="tf-h tf-h3"></span><span class="tf-h tf-h2"></span><span class="tf-h tf-h1"></span><span class="tf-in"></span>
-<span class="ev-up"></span><span class="ev-h ev-h4"></span><span class="ev-h ev-h3"></span><span class="ev-h ev-h2"></span><span class="ev-h ev-h1"></span><span class="ev-in"></span>
-<span class="e-lab">evals</span>
-</div>
-  <div class="node n-ingest"><div class="node-box"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l3 4-3 4M10 8l3 4-3 4"/><path d="M16 6v12"/></svg><span>Ingest</span></div></div><div class="node n-store"><div class="node-box"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>Store</span></div></div><div class="node n-transform"><div class="node-box"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="5" height="5" rx="0.5"/><rect x="14" y="5" width="5" height="5" rx="0.5"/><rect x="5" y="14" width="5" height="5" rx="0.5"/><rect x="14" y="14" width="5" height="5" rx="0.5"/></svg><span>Transform</span></div></div><div class="node n-retrieve"><div class="node-box"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="5"/><path d="M15 15l4 4"/></svg><span>Retrieve</span></div></div><div class="node n-llm"><div class="node-box"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v3M12 16v3M5 12h3M16 12h3"/><circle cx="12" cy="12" r="3.2"/></svg><span>LLM</span></div></div><div class="node n-guard"><div class="node-box"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 3v5c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span>Guardrails</span><span class="g-check" aria-hidden="true">checked</span></div></div><div class="node n-answer"><div class="node-box"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h4v14H9z"/><path d="M7 19h8"/></svg><span>Answer</span></div><div class="ans-chip"><span class="ans-q">Active customers last month?</span><span class="ans-a">[n] active customers</span><span class="ans-n">source checked</span></div></div>
-</div>
-</div>
-<div class="flow-m" role="presentation">
-<div class="m-diag">
-<svg class="m-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-  <path class="funnel-fill" d="M12,58 L88,58 L60,97 L40,97 Z"/>
-  <path class="funnel-stroke" d="M12,58 L88,58 L60,97 L40,97 Z"/>
-<path class="src-line" id="mp-events" data-k="events" d="M45,8.667 V55 C45,57.5 22,57.5 22,58"/><path class="src-line in" data-k="events" d="M22,58 Q50,74 50,97"/><path class="hot-path" id="mh-events" data-k="events" pathLength="1" d="M45,8.667 V55 C45,57.5 22,57.5 22,58 Q50,74 50,97"/>
-<path class="src-line" id="mp-files" data-k="files" d="M55,8.667 V55 C55,57.5 78,57.5 78,58"/><path class="src-line in" data-k="files" d="M78,58 Q50,74 50,97"/><path class="hot-path" id="mh-files" data-k="files" pathLength="1" d="M55,8.667 V55 C55,57.5 78,57.5 78,58 Q50,74 50,97"/>
-<path class="src-line" id="mp-apis" data-k="apis" d="M45,26.0 V55 C45,57.5 34,57.5 34,58"/><path class="src-line in" data-k="apis" d="M34,58 Q50,74 50,97"/><path class="hot-path" id="mh-apis" data-k="apis" pathLength="1" d="M45,26.0 V55 C45,57.5 34,57.5 34,58 Q50,74 50,97"/>
-<path class="src-line" id="mp-sheets" data-k="sheets" d="M55,26.0 V55 C55,57.5 66,57.5 66,58"/><path class="src-line in" data-k="sheets" d="M66,58 Q50,74 50,97"/><path class="hot-path" id="mh-sheets" data-k="sheets" pathLength="1" d="M55,26.0 V55 C55,57.5 66,57.5 66,58 Q50,74 50,97"/>
-<path class="src-line" id="mp-appdb" data-k="appdb" d="M45,43.333 V55 C45,57.5 44,57.5 44,58"/><path class="src-line in" data-k="appdb" d="M44,58 Q50,74 50,97"/><path class="hot-path" id="mh-appdb" data-k="appdb" pathLength="1" d="M45,43.333 V55 C45,57.5 44,57.5 44,58 Q50,74 50,97"/>
-<path class="src-line" id="mp-docs" data-k="docs" d="M55,43.333 V55 C55,57.5 56,57.5 56,58"/><path class="src-line in" data-k="docs" d="M56,58 Q50,74 50,97"/><path class="hot-path" id="mh-docs" data-k="docs" pathLength="1" d="M55,43.333 V55 C55,57.5 56,57.5 56,58 Q50,74 50,97"/>
+<section class="pos" id="positioning" aria-label="Positioning">
+ <div class="wrap">
+  <span class="mono rv">Positioning</span>
+  <div class="grid pgrid rv" id="pgrid">
+   <p class="stm">I build data platforms and AI systems, end to end.</p>
+   <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path pathLength="1" d="M0 22 C 50 22, 50 16, 100 16"/>
+    <path pathLength="1" d="M0 46 C 50 46, 50 84, 100 84"/>
+   </svg>
+   <span class="pdot" style="left:66.6%;top:22%"></span><span class="pdot" style="left:79.6%;top:16%"></span>
+   <span class="pdot" style="left:66.6%;top:46%"></span><span class="pdot" style="left:79.6%;top:84%"></span>
+   <p class="pnote" style="top:16%">6+ years in data</p>
+   <p class="pnote" style="top:84%">Databricks Professional</p>
+  </div>
+ </div>
+</section>
 
-</svg>
-<div class="msources">
-<div class="msrc l" data-k="events"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="8" r="1.4"/><circle cx="12" cy="5" r="1.4"/><circle cx="18" cy="9" r="1.4"/><path d="M4 16h5M11 15h4M16 18h4"/></svg><span class="src-lab">Events</span><span class="dot" aria-hidden="true"></span></div>
-
-<div class="msrc r" data-k="files"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h7l3 3v13H8z"/><path d="M15 4v3h3"/><path d="M10 12h6M10 15h4"/></svg><span class="src-lab">Files</span><span class="dot" aria-hidden="true"></span></div><div class="msrc l" data-k="apis"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8V5h8v3M8 16v3h8v-3"/><rect x="6" y="8" width="12" height="8" rx="1"/></svg><span class="src-lab">APIs</span><span class="dot" aria-hidden="true"></span></div><div class="msrc r" data-k="sheets"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="1"/><path d="M5 9h14M5 14h14M10 4v16"/></svg><span class="src-lab">Spreadsheets</span><span class="dot" aria-hidden="true"></span></div><div class="msrc l" data-k="appdb"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12M6 12h12M6 17h12"/><path d="M6 5v14M18 5v14"/></svg><span class="src-lab">App DB</span><span class="dot" aria-hidden="true"></span></div><div class="msrc r" data-k="docs"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h8l3 3v13H7z"/><path d="M15 4v3h3"/><path d="M9 12h8M9 15h6"/></svg><span class="src-lab">Docs</span><span class="dot" aria-hidden="true"></span></div>
-</div>
-<div class="m-motion" aria-hidden="true">
-<span class="dchip dchip-w0" data-k="events">12/03/99</span>
-<span class="dchip dchip-w0" data-k="files">Mar 12 '99</span>
-<span class="dchip dchip-w0" data-k="apis">N/A</span>
-<span class="dchip dchip-w1" data-k="sheets">$1.200</span>
-<span class="dchip dchip-w1" data-k="appdb">null</span>
-<span class="dchip dchip-w2" data-k="docs">dup</span>
-<span class="cchip" data-role="clean">[n] active customers</span>
-</div>
-
-</div>
-<div class="mblock m-data"><h3>Data</h3><p>Ingest · Store · Transform</p></div>
-<div class="mblock m-ai"><h3>AI</h3><p>Retrieve · LLM · Guardrails</p></div>
-<div class="mblock m-answer"><h3>Answer</h3><p class="ans-chip"><span class="ans-q">Active customers last month?</span><span class="ans-a">[n] active customers</span><span class="ans-n">source checked</span></p></div>
-</div>
-</div>
-</div>
+<section class="proj" id="projects">
+ <div class="wrap">
+  <div class="sh rv"><h2>Projects</h2><span class="mono">04 selected</span></div>
+  <div class="pcards" id="pcards">
+   <!-- github-pitwall: the Pitwall repo pill ("GitHub", text, no link) is not in the mock; nothing visible was added. Link candidate in T-015 item 4. -->
+   <article class="pc rv" data-pending="github-pitwall"><div class="top"><span class="num">01 / 04</span><span class="chip" style="color:var(--paper)"><i></i>In progress</span></div><h3>Pitwall</h3><p>An AI on-call engineer for data pipelines, evaluated against planted faults.</p><div class="stk">FastAPI, Python, Airflow, DuckDB, dbt, LLM agent</div></article>
+   <!-- verificar-forge: node sub-labels in js/diagrams.js are still to be confirmed with Fernando. -->
+   <article class="pc rv" data-pending="verificar-forge"><div class="top"><span class="num">02 / 04</span><span class="chip" style="color:var(--paper)"><i></i>Published, v1.2.0</span></div><h3>Forge</h3><p>A development-workflow plugin for Claude Code: dispatch, verify, correct.</p><div class="stk">Claude Code plugin</div><div class="rn">Private repository</div></article>
+   <!-- verificar-financas: node sub-labels in js/diagrams.js are still to be confirmed with Fernando. -->
+   <article class="pc rv" data-pending="verificar-financas"><div class="top"><span class="num">03 / 04</span><span class="chip" style="color:var(--paper)"><i></i>Running, private</span></div><h3>financas</h3><p>A personal finance tool on Open Finance data: a read-only sync, an analytics layer and an MCP server an assistant can query.</p><div class="stk">Python, DuckDB, MCP, OAuth, Fly.io, LLM categorizer</div><div class="rn">Private repository</div></article>
+   <!-- github-pokemon: "GitHub" repo pill is plain text, no link yet (T-015 item 4). -->
+   <article class="pc rv"><div class="top"><span class="num">04 / 04</span><span class="chip" style="color:var(--paper)"><i></i>Early stage</span></div><h3>pokemon-tcg</h3><p>Card collection tracker built as a data engineering design patterns lab.</p><div class="stk">Prefect, PostgreSQL, DuckDB, dbt, Evidence.dev</div><div class="rn" data-pending="github-pokemon">GitHub</div></article>
+  </div>
+  <div class="ear">
+   <div class="top rv">
+    <h3>Earlier work</h3>
+    <div class="chips" id="chips" role="group" aria-label="Filter earlier work">
+     <button class="fchip" data-f="all" aria-pressed="true"><i></i>All</button>
+     <button class="fchip" data-f="Lakehouse and data engineering" aria-pressed="false"><i></i>Lakehouse and data engineering</button>
+     <button class="fchip" data-f="Kubernetes" aria-pressed="false"><i></i>Kubernetes</button>
+     <button class="fchip" data-f="Cloud" aria-pressed="false"><i></i>Cloud</button>
+     <span class="mono count" id="count" aria-live="polite">7 of 7</span>
     </div>
-  </section>
-
-<section class="work wrap" id="work" aria-labelledby="work-title">
-<h2 id="work-title">Work</h2>
-<ol class="tl"><li class="entry"><p class="dates">May 2025 to July 2026</p><div class="who"><h3>RHEI</h3><p class="role">Data Engineer, contractor, remote, Canada</p></div><ul class="bul"><li>Was the first data engineer on the social-media analytics platform behind Made, RHEI&#x27;s AI product for content creators. Built it end to end: ingestion, lakehouse, streaming and AI enrichment.</li><li>Built real-time ingestion from AWS (ECS, Celery, SQS, SNS) into Databricks with Autoloader, PySpark and Delta Lake, which turned raw YouTube and TikTok activity into analytics-ready data.</li><li>Moved real-time LLM enrichment to Databricks ai_query Model Serving with response caching, which lowered OpenAI inference costs and removed a recurring cost-spike risk.</li></ul></li><li class="entry"><p class="dates">May 2024 to May 2025</p><div class="who"><h3>Wiley</h3><p class="role">Senior Data Engineer, contractor, remote, United States</p></div><ul class="bul"><li>Led the migration from Snowflake to a Trino and dbt lakehouse, which cut annual infrastructure costs by tens of thousands of dollars.</li><li>Built an ingestion engine (Spark, Airflow, Airbyte, Kubernetes) that cut onboarding time for new data sources by 80%.</li><li>Deployed OpenMetadata on Kubernetes with automated lineage and quality profiling, which saved about $300k a year in storage and pipeline costs.</li></ul></li><li class="entry"><p class="dates">Sept 2023 to May 2024</p><div class="who"><h3>Pluxee / Sodexo BRS</h3><p class="role">Data Engineer</p></div><ul class="bul"><li>Led the cloud migration from AWS S3 to Azure (ADLS, Synapse), with Data Factory pipelines and CI/CD in Azure DevOps, which reduced storage costs by 25%.</li><li>Moved two financial dashboards from Tableau to Synapse and Power BI, with data marts that made queries 40% faster.</li><li>Worked with finance and operations to turn reporting requirements into dimensional models.</li></ul></li><li class="entry"><p class="dates">June 2022 to Sept 2023</p><div class="who"><h3>XP Inc.</h3><p class="role">Data Engineer</p></div><ul class="bul"><li>As the team&#x27;s only data engineer, delivered the data marts and pipelines that 20+ business units used for operational decisions.</li><li>Designed star-schema data marts in Databricks SQL for self-service analytics across sales, operations and leadership.</li><li>Cut processing time by 25% with Spark partitioning and incremental loads.</li></ul></li><li class="entry"><p class="dates">Dec 2021 to June 2022</p><div class="who"><h3>Vale</h3><p class="role">Data Engineer, via DTI (consulting)</p></div><ul class="bul"><li>Implemented an Azure streaming architecture (IoT Hub, Event Hub, Stream Analytics, Databricks) for real-time environmental monitoring.</li><li>Designed the curated Delta Lake layer and the Power BI dashboards on top of it. This cut the delay between an out-of-range reading and its appearance in reports from hours to minutes.</li></ul></li><li class="entry"><p class="dates">Apr 2021 to Dec 2021</p><div class="who"><h3>Serasa Experian</h3><p class="role">Junior Data Engineer, via DTI (consulting)</p></div><ul class="bul"><li>Built end-to-end pipelines for the Black Friday dashboards that handled burst volumes during Brazil&#x27;s largest e-commerce events.</li><li>Built validation steps that reconciled dashboard figures against source systems while the event was live.</li></ul></li><li class="entry"><p class="dates">Feb 2020 to Apr 2021</p><div class="who"><h3>AutoTech, junior enterprise</h3><p class="role">Data Engineer, Mechatronics Engineering, IFCE</p></div><ul class="bul"><li>Co-founded the company and led data engineering, covering data modeling and data visualization with Power BI, Python and SQL.</li><li>Built data solutions for construction companies that improved operational efficiency by 15% per building. Trained team members in Power BI and sold analytics dashboards to small businesses.</li></ul></li></ol>
-<p class="cv"><a class="btn btn-s" href="cv/Fernando_Oliveira_CV.pdf">Full CV</a></p>
+   </div>
+   <div class="erows rv" id="erows">
+   <div class="er" data-c="Lakehouse and data engineering" data-n="universal_lakehouse" data-y="2024"><span class="y">2024</span><span><span class="nm"><span>universal_lakehouse</span></span></span><span class="ds">A universal lakehouse with Apache XTable, MinIO, StarRocks and DeltaStreamer, interoperating Hudi, Iceberg and Delta tables.</span><span class="ct">Lakehouse and data engineering</span></div>
+   <div class="er" data-c="Lakehouse and data engineering" data-n="llm_data_engineering" data-y="2024"><span class="y">2024</span><span><span class="nm"><span>llm_data_engineering</span></span></span><span class="ds">LLMs that generate SQL queries and Airflow DAGs over a Postgres backend.</span><span class="ct">Lakehouse and data engineering</span></div>
+   <div class="er" data-c="Kubernetes" data-n="bigdata-infra-k8s" data-y="2023"><span class="y">2023</span><span><span class="nm"><span>bigdata-infra-k8s</span></span></span><span class="ds">Infrastructure as code for a big data environment on Kubernetes: kind or Amazon EKS, Spark images and the Spark Operator.</span><span class="ct">Kubernetes</span></div>
+   <div class="er" data-c="Kubernetes" data-n="k8s-kafka" data-y="2022"><span class="y">2022</span><span><span class="nm"><span>k8s-kafka</span></span></span><span class="ds">An event-oriented architecture on AWS with Kubernetes and Kafka: EKS, Strimzi, Apache Pinot and ksqlDB.</span><span class="ct">Kubernetes</span></div>
+   <div class="er" data-c="Cloud" data-n="data-platform" data-y="2022"><span class="y">2022</span><span><span class="nm"><span>data-platform</span></span></span><span class="ds">A data platform stack in AWS CDK (Python) with data lake, DMS and Kinesis modules.</span><span class="ct">Cloud</span></div>
+   <div class="er" data-c="Cloud" data-n="AWS-CDK" data-y="2022"><span class="y">2022</span><span><span class="nm"><span>AWS-CDK</span></span></span><span class="ds">AWS CDK infrastructure in Python with a CI/CD module.</span><span class="ct">Cloud</span></div>
+   <div class="er" data-c="Cloud" data-n="Azure-Data-Lake" data-y="2022"><span class="y">2022</span><span><span class="nm"><span>Azure-Data-Lake</span></span></span><span class="ds">Azure Data Factory definitions for a data lake: factory, linked services and an integration runtime.</span><span class="ct">Cloud</span></div>
+   </div>
+  </div>
+ </div>
 </section>
 
-<section class="projects wrap" id="projects" aria-labelledby="projects-title">
-<h2 id="projects-title">Projects</h2>
-<div class="pgrid"><article class="pcard" id="project-pitwall" aria-labelledby="ph-pitwall">
-<div class="pmeta">
-<h3 id="ph-pitwall">Pitwall</h3>
-<p class="pstatus">In progress</p>
-<p class="pdesc">An AI on-call engineer for data pipelines, evaluated against planted faults.</p>
-<p class="pstack">FastAPI, Python, Airflow, DuckDB, dbt, LLM agent</p>
-<p class="plink"><a href="https://github.com/Frndo1203/pitwall">GitHub</a></p>
-</div>
-<figure class="pdiag" data-steps="6" style="--steps:6" aria-label="Pitwall architecture">
-<svg class="pdiag-svg is-desk" viewBox="0 0 476 208" width="476" height="208" role="img" aria-hidden="true">
-<g class="pedges">
-<path class="pedge" data-step="2" d="M112.0,43.0 L128.0,43.0" fill="none"/>
-<path class="pedge" data-step="3" d="M228.0,43.0 L244.0,43.0" fill="none"/>
-<path class="pedge" data-step="4" d="M344.0,43.0 L360.0,43.0" fill="none"/>
-<path class="pedge" data-step="5" d="M410.0,72.0 L410.0,122.0" fill="none"/>
-<path class="pedge" data-step="6" d="M294.0,72.0 L294.0,122.0" fill="none"/>
-<path class="pedge" data-step="6" d="M360.0,151.0 L344.0,151.0" fill="none"/>
-</g><g class="pnodes">
-<g class="pnode" data-step="1" transform="translate(12,14)"><rect class="pbox" width="100" height="58" rx="2"/><text class="plab" x="50.0" y="26" font-size="10"><tspan x="50.0" dy="0">FastAPI</tspan><tspan x="50.0" dy="12">mocks</tspan></text></g>
-<g class="pnode" data-step="2" transform="translate(128,14)"><rect class="pbox" width="100" height="58" rx="2"/><text class="plab" x="50.0" y="26" font-size="10"><tspan x="50.0" dy="0">Python</tspan><tspan x="50.0" dy="12">ingestion</tspan></text></g>
-<g class="pnode" data-step="3" transform="translate(244,14)"><rect class="pbox" width="100" height="58" rx="2"/><use href="#i-airflow" class="picon" x="41.0" y="7" width="18" height="18"/><text class="plab" x="50.0" y="46" font-size="10">Airflow</text></g>
-<g class="pnode" data-step="4" transform="translate(360,14)"><rect class="pbox" width="100" height="58" rx="2"/><use href="#i-duckdb" class="picon" x="41.0" y="7" width="18" height="18"/><text class="plab" x="50.0" y="46" font-size="10">DuckDB</text></g>
-<g class="pnode" data-step="5" transform="translate(360,122)"><rect class="pbox" width="100" height="58" rx="2"/><use href="#i-dbt" class="picon" x="41.0" y="7" width="18" height="18"/><text class="plab" x="50.0" y="46" font-size="10">dbt</text></g>
-<g class="pnode is-hl" data-step="6" transform="translate(244,122)"><rect class="pbox" width="100" height="58" rx="2"/><text class="plab" x="50.0" y="32" font-size="10">LLM agent</text></g>
-</g></svg>
-<svg class="pdiag-svg is-mob" viewBox="0 0 320 328" width="320" height="328" role="img" aria-hidden="true">
-<g class="pedges">
-<path class="pedge" data-step="2" d="M81.0,72.0 L81.0,92.0" fill="none"/>
-<path class="pedge" data-step="3" d="M81.0,152.0 L81.0,172.0" fill="none"/>
-<path class="pedge" data-step="4" d="M150.0,202.0 L170.0,202.0" fill="none"/>
-<path class="pedge" data-step="5" d="M239.0,232.0 L239.0,252.0" fill="none"/>
-<path class="pedge" data-step="6" d="M81.0,232.0 L81.0,252.0" fill="none"/>
-<path class="pedge" data-step="6" d="M170.0,282.0 L150.0,282.0" fill="none"/>
-</g><g class="pnodes">
-<g class="pnode" data-step="1" transform="translate(12,12)"><rect class="pbox" width="138" height="60" rx="2"/><text class="plab" x="69.0" y="26" font-size="10"><tspan x="69.0" dy="0">FastAPI</tspan><tspan x="69.0" dy="12">mocks</tspan></text></g>
-<g class="pnode" data-step="2" transform="translate(12,92)"><rect class="pbox" width="138" height="60" rx="2"/><text class="plab" x="69.0" y="26" font-size="10"><tspan x="69.0" dy="0">Python</tspan><tspan x="69.0" dy="12">ingestion</tspan></text></g>
-<g class="pnode" data-step="3" transform="translate(12,172)"><rect class="pbox" width="138" height="60" rx="2"/><use href="#i-airflow" class="picon" x="60.0" y="7" width="18" height="18"/><text class="plab" x="69.0" y="46" font-size="10">Airflow</text></g>
-<g class="pnode" data-step="4" transform="translate(170,172)"><rect class="pbox" width="138" height="60" rx="2"/><use href="#i-duckdb" class="picon" x="60.0" y="7" width="18" height="18"/><text class="plab" x="69.0" y="46" font-size="10">DuckDB</text></g>
-<g class="pnode" data-step="5" transform="translate(170,252)"><rect class="pbox" width="138" height="60" rx="2"/><use href="#i-dbt" class="picon" x="60.0" y="7" width="18" height="18"/><text class="plab" x="69.0" y="46" font-size="10">dbt</text></g>
-<g class="pnode is-hl" data-step="6" transform="translate(12,252)"><rect class="pbox" width="138" height="60" rx="2"/><text class="plab" x="69.0" y="32" font-size="10">LLM agent</text></g>
-</g></svg>
-</figure>
-</article>
-<article class="pcard" id="project-forge" aria-labelledby="ph-forge">
-<div class="pmeta">
-<h3 id="ph-forge">Forge</h3>
-<p class="pstatus">Published, v1.2.0</p>
-<p class="pdesc">A development-workflow plugin for Claude Code: dispatch, verify, correct.</p>
-<p class="pstack">Claude Code plugin</p>
-<p class="plink pmuted">Private repository</p>
-</div>
-<figure class="pdiag" data-steps="4" style="--steps:4" aria-label="Forge architecture">
-<svg class="pdiag-svg is-desk" viewBox="0 0 476 148" width="476" height="148" role="img" aria-hidden="true">
-<g class="pedges">
-<path class="pedge" data-step="2" d="M112.0,65.0 L128.0,65.0" fill="none"/>
-<path class="pedge" data-step="3" d="M228.0,65.0 L244.0,65.0" fill="none"/>
-<path class="pedge" data-step="4" d="M344.0,65.0 L360.0,65.0" fill="none"/>
-<path class="pedge" data-step="4" d="M410.0,36.0 C410.0,0.0 178.0,0.0 178.0,36.0" fill="none"/>
-</g><g class="pnodes">
-<g class="pnode" data-step="1" transform="translate(12,36)"><rect class="pbox" width="100" height="58" rx="2"/><text class="plab" x="50.0" y="32" font-size="10">Spec</text></g>
-<g class="pnode" data-step="2" transform="translate(128,36)"><rect class="pbox" width="100" height="58" rx="2"/><text class="plab" x="50.0" y="32" font-size="10">Dispatch</text></g>
-<g class="pnode is-hl" data-step="3" transform="translate(244,36)"><rect class="pbox" width="100" height="58" rx="2"/><text class="plab" x="50.0" y="32" font-size="10">Verify</text></g>
-<g class="pnode" data-step="4" transform="translate(360,36)"><rect class="pbox" width="100" height="58" rx="2"/><text class="plab" x="50.0" y="32" font-size="10">Correct</text></g>
-</g></svg>
-<svg class="pdiag-svg is-mob" viewBox="0 0 320 184" width="320" height="184" role="img" aria-hidden="true">
-<g class="pedges">
-<path class="pedge" data-step="2" d="M158.0,46.0 L174.0,46.0" fill="none"/>
-<path class="pedge" data-step="3" d="M239.0,76.0 L239.0,100.0" fill="none"/>
-<path class="pedge" data-step="4" d="M174.0,130.0 L158.0,130.0" fill="none"/>
-<path class="pedge" data-step="4" d="M28.0,130.0 C6.0,130.0 152.0,46.0 174.0,46.0" fill="none"/>
-</g><g class="pnodes">
-<g class="pnode" data-step="1" transform="translate(28,16)"><rect class="pbox" width="130" height="60" rx="2"/><text class="plab" x="65.0" y="32" font-size="10">Spec</text></g>
-<g class="pnode" data-step="2" transform="translate(174,16)"><rect class="pbox" width="130" height="60" rx="2"/><text class="plab" x="65.0" y="32" font-size="10">Dispatch</text></g>
-<g class="pnode is-hl" data-step="3" transform="translate(174,100)"><rect class="pbox" width="130" height="60" rx="2"/><text class="plab" x="65.0" y="32" font-size="10">Verify</text></g>
-<g class="pnode" data-step="4" transform="translate(28,100)"><rect class="pbox" width="130" height="60" rx="2"/><text class="plab" x="65.0" y="32" font-size="10">Correct</text></g>
-</g></svg>
-</figure>
-</article>
-<article class="pcard" id="project-financas" aria-labelledby="ph-financas">
-<div class="pmeta">
-<h3 id="ph-financas">financas</h3>
-<p class="pstatus">Running, private</p>
-<p class="pdesc">A personal finance tool on Open Finance data: a read-only sync, an analytics layer and an MCP server an assistant can query.</p>
-<p class="pstack">Python, DuckDB, MCP, OAuth, Fly.io, LLM categorizer</p>
-<p class="plink pmuted">Private repository</p>
-</div>
-<figure class="pdiag" data-steps="5" style="--steps:5" aria-label="financas architecture">
-<svg class="pdiag-svg is-desk" viewBox="0 0 476 208" width="476" height="208" role="img" aria-hidden="true">
-<g class="pedges">
-<path class="pedge" data-step="2" d="M112.0,43.0 L128.0,43.0" fill="none"/>
-<path class="pedge" data-step="3" d="M228.0,43.0 L244.0,43.0" fill="none"/>
-<path class="pedge" data-step="3" d="M294.0,122.0 L294.0,72.0" fill="none"/>
-<path class="pedge" data-step="4" d="M344.0,43.0 L360.0,43.0" fill="none"/>
-<path class="pedge" data-step="5" d="M410.0,72.0 L410.0,122.0" fill="none"/>
-</g><g class="pnodes">
-<g class="pnode" data-step="1" transform="translate(12,14)"><rect class="pbox" width="100" height="58" rx="2"/><text class="plab" x="50.0" y="32" font-size="10">Pluggy API</text></g>
-<g class="pnode" data-step="2" transform="translate(128,14)"><rect class="pbox" width="100" height="58" rx="2"/><text class="plab" x="50.0" y="32" font-size="10">Python sync</text></g>
-<g class="pnode" data-step="3" transform="translate(244,14)"><rect class="pbox" width="100" height="58" rx="2"/><use href="#i-duckdb" class="picon" x="41.0" y="7" width="18" height="18"/><text class="plab" x="50.0" y="46" font-size="10">DuckDB</text></g>
-<g class="pnode is-hl" data-step="4" transform="translate(360,14)"><rect class="pbox" width="100" height="58" rx="2"/><text class="plab" x="50.0" y="32" font-size="10">MCP server</text></g>
-<g class="pnode" data-step="5" transform="translate(360,122)"><rect class="pbox" width="100" height="58" rx="2"/><use href="#i-flyio" class="picon" x="41.0" y="7" width="18" height="18"/><text class="plab" x="50.0" y="46" font-size="10">Fly.io</text></g>
-<g class="pnode" data-step="3" transform="translate(244,122)"><rect class="pbox" width="100" height="58" rx="2"/><text class="plab" x="50.0" y="26" font-size="10"><tspan x="50.0" dy="0">LLM</tspan><tspan x="50.0" dy="12">categorizer</tspan></text></g>
-</g></svg>
-<svg class="pdiag-svg is-mob" viewBox="0 0 320 248" width="320" height="248" role="img" aria-hidden="true">
-<g class="pedges">
-<path class="pedge" data-step="2" d="M150.0,42.0 L170.0,42.0" fill="none"/>
-<path class="pedge" data-step="3" d="M239.0,72.0 L239.0,92.0" fill="none"/>
-<path class="pedge" data-step="3" d="M150.0,122.0 L170.0,122.0" fill="none"/>
-<path class="pedge" data-step="4" d="M239.0,152.0 L239.0,172.0" fill="none"/>
-<path class="pedge" data-step="5" d="M170.0,202.0 L150.0,202.0" fill="none"/>
-</g><g class="pnodes">
-<g class="pnode" data-step="1" transform="translate(12,12)"><rect class="pbox" width="138" height="60" rx="2"/><text class="plab" x="69.0" y="32" font-size="10">Pluggy API</text></g>
-<g class="pnode" data-step="2" transform="translate(170,12)"><rect class="pbox" width="138" height="60" rx="2"/><text class="plab" x="69.0" y="32" font-size="10">Python sync</text></g>
-<g class="pnode" data-step="3" transform="translate(12,92)"><rect class="pbox" width="138" height="60" rx="2"/><text class="plab" x="69.0" y="26" font-size="10"><tspan x="69.0" dy="0">LLM</tspan><tspan x="69.0" dy="12">categorizer</tspan></text></g>
-<g class="pnode" data-step="3" transform="translate(170,92)"><rect class="pbox" width="138" height="60" rx="2"/><use href="#i-duckdb" class="picon" x="60.0" y="7" width="18" height="18"/><text class="plab" x="69.0" y="46" font-size="10">DuckDB</text></g>
-<g class="pnode is-hl" data-step="4" transform="translate(170,172)"><rect class="pbox" width="138" height="60" rx="2"/><text class="plab" x="69.0" y="32" font-size="10">MCP server</text></g>
-<g class="pnode" data-step="5" transform="translate(12,172)"><rect class="pbox" width="138" height="60" rx="2"/><use href="#i-flyio" class="picon" x="60.0" y="7" width="18" height="18"/><text class="plab" x="69.0" y="46" font-size="10">Fly.io</text></g>
-</g></svg>
-</figure>
-</article>
-<article class="pcard" id="project-pokemon" aria-labelledby="ph-pokemon">
-<div class="pmeta">
-<h3 id="ph-pokemon">pokemon-tcg</h3>
-<p class="pstatus">Early stage</p>
-<p class="pdesc">Card collection tracker built as a data engineering design patterns lab.</p>
-<p class="pstack">Prefect, PostgreSQL, DuckDB, dbt, Evidence.dev</p>
-<p class="plink"><a href="https://github.com/Frndo1203/pokemon-tcg">GitHub</a></p>
-</div>
-<figure class="pdiag" data-steps="6" style="--steps:6" aria-label="pokemon-tcg architecture">
-<svg class="pdiag-svg is-desk" viewBox="0 0 476 208" width="476" height="208" role="img" aria-hidden="true">
-<g class="pedges">
-<path class="pedge" data-step="2" d="M112.0,43.0 L128.0,43.0" fill="none"/>
-<path class="pedge" data-step="3" d="M228.0,43.0 L244.0,43.0" fill="none"/>
-<path class="pedge" data-step="4" d="M178.0,72.0 L178.0,122.0" fill="none"/>
-<path class="pedge" data-step="5" d="M228.0,151.0 L244.0,151.0" fill="none"/>
-<path class="pedge" data-step="6" d="M344.0,151.0 L360.0,151.0" fill="none"/>
-</g><g class="pnodes">
-<g class="pnode" data-step="1" transform="translate(12,14)"><rect class="pbox" width="100" height="58" rx="2"/><text class="plab" x="50.0" y="32" font-size="10">Public APIs</text></g>
-<g class="pnode" data-step="2" transform="translate(128,14)"><rect class="pbox" width="100" height="58" rx="2"/><use href="#i-prefect" class="picon" x="41.0" y="7" width="18" height="18"/><text class="plab" x="50.0" y="46" font-size="10">Prefect</text></g>
-<g class="pnode" data-step="3" transform="translate(244,14)"><rect class="pbox" width="100" height="58" rx="2"/><use href="#i-postgresql" class="picon" x="41.0" y="7" width="18" height="18"/><text class="plab" x="50.0" y="46" font-size="10">PostgreSQL</text></g>
-<g class="pnode" data-step="4" transform="translate(128,122)"><rect class="pbox" width="100" height="58" rx="2"/><use href="#i-duckdb" class="picon" x="41.0" y="7" width="18" height="18"/><text class="plab" x="50.0" y="46" font-size="10">DuckDB</text></g>
-<g class="pnode is-hl" data-step="5" transform="translate(244,122)"><rect class="pbox" width="100" height="58" rx="2"/><use href="#i-dbt" class="picon" x="41.0" y="7" width="18" height="18"/><text class="plab" x="50.0" y="46" font-size="10">dbt</text></g>
-<g class="pnode" data-step="6" transform="translate(360,122)"><rect class="pbox" width="100" height="58" rx="2"/><text class="plab" x="50.0" y="32" font-size="10">Evidence.dev</text></g>
-</g></svg>
-<svg class="pdiag-svg is-mob" viewBox="0 0 320 328" width="320" height="328" role="img" aria-hidden="true">
-<g class="pedges">
-<path class="pedge" data-step="2" d="M81.0,72.0 L81.0,92.0" fill="none"/>
-<path class="pedge" data-step="3" d="M150.0,122.0 L170.0,122.0" fill="none"/>
-<path class="pedge" data-step="4" d="M81.0,152.0 L81.0,172.0" fill="none"/>
-<path class="pedge" data-step="5" d="M81.0,232.0 L81.0,252.0" fill="none"/>
-<path class="pedge" data-step="6" d="M150.0,282.0 L170.0,282.0" fill="none"/>
-</g><g class="pnodes">
-<g class="pnode" data-step="1" transform="translate(12,12)"><rect class="pbox" width="138" height="60" rx="2"/><text class="plab" x="69.0" y="32" font-size="10">Public APIs</text></g>
-<g class="pnode" data-step="2" transform="translate(12,92)"><rect class="pbox" width="138" height="60" rx="2"/><use href="#i-prefect" class="picon" x="60.0" y="7" width="18" height="18"/><text class="plab" x="69.0" y="46" font-size="10">Prefect</text></g>
-<g class="pnode" data-step="3" transform="translate(170,92)"><rect class="pbox" width="138" height="60" rx="2"/><use href="#i-postgresql" class="picon" x="60.0" y="7" width="18" height="18"/><text class="plab" x="69.0" y="46" font-size="10">PostgreSQL</text></g>
-<g class="pnode" data-step="4" transform="translate(12,172)"><rect class="pbox" width="138" height="60" rx="2"/><use href="#i-duckdb" class="picon" x="60.0" y="7" width="18" height="18"/><text class="plab" x="69.0" y="46" font-size="10">DuckDB</text></g>
-<g class="pnode is-hl" data-step="5" transform="translate(12,252)"><rect class="pbox" width="138" height="60" rx="2"/><use href="#i-dbt" class="picon" x="60.0" y="7" width="18" height="18"/><text class="plab" x="69.0" y="46" font-size="10">dbt</text></g>
-<g class="pnode" data-step="6" transform="translate(170,252)"><rect class="pbox" width="138" height="60" rx="2"/><text class="plab" x="69.0" y="32" font-size="10">Evidence.dev</text></g>
-</g></svg>
-</figure>
-</article>
-</div>
-
-<div class="earlier">
-<h3>Earlier work</h3>
-<div class="egroups">
-<div>
-<h4>Lakehouse and data engineering</h4>
-<ul>
-<li><strong>universal_lakehouse <span class="eyear">2024</span></strong> A universal lakehouse with Apache XTable, MinIO, StarRocks and DeltaStreamer, interoperating Hudi, Iceberg and Delta tables.</li>
-<li><strong>llm_data_engineering <span class="eyear">2024</span></strong> LLMs that generate SQL queries and Airflow DAGs over a Postgres backend.</li>
-</ul>
-</div>
-<div>
-<h4>Kubernetes</h4>
-<ul>
-<li><strong>bigdata-infra-k8s <span class="eyear">2023</span></strong> Infrastructure as code for a big data environment on Kubernetes: kind or Amazon EKS, Spark images and the Spark Operator.</li>
-<li><strong>k8s-kafka <span class="eyear">2022</span></strong> An event-oriented architecture on AWS with Kubernetes and Kafka: EKS, Strimzi, Apache Pinot and ksqlDB.</li>
-</ul>
-</div>
-<div>
-<h4>Cloud</h4>
-<ul>
-<li><strong>data-platform <span class="eyear">2022</span></strong> A data platform stack in AWS CDK (Python) with data lake, DMS and Kinesis modules.</li>
-<li><strong>AWS-CDK <span class="eyear">2022</span></strong> AWS CDK infrastructure in Python with a CI/CD module.</li>
-<li><strong>Azure-Data-Lake <span class="eyear">2022</span></strong> Azure Data Factory definitions for a data lake: factory, linked services and an integration runtime.</li>
-</ul>
-</div>
-</div>
-</div>
-
+<section class="work" id="work">
+ <div class="wrap">
+  <!-- full-cv-missing: no "Full CV" button on purpose (not in the mock). cv/Fernando_Oliveira_CV.pdf is in the repo, not linked. T-015 item 6. -->
+  <div class="sh rv" data-pending="full-cv-missing"><h2>Work</h2><span class="mono">2020 to 2026</span></div>
+  <div class="acc rv" id="acc">
+   <div class="ai open"><button class="ah" aria-expanded="true" aria-controls="ap0"><span class="pd">May 2025 to July 2026</span><span class="co">RHEI</span><span class="ro">Data Engineer, contractor, remote, Canada</span><span class="pm"></span></button><div class="ap" id="ap0" role="region"><div><ul><li>Was the first data engineer on the social-media analytics platform behind Made, RHEI's AI product for content creators. Built it end to end: ingestion, lakehouse, streaming and AI enrichment.</li><li>Built real-time ingestion from AWS (ECS, Celery, SQS, SNS) into Databricks with Autoloader, PySpark and Delta Lake, which turned raw YouTube and TikTok activity into analytics-ready data.</li><li>Moved real-time LLM enrichment to Databricks ai_query Model Serving with response caching, which lowered OpenAI inference costs and removed a recurring cost-spike risk.</li></ul></div></div></div>
+   <div class="ai"><button class="ah" aria-expanded="false" aria-controls="ap1"><span class="pd">May 2024 to May 2025</span><span class="co">Wiley</span><span class="ro">Senior Data Engineer, contractor, remote, United States</span><span class="pm"></span></button><div class="ap" id="ap1" role="region"><div><ul><li>Led the migration from Snowflake to a Trino and dbt lakehouse, which cut annual infrastructure costs by tens of thousands of dollars.</li><li>Built an ingestion engine (Spark, Airflow, Airbyte, Kubernetes) that cut onboarding time for new data sources by 80%.</li><li>Deployed OpenMetadata on Kubernetes with automated lineage and quality profiling, which saved about $300k a year in storage and pipeline costs.</li></ul></div></div></div>
+   <div class="ai"><button class="ah" aria-expanded="false" aria-controls="ap2"><span class="pd">Sept 2023 to May 2024</span><span class="co">Pluxee / Sodexo BRS</span><span class="ro">Data Engineer</span><span class="pm"></span></button><div class="ap" id="ap2" role="region"><div><ul><li>Led the cloud migration from AWS S3 to Azure (ADLS, Synapse), with Data Factory pipelines and CI/CD in Azure DevOps, which reduced storage costs by 25%.</li><li>Moved two financial dashboards from Tableau to Synapse and Power BI, with data marts that made queries 40% faster.</li><li>Worked with finance and operations to turn reporting requirements into dimensional models.</li></ul></div></div></div>
+   <div class="ai"><button class="ah" aria-expanded="false" aria-controls="ap3"><span class="pd">June 2022 to Sept 2023</span><span class="co">XP Inc.</span><span class="ro">Data Engineer</span><span class="pm"></span></button><div class="ap" id="ap3" role="region"><div><ul><li>As the team's only data engineer, delivered the data marts and pipelines that 20+ business units used for operational decisions.</li><li>Designed star-schema data marts in Databricks SQL for self-service analytics across sales, operations and leadership.</li><li>Cut processing time by 25% with Spark partitioning and incremental loads.</li></ul></div></div></div>
+   <div class="ai"><button class="ah" aria-expanded="false" aria-controls="ap4"><span class="pd">Dec 2021 to June 2022</span><span class="co">Vale</span><span class="ro">Data Engineer, via DTI (consulting)</span><span class="pm"></span></button><div class="ap" id="ap4" role="region"><div><ul><li>Implemented an Azure streaming architecture (IoT Hub, Event Hub, Stream Analytics, Databricks) for real-time environmental monitoring.</li><li>Designed the curated Delta Lake layer and the Power BI dashboards on top of it. This cut the delay between an out-of-range reading and its appearance in reports from hours to minutes.</li></ul></div></div></div>
+   <div class="ai"><button class="ah" aria-expanded="false" aria-controls="ap5"><span class="pd">Apr 2021 to Dec 2021</span><span class="co">Serasa Experian</span><span class="ro">Junior Data Engineer, via DTI (consulting)</span><span class="pm"></span></button><div class="ap" id="ap5" role="region"><div><ul><li>Built end-to-end pipelines for the Black Friday dashboards that handled burst volumes during Brazil's largest e-commerce events.</li><li>Built validation steps that reconciled dashboard figures against source systems while the event was live.</li></ul></div></div></div>
+   <div class="ai"><button class="ah" aria-expanded="false" aria-controls="ap6"><span class="pd">Feb 2020 to Apr 2021</span><span class="co">AutoTech, junior enterprise</span><span class="ro">Data Engineer, Mechatronics Engineering, IFCE</span><span class="pm"></span></button><div class="ap" id="ap6" role="region"><div><ul><li>Co-founded the company and led data engineering, covering data modeling and data visualization with Power BI, Python and SQL.</li><li>Built data solutions for construction companies that improved operational efficiency by 15% per building. Trained team members in Power BI and sold analytics dashboards to small businesses.</li></ul></div></div></div>
+  </div>
+ </div>
 </section>
 
-<section class="about wrap" id="about" aria-labelledby="about-title">
-<h2 id="about-title">About</h2>
-<div class="about-body">
-<p class="about-p">I&#x27;m a data engineer with 6+ years of experience building production data platforms on Databricks, Spark, Snowflake, dbt and Airflow. I work as an embedded contract engineer with international teams. Much of my earlier work was with financial data, at XP Inc., Pluxee and Serasa Experian. At RHEI I was the first data engineer on the platform behind an AI product: a medallion lakehouse, streaming pipelines and LLM inference in production. I also build AI-agent tooling that speeds up how pipelines get built.</p>
-<dl class="facts">
-<div><dt>Experience</dt><dd>6+ years in data, since co-founding a junior enterprise at IFCE in February 2020</dd></div>
-<div><dt>Education</dt><dd>B.Sc. Mechatronics Engineering, IFCE, 2017 to 2022</dd></div>
-<div>
-<dt>Certifications</dt>
-<dd>Databricks Certified Data Engineer Professional</dd>
-<dd>Astronomer Airflow Fundamentals</dd>
-<dd>Astronomer DAG Authoring</dd>
-</div>
-<div><dt>Skills</dt><dd>Spark, Databricks, Snowflake, dbt, Airflow, Trino, AWS, Azure, Python, SQL</dd></div>
-</dl>
-</div>
+<section class="how" id="how" aria-label="How I work">
+ <div class="wrap">
+  <span class="mono">How I work</span>
+  <h2 class="h2">How I build a pipeline</h2>
+  <div class="ruler" id="ruler"><b></b></div>
+  <div class="strip">
+   <div class="fr"><div class="num">01</div><h3>Map sources</h3><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+   <div class="fr"><div class="num">02</div><h3>Model the data</h3><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+   <div class="fr"><div class="num">03</div><h3>Build pipelines</h3><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+   <div class="fr"><div class="num">04</div><h3>Run in production</h3><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+  </div>
+ </div>
 </section>
-<section class="contact wrap" id="contact" aria-labelledby="contact-title">
-<h2 id="contact-title">Contact</h2>
-<div class="c-body"><p class="c-line">Email me or reach out on LinkedIn if you need a data engineer on your team.</p>
-<ul class="c-links"><li><span class="k">Email</span><a href="mailto:oliveirafer06@gmail.com">oliveirafer06@gmail.com</a></li><li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/fernando-oliveira-software-engineer/">linkedin.com/in/fernando-oliveira-software-engineer</a></li><li><span class="k">GitHub</span><a href="https://github.com/Frndo1203">github.com/Frndo1203</a></li><li><span class="k">Site</span><a href="https://frndo1203.github.io/">frndo1203.github.io</a></li></ul></div>
+
+<section class="nums" aria-label="Numbers">
+ <div class="wrap">
+  <div class="ncards">
+   <div class="nc rv"><div class="v" data-n="6" data-s="+">6+</div><div class="l">years in data</div><div class="s">since co-founding a junior enterprise at IFCE in February 2020</div><span class="mono src">Source: IFCE junior enterprise</span></div>
+   <div class="nc rv"><div class="v" data-n="20" data-s="+">20+</div><div class="l">business units</div><div class="s">used the data marts and pipelines built at XP Inc.</div><span class="mono src">Source: XP Inc.</span></div>
+   <div class="nc rv"><div class="v" data-n="80" data-s="%">80%</div><div class="l">less onboarding time</div><div class="s">for new data sources, Wiley ingestion engine</div><span class="mono src">Source: Wiley</span></div>
+   <div class="nc rv"><div class="v" data-n="40" data-s="%">40%</div><div class="l">faster queries</div><div class="s">on financial dashboards moved to Synapse and Power BI, Pluxee</div><span class="mono src">Source: Pluxee</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="wrap">
+  <div class="sh rv"><h2>About</h2></div>
+  <div class="ag">
+   <!-- photo: placeholder from the mock, no portrait yet. T-015 item 2. -->
+   <div class="ph rv" data-pending="photo" role="img" aria-label="Photo placeholder"><span>[PHOTO: B&amp;W portrait placeholder]</span></div>
+   <div class="at rv">
+    <p class="lead">I'm a data engineer with 6+ years of experience building production data platforms on Databricks, Spark, Snowflake, dbt and Airflow. I work as an embedded contract engineer with international teams. Much of my earlier work was with financial data, at XP Inc., Pluxee and Serasa Experian. At RHEI I was the first data engineer on the platform behind an AI product: a medallion lakehouse, streaming pipelines and LLM inference in production. I also build AI-agent tooling that speeds up how pipelines get built.</p>
+    <div class="fact"><span class="mono">Experience</span><div>6+ years in data, since co-founding a junior enterprise at IFCE in February 2020</div></div>
+    <div class="fact"><span class="mono">Education</span><div>B.Sc. Mechatronics Engineering, IFCE, 2017 to 2022</div></div>
+    <div class="fact"><span class="mono">Certifications</span><div>Databricks Certified Data Engineer Professional<br>Astronomer Airflow Fundamentals</div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap">
+  <div class="sh rv"><h2>Contact</h2></div>
+  <div class="rv">
+   <p class="lead">Email me or reach out on LinkedIn if you need a data engineer on your team.</p>
+   <!-- email: "[email]" is plain text, no mailto link yet. T-015 item 1. -->
+   <div class="crow"><span class="mono">Email</span><span data-pending="email">[email]</span></div>
+   <div class="crow"><span class="mono">LinkedIn</span><a href="https://linkedin.com/in/fernando-oliveira-software-engineer">linkedin.com/in/fernando-oliveira-software-engineer</a></div>
+   <div class="crow"><span class="mono">GitHub</span><a href="https://github.com/Frndo1203">github.com/Frndo1203</a></div>
+   <!-- get-in-touch-contact: this pill points to its own section (#contact) until the email is chosen. T-015 item 5. -->
+   <a class="pill bigpill" data-pending="get-in-touch-contact" href="#contact">Get in touch</a>
+  </div>
+ </div>
 </section>
 </main>
 
-<footer class="foot"><div class="wrap foot-in"><p>Fernando Oliveira · <a href="https://www.linkedin.com/in/fernando-oliveira-software-engineer/" rel="me">LinkedIn</a> · <a href="https://github.com/Frndo1203" rel="me">GitHub</a> · 2026</p></div></footer>
+<footer>
+ <div class="wrap">
+  <div><div class="wm">Fernando Oliveira</div>
+   <ul><li><a href="#work">Work</a></li><li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  <span class="mono">Senior Data &amp; AI Engineer</span>
+ </div>
+</footer>
 
-<script src="js/site.js"></script>
-<script src="js/hero-funil.js"></script>
-<script src="js/project-diagrams.js"></script>
+<div class="plate" id="plate" aria-hidden="true"><div class="pn"></div><div><div class="py"></div><div class="pc2"></div></div></div>
+
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
