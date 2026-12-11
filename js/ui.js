@@ -14,7 +14,7 @@ fc.forEach(function(c){c.addEventListener("click",function(){
   if(STATIC){r.hidden=!show;return}
   if(show){r.hidden=false;requestAnimationFrame(function(){r.classList.remove("hid")})}else{r.classList.add("hid")}});
  cnt.textContent=n+" of "+rows.length;
- if(!STATIC){clearTimeout(ftimer);ftimer=setTimeout(function(){rows.forEach(function(r){if(r.classList.contains("hid"))r.hidden=true})},210)}
+ if(!STATIC){clearTimeout(ftimer);ftimer=setTimeout(function(){rows.forEach(function(r){if(r.classList.contains("hid"))r.hidden=true})},320)}
 })});
 /* menu */
 var nav=$("#nav");$("#menuBtn").addEventListener("click",function(){var o=nav.classList.toggle("open");this.setAttribute("aria-expanded",o)});
@@ -26,7 +26,7 @@ if(!STATIC&&"IntersectionObserver" in window){
 }else{$$(".rv").forEach(function(el){el.classList.add("in")})}
 /* count up */
 function countUp(el){var n=+el.getAttribute("data-n"),s=el.getAttribute("data-s");if(STATIC){el.textContent=n+s;return}
- var t0=performance.now();(function f(t){var k=clamp((t-t0)/1100),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=v+s;if(k<1)requestAnimationFrame(f)})(t0)}
+ var t0=performance.now();(function f(t){var k=clamp((t-t0)/2200),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=v+s;if(k<1)requestAnimationFrame(f)})(t0)}
 if(!STATIC&&"IntersectionObserver" in window){
  $$(".v[data-n]").forEach(function(el){el.textContent="0"+el.getAttribute("data-s")});
  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp(e.target);io2.unobserve(e.target)}})},{threshold:.5});
@@ -43,8 +43,8 @@ var plate=$("#plate"),fine=matchMedia("(hover:hover) and (pointer:fine)").matche
 if(fine){
  var px=0,py=0,tx=0,ty=0,rot=0,vis=0,tv=0,raf2=0,lx=0;
  function ptick(){
-  if(STATIC){px=tx;py=ty;rot=0}else{px=lerp(px,tx,.16);py=lerp(py,ty,.16);var vx=tx-px;rot=lerp(rot,clamp(vx*.12,-5,5),.2)}
-  vis=STATIC?tv:lerp(vis,tv,.2);
+  if(STATIC){px=tx;py=ty;rot=0}else{px=lerp(px,tx,.113);py=lerp(py,ty,.113);var vx=tx-px;rot=lerp(rot,clamp(vx*.12,-5,5),.141)}
+  vis=STATIC?tv:lerp(vis,tv,.141);
   plate.style.opacity=vis.toFixed(3);
   plate.style.transform="translate3d("+(px+28)+"px,"+(py-125)+"px,0) rotate("+(STATIC?0:(-3+rot).toFixed(2))+"deg) scale("+(STATIC?1:(.82+.18*vis).toFixed(3))+")";
   if(Math.abs(tx-px)>.3||Math.abs(ty-py)>.3||Math.abs(tv-vis)>.01)raf2=requestAnimationFrame(ptick);else raf2=0}

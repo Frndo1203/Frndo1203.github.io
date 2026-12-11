@@ -1,5 +1,5 @@
 /* TUNNEL */
-.tunnel{position:relative;height:700vh}
+.tunnel{position:relative;height:1400vh}
 .stage{position:sticky;top:var(--nav);height:calc(100vh - var(--nav));min-height:560px;overflow:hidden;perspective:900px;perspective-origin:50% 50%;background:var(--bg);isolation:isolate}
 .world{position:absolute;inset:0;transform-style:preserve-3d;z-index:1;pointer-events:none}
 .pl{position:absolute;left:50%;top:50%;width:var(--pw);height:var(--ph);margin:calc(var(--ph)/-2) 0 0 calc(var(--pw)/-2);border-radius:4px;will-change:transform,opacity,filter;backface-visibility:hidden;opacity:0;
@@ -47,7 +47,7 @@ html:not(.st) #world .pl.f.front.live .ff a.pill{pointer-events:auto;cursor:poin
 .cnt i{font-style:normal;color:var(--muted)}
 .pline{position:absolute;z-index:6;left:0;bottom:0;height:2px;width:100%;background:var(--lime);transform-origin:0 50%;transform:scaleX(0)}
 @media (max-width:700px){
- .tunnel{height:600vh}
+ .tunnel{height:1200vh}
  .htxt{top:90px;transform:none;padding:0 20px}
  .htxt .mono{margin-bottom:14px}
  .name{left:20px;bottom:222px;white-space:normal;width:300px}

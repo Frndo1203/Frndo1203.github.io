@@ -9,15 +9,15 @@
  Space:  8px base; section padding 144/96; container min(1200px,100% - 80px) (mobile 100% - 40px);
          12-col grid, 24px gutter
  Radius: pills 999px; planes/cards 4px. No shadows except the cursor plate (one soft shadow)
- Motion: --dur-1 200 | --dur-2 400 | --dur-3 700 | --dur-4 1200; ease-out (.2,.7,.2,1);
-         ease-in-out (.65,0,.35,1); tunnel lerp 0.085/frame
+ Motion: --dur-1 300 | --dur-2 800 | --dur-3 1400 | --dur-4 2400; ease-out (.2,.7,.2,1);
+         ease-in-out (.65,0,.35,1); tunnel lerp 0.0435/frame
  ======================================================================= */
 :root{
  --bg:#0E1210;--bg-2:#131A16;--line:rgba(237,230,214,.16);--paper:#EDE6D6;--muted:#8C9187;--ink:#0E1210;--lime:#C9E265;
  --display:"Instrument Serif",Georgia,serif;--text:"Instrument Sans",system-ui,sans-serif;--sans:var(--text);--mono:"DM Mono",ui-monospace,monospace;
  --fs-xl:156px;--fs-dl:78px;--fs-h2:72px;--fs-h3:34px;--fs-lead:22px;--fs-body:17px;--fs-small:14px;--fs-mono:12px;
  --pad:144px;--wrap:min(1200px,100% - 80px);--nav:72px;--gut:24px;
- --dur-1:200ms;--dur-2:400ms;--dur-3:700ms;--dur-4:1200ms;
+ --dur-1:300ms;--dur-2:800ms;--dur-3:1400ms;--dur-4:2400ms;
  --ease-out:cubic-bezier(.2,.7,.2,1);--ease-in-out:cubic-bezier(.65,0,.35,1);
  --pw:380px;--ph:236px;--pn:44px;--fw:1093px;--fh:679px;
 }

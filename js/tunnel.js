@@ -163,8 +163,8 @@ function loop(){
  if(STATIC){requestAnimationFrame(loop);return}
  tgt=progress();
  var d=tgt-cur;
- var pm=(!CAP&&!STATIC)?.085:1;
- mx=lerp(mx,tmx,.08);my=lerp(my,tmy,.08);
+ var pm=(!CAP&&!STATIC)?.0435:1;
+ mx=lerp(mx,tmx,.041);my=lerp(my,tmy,.041);
  if(Math.abs(d)>1e-5||Math.abs(tmx-mx)>.002||Math.abs(tmy-my)>.002){cur+=d*pm;if(Math.abs(tgt-cur)<1e-5)cur=tgt;render(cur)}
  requestAnimationFrame(loop);
 }

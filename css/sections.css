@@ -4,9 +4,9 @@
 .pgrid{position:relative;min-height:300px}
 .stm{grid-column:1/9;font:400 72px/1 var(--display);letter-spacing:-.025em;align-self:start}
 .pgrid svg{position:absolute;left:66.6%;width:13%;top:0;height:100%;overflow:visible;pointer-events:none}
-.pgrid path{fill:none;stroke:var(--paper);stroke-opacity:.55;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s var(--ease-in-out)}
+.pgrid path{fill:none;stroke:var(--paper);stroke-opacity:.55;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.8s var(--ease-in-out)}
 .pgrid.in path{stroke-dashoffset:0}
-.pgrid path+path{transition-delay:.35s}
+.pgrid path+path{transition-delay:.7s}
 html.st .pgrid path{stroke-dashoffset:0;transition:none}
 .pdot{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--paper);transform:translate(-50%,-50%)}
 .pnote{position:absolute;left:80.6%;right:0;transform:translateY(-50%);font:400 13px/1.4 var(--mono);letter-spacing:.02em}
