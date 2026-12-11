@@ -51,7 +51,10 @@ function build(){
 }
 /* camera table (slows while a case is open) */
 var N=1600,TAB=new Float32Array(N+1);
-function envAt(p){var m=0;for(var i=0;i<4;i++){var t=(p-(WIN0+WSTEP*i))/WINL;if(t>0&&t<1){var v=sm(.2,.4,t)*(1-sm(EXIT_START,EXIT_START+.12,t));if(v>m)m=v}}return m}
+function envOf(t){return t>0&&t<1?sm(.2,.4,t)*(1-sm(EXIT_START,EXIT_START+.12,t)):0}
+function envAt(p){var m=0;for(var i=0;i<4;i++){var v=envOf((p-(WIN0+WSTEP*i))/WINL);if(v>m)m=v}return m}
+/* counter index: the card most open in front; in a gap between cards keep the last one that opened */
+function cntAt(p){var m=0,k=-1,done=0;for(var i=0;i<4;i++){var t=(p-(WIN0+WSTEP*i))/WINL,v=envOf(t);if(v>m){m=v;k=i}if(t>=1-.06)done=i+1}return k>=0?k:clamp(done-1,0,3)}
 (function(){var a=0;TAB[0]=0;for(var i=1;i<=N;i++){a+=1-.8*envAt((i-.5)/N);TAB[i]=a}for(var j=1;j<=N;j++)TAB[j]/=a})();
 function cenAt(p){var m=0;for(var i=0;i<4;i++){var t=(p-(WIN0+WSTEP*i))/WINL;if(t>0&&t<1){var v=sm(OPEN_START-.06,OPEN_START+.02,t)*(1-sm(EXIT_START-.02,EXIT_START+.1,t));if(v>m)m=v}}return m}
 function camT(p){var x=clamp(p)*N,i=Math.floor(x),f=x-i;if(i>=N)return 1;return TAB[i]+(TAB[i+1]-TAB[i])*f}
@@ -103,7 +106,6 @@ function render(p){
  /* featured planes */
  var s0=(mobile?190:440)/fw;
  var S=1;
- var cntIdx=0;
  ftEls.forEach(function(o,i){
   var F=o.f,e=o.e,start=WIN0+WSTEP*i,t=(p-start)/WINL;
   var x,y,ez,ry,rx,sc,op,ex=0,front=STATIC&&i===0,bt=0,bd=0,dn=0,dp=0,pkt=0,ip=0;
@@ -131,7 +133,6 @@ function render(p){
     dn=sm(.47,.64,t); dp=sm(.49,.68,t);
     pkt=sm(.66,.80,t);
    }else{x=0;y=0;ez=900;ry=0;rx=0;sc=1;op=0}
-   if(t>0&&t<1&&envAt(p)>0)cntIdx=i;
   }
   e.style.opacity=op<.003?0:op.toFixed(3);
   e.style.visibility=op<.003?"hidden":"visible";
@@ -150,7 +151,7 @@ function render(p){
   e.classList.toggle("live",live);
  });
  if(!STATIC){
-  var idx=clamp(Math.floor((p-WIN0+.02)/WSTEP),0,3);
+  var idx=cntAt(p);
   cntEl.innerHTML="0"+(idx+1)+" <i>/ 04</i>";
   plineEl.style.transform="scaleX("+p.toFixed(4)+")";
   var ee=sm(.93,.985,p);
