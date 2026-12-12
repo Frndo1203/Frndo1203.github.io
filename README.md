@@ -1,6 +1,6 @@
 # Fernando Oliveira, portfolio
 
-Personal site, plain static files. No framework, no build step, no external libraries.
+Personal site. Plain static files, no framework, no build step.
 
 ## Run locally
 
@@ -8,27 +8,27 @@ Personal site, plain static files. No framework, no build step, no external libr
 python3 -m http.server 8123
 ```
 
-Open http://localhost:8123/. Always preview over http, never from file://: the icons load with fetch and ES modules do not run from file://, so the page would come up broken.
+Open http://127.0.0.1:8123/. Use http, not file://, so the fonts load the same way they do online.
 
 URL options:
 
-- `?static=1` shows the final state with no motion. The same state is used for `prefers-reduced-motion` and for print (print switches to it for the duration of the print).
-- `?cap=1` turns off the scroll smoothing so screenshots are repeatable.
+- `?mode=refract|blur|solid` picks the glass style. Refraction only runs in Chromium. Safari and Firefox use blur. Without `backdrop-filter`, or with reduced transparency, it falls back to solid.
+- `?static=1` shows the final state with no motion. `prefers-reduced-motion` does the same.
+- `?capture=1` stops the animation loop for screenshots. Then call `__seek(ms)` and `__lgFreeze()` in the console to pick a frame.
 
-## Structure
+## Files
 
-- `index.html`: markup. The project cards, earlier-work rows and work list are written out in the HTML, so they show without JavaScript.
-- `css/`: `fonts.css`, `base.css` (tokens, nav), `tunnel.css` (hero), `sections.css`, `diagrams.css`. Link order matters.
-- `js/`: ES modules. `mode.js` runs first in the head. `main.js` starts `ui.js` (filters, reveals, menu) and `tunnel.js` (scroll tunnel, project cards). `diagrams.js` draws the architecture diagrams.
-- `assets/icons/`: diagram icons. Simple Icons (CC0) for Airflow, Claude, dbt, DuckDB, FastAPI, Fly.io, MCP, PostgreSQL, Prefect and dlt (not used). `evidence.svg` and `pluggy.svg` are generic glyphs drawn for this site. Brand names belong to their owners.
-- `build/prerender.mjs`: optional, offline. Writes the four tunnel cards with their diagrams into `index.html` (inside `#world`) so the A4 print works without JavaScript. They are hidden on screen and replaced by the script. Run `node build/prerender.mjs` after changing the project text in `#pcards`, `js/diagrams.js`, `js/cards.js` or `assets/icons/`. `--check` only reports whether `index.html` is up to date. The site is served fine without ever running it.
-- `fonts/`: Instrument Serif, Instrument Sans and DM Mono, latin subset, with their OFL licenses.
-- `assets/favicon/`, `cv/Fernando_Oliveira_CV.pdf`: kept from the previous site.
+- `index.html`: the whole page, with its CSS and JS inline.
+- `liquid-glass.js` and `liquid-glass.css`: the glass engine. Used only on the nav pill and the Projects / Diagrams / About tab bar.
+- `fonts/`: Archivo (weight axis, width fixed at normal) and Space Mono, with their OFL licenses. Nothing loads from a CDN.
+- `assets/favicon/`: favicons.
+- `cv/Fernando_Oliveira_CV.pdf`: kept, but the page has no link to it.
 
-## Open placeholders
+## Still open
 
-Search for `data-pending` in `index.html` and `js/diagrams.js`. Two are left: `verificar-forge` and `verificar-financas`, the node sub-labels of the Forge and financas diagrams, still to be confirmed.
+- `[imagem do projeto]`: the hover preview in the Projects list has no real image yet.
+- The Projects rows are not links yet, there is no project URL to point at.
 
 ## Publishing
 
-Not done from this repo yet. Publishing needs the owner's ok. The previous site is kept in the local tag `backup-site-pre-tunel-2026-12-10`.
+Nothing is published from this repo yet. Publishing needs the owner's ok.
