@@ -1,0 +1,106 @@
+/* Tema "Oficina" · tokens de cor/tipografia. Carregado depois de motion.css. */
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf") format("truetype");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"DM Mono";src:url("fonts/DMMono-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Mono";src:url("fonts/DMMono-Medium.ttf") format("truetype");font-weight:500 700;font-display:swap}
+
+:root{
+  --display:"Bricolage Grotesque",system-ui,sans-serif;--text:"Bricolage Grotesque",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace;
+  --mono-strong:500;--d-weight:800;--d-stretch:100%;--d-track:-.03em;
+  /* base, superficies, linhas, texto */
+  --bg:#141311;--surface:#1F1D1A;--surface2:#2A2723;
+  --line:rgba(240,235,225,.12);--line2:rgba(240,235,225,.26);
+  --t1:#F0EBE1;--t2:#A8A194;--t3:#9A9285;
+  --ghost:#34302A;--focus:#F0EBE1;
+  --accent:#FF7A1A;--on-accent:#141311;
+  /* nav solida */
+  --nav-bg:#0E0D0B;--nav-line:rgba(240,235,225,.14);--nav-t1:#F0EBE1;--nav-t2:#A8A194;
+  /* painel do hero (escopo proprio) */
+  --panel-bg:radial-gradient(circle at 1px 1px,rgba(240,235,225,.08) 1px,transparent 0) 0 0/22px 22px,linear-gradient(155deg,#2A2723,#1F1D1A 60%,#1A1816);
+  --p-t1:#F0EBE1;--p-t2:#A8A194;--p-t3:#9A9285;--p-surface2:#2F2B26;--p-line:rgba(240,235,225,.12);
+  --p-logo-filter:brightness(0) invert(1);--p-logo-op:.88;
+  --node-hl:#3A352E;--p-node-hl:#3A352E;
+  /* vidro */
+  --lg-ink:#FBF6EC;--lg-hi:255,232,205;
+  --lg-tint:rgba(26,22,17,.72);--lg-tint-blur:rgba(26,22,17,.78);--lg-tint-solid:rgba(26,22,17,.92);
+  --lg-thumb:rgba(255,232,205,.08);--lg-thumb-fb:rgba(255,232,205,.18);
+  /* logos */
+  --logo-filter:brightness(0) invert(1);--logo-op:.88;
+  /* clima por secao */
+  --sec-fan:#141311;--sec-projects:#141311;--sec-arch:#1B1916;
+  --tool-sec:#1B1916;--tool-card:#F0EBE1;--tool-logo-filter:brightness(0);--tool-logo-op:.92;
+  --tool-title:rgba(240,235,225,.09);--tool-title-static:#A8A194;--arch-title:#2E2A25;
+  --arch-card:#24211D;--outline-stroke:rgba(240,235,225,.3);
+  --img-bg:#2A2723;--img-stroke:rgba(240,235,225,.16);--dgbox:#2A2723;
+  /* contato e rodape */
+  --contact-bg:var(--accent);--contact-from:var(--t1);--btn-dk-bg:#141311;--btn-dk-ink:#F0EBE1;
+  --foot-bg:#0E0D0B;--foot-ink:#F0EBE1;--foot-big:rgba(240,235,225,.1);
+  --about-size:40px;
+}
+
+/* ---------- vidro: realce especular e sombras na cor do tema ---------- */
+[data-glass]:not(html){box-shadow:inset 0 1.5px 0 rgba(var(--lg-hi),.42),inset 0 -2px 3px rgba(0,0,0,.2),inset 0 0 0 .5px rgba(var(--lg-hi),.16),0 14px 34px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.18)}
+[data-glass]:not(html)::before{background:conic-gradient(from var(--lg-angle),rgba(var(--lg-hi),.14) 0deg,rgba(var(--lg-hi),.06) 50deg,rgba(var(--lg-hi),.5) 110deg,rgba(var(--lg-hi),.95) 135deg,rgba(var(--lg-hi),.5) 160deg,rgba(var(--lg-hi),.06) 215deg,rgba(var(--lg-hi),.5) 290deg,rgba(var(--lg-hi),1) 315deg,rgba(var(--lg-hi),.5) 340deg,rgba(var(--lg-hi),.14) 360deg)}
+html[data-glass='solid'] [data-glass]:not(html){border-color:rgba(var(--lg-hi),.28)}
+
+/* ---------- foco visivel em cada superficie ---------- */
+.nav :focus-visible{outline-color:var(--nav-t1)}
+.foot :focus-visible{outline-color:var(--foot-ink)}
+.contact :focus-visible{outline-color:var(--on-accent)}
+
+
+/* ================= hi-fi Oficina: acabamento por secao (movimento intocado) ================= */
+
+/* placeholders de imagem: bloco limpo com grade de pontos */
+.img{aspect-ratio:21/9;background:radial-gradient(circle at 1px 1px,rgba(240,235,225,.14) 1px,transparent 0) 0 0/16px 16px,linear-gradient(160deg,var(--surface2),var(--surface));border-color:var(--line)}
+.acard .img{aspect-ratio:16/10}
+.img em{left:12px;bottom:10px;color:var(--t2);font-size:11px;letter-spacing:.02em}
+
+/* cards de projeto */
+.card-in{transition:opacity .35s,filter .35s,border-color .25s,background .25s}
+.card:hover .card-in{border-color:var(--line2)}
+.card h3{font-size:24px;letter-spacing:-.015em}
+.card h3 .num{color:var(--t2)}
+.card p{color:var(--t2)}
+.chips span{color:var(--t2)}
+.filters button:hover{border-color:var(--line2);color:var(--t1)}
+.filters button[aria-pressed=true]:hover{color:var(--bg)}
+
+/* leque: icones abstratos em traco, monocromaticos */
+.fcard{box-shadow:0 18px 40px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.25);background:linear-gradient(180deg,#24211D,var(--surface))}
+.fcard svg{stroke:var(--t1);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;width:72px;height:72px;opacity:.9}
+.fcard svg .dim{opacity:.4}
+.fcard .n{color:var(--t2)}
+
+/* toolkit: cartas claras, logo monocromatico, sombra quente suave */
+.tcard{background:var(--tool-card);box-shadow:0 18px 38px rgba(46,26,8,.42),0 3px 8px rgba(46,26,8,.28);border:1px solid rgba(20,19,17,.06)}
+
+/* archive */
+.acard{box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.acard .y{color:var(--t2);letter-spacing:.06em}
+.acard h4{font-size:19px;letter-spacing:-.01em}
+.acard p{font-size:13px;line-height:1.42;color:var(--t2)}
+@media (max-width:760px){.acard h4{font-size:15px}.acard p{font-size:11.5px}.acard .y{font-size:11px}}
+
+/* work: hover sutil */
+.work tr.row{transition:background .25s}
+.work tr.row:hover td{background:rgba(240,235,225,.035)}
+.work tr.row:hover td.c b{color:var(--t1)}
+.work tr.row td{padding-left:12px}
+.work th{padding-left:12px}
+.work td.p,.work td.r{color:var(--t2)}
+
+/* contato (faixa tangerina cheia, texto na tinta) */
+.contact .pill-btn{min-height:50px;padding:0 28px}
+.contact .pill-btn:not(.dk){border-color:var(--on-accent)}
+.contact .pill-btn.dk:hover{background:var(--t1);color:var(--bg);border-color:var(--t1)}
+.contact p{color:var(--on-accent)}
+
+/* footer */
+.foot .links a{opacity:.85}
+.foot .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+
+/* contraste do vidro: sombra de texto discreta alem do tint mais denso */
+.ctl .bar button{text-shadow:0 1px 2px rgba(10,8,5,.55);opacity:.92}
+.ctl .bar button[aria-selected=true]{opacity:1}
+
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

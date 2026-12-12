@@ -1,0 +1,69 @@
+/* Diagramas por projeto, sistema Oficina. Gerados por diagramas/gen.py (marcado em index.html).
+   Placa #2A2723 sobre o card #1F1D1A, nos com borda clara fina, DM Mono, tangerina SO no no em destaque e no pacote. */
+
+.dgbox{container-type:inline-size;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px 12px 12px}
+.dplate{display:block}
+.dft{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
+.dgap{font-family:var(--mono);font-size:12px;line-height:1.4;color:var(--t2);border:1px dashed var(--line2);border-radius:6px;padding:3px 9px;display:inline-block}
+
+.dgm{display:block;width:100%;height:auto;overflow:visible;color:var(--t1)}
+.dgm.dm{display:none}
+@container (max-width:500px){.dgm.dc,.dgm.dd{display:none}.dgm.dm{display:block;max-width:360px;margin:0 auto}}
+
+.dgm .nb{fill:#1F1D1A;stroke:rgba(240,235,225,.5);stroke-width:1.25}
+.dgm .ns-sh{display:none}
+.dgm .dn.sto .nb{stroke-dasharray:5 4}
+.dgm .dn.out .nb{fill:url(#dg-hatch)}
+.dgm .dn.hl .nb{fill:#3A352E;stroke:var(--accent);stroke-width:2}
+.dgm .dn.hl .hlm{fill:var(--accent);stroke:none}
+.dgm .nl{font-family:var(--mono);font-weight:500;fill:var(--t1)}
+.dgm .nl.g{font-weight:500}
+.dgm .ns{font-family:var(--mono);font-weight:400;fill:var(--t2)}
+.dgm .ns.gp{fill:var(--t1);font-weight:500}
+.dgm .nk{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.1em;fill:var(--t2)}
+.dgm .gl{stroke:rgba(240,235,225,.26);stroke-width:1}
+.dgm .ic{fill:var(--t1);opacity:.9}
+.dgm .dmono rect{fill:none;stroke:rgba(240,235,225,.5);stroke-width:1.25}
+.dgm .dmono text{font-family:var(--mono);font-weight:500;font-size:12px;fill:var(--t1)}
+.dgm .dseal rect{fill:none;stroke:rgba(240,235,225,.4);stroke-width:1;stroke-dasharray:3 3}
+.dgm .dseal text{font-family:var(--mono);font-weight:400;font-size:12px;fill:var(--t2)}
+.dgm .dfr{fill:none;stroke:rgba(240,235,225,.26);stroke-width:1.25;stroke-dasharray:3 6;stroke-linecap:round}
+.dgm .fr .ic{fill:var(--t2)}
+.dgm .de{fill:none;stroke:rgba(240,235,225,.55);stroke-width:1.5;stroke-linejoin:round}
+.dgm .de.dot{stroke-dasharray:2 6;stroke-linecap:round}
+.dgm .ah{fill:rgba(240,235,225,.7)}
+.dgm .dp{display:none;fill:var(--accent);stroke:none;offset-rotate:0deg}
+.dgm .dp.fx{display:block;offset-distance:50%}
+
+/* montagem por passo + pacotes em loop (so com JS e sem static/reduced-motion; sem isso o quadro final fica parado) */
+.dgm.anim .dn{opacity:0}
+.dgm.anim .de:not(.dot){stroke-dasharray:1;stroke-dashoffset:1}
+.dgm.anim .de.dot,.dgm.anim .ah{opacity:0}
+.dgm.anim .dp{display:none;opacity:0}
+.dgm.anim.go .dn{animation:dg-in .26s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--nd)}
+.dgm.anim.go .de:not(.dot){animation:dg-draw .3s ease-out both;animation-delay:var(--ed)}
+.dgm.anim.go .de.dot{animation:dg-fade .4s ease-out both;animation-delay:var(--ed)}
+.dgm.anim.go .ah{animation:dg-fade .12s linear both;animation-delay:calc(var(--ed) + .22s)}
+.dgm.anim.go .dp{display:block;animation-name:var(--k);animation-duration:var(--T);animation-delay:var(--dl);animation-iteration-count:infinite;animation-timing-function:linear;animation-fill-mode:forwards}
+.dgm.paused,.dgm.paused *{animation-play-state:paused!important}
+@keyframes dg-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes dg-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes dg-fade{from{opacity:0}to{opacity:1}}
+@media print{
+  .dgm .dn{opacity:1!important;transform:none!important}
+  .dgm .de{stroke-dashoffset:0!important;opacity:1!important}
+  .dgm .ah{opacity:1!important}
+  .dgm .dp{animation:none!important}
+}
+
+/* botao Diagram do archive + placa sobre a cena */
+.dbtn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:4px;padding:0 16px;border:1px solid var(--line2);border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--t1);transition:background .2s,color .2s}
+.dbtn:hover{background:var(--t1);color:var(--bg)}
+.dlg{position:fixed;inset:0;margin:auto;width:min(860px,calc(100vw - 24px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line2);border-radius:22px;background:var(--surface);color:var(--t1);box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:auto}
+.dlg:not([open]){display:none}
+.dlg::backdrop{background:rgba(14,13,11,.78)}
+.dlg-in{padding:18px}
+.dlg-hd{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;font-family:var(--display);font-weight:700;font-size:20px}
+.dlg-x{min-height:44px;padding:0 18px;border:1px solid var(--line2);border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.dlg-x:hover{background:var(--t1);color:var(--bg)}
+@media (max-width:760px){.dlg{border-radius:16px}.dlg-in{padding:12px}.dlg .dgm.dd{display:none}.dlg .dgm.dm{display:block;max-width:360px;margin:0 auto}}
