@@ -50,16 +50,6 @@ html[data-glass='solid'] [data-glass]:not(html){border-color:rgba(var(--lg-hi),.
 
 /* ================= hi-fi Oficina: acabamento por secao (movimento intocado) ================= */
 
-/* selo de pendencia: copy placeholders mantem o texto, o selo marca como pendente */
-.seal{display:inline-block;vertical-align:middle;margin-left:10px;padding:3px 9px;border:1px solid var(--line2);border-radius:999px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;line-height:1.4;color:var(--t2);white-space:nowrap;filter:none}
-.placeholder{font-family:var(--display);font-stretch:var(--d-stretch);color:var(--t2)}
-.sec-title.placeholder{font-weight:700;color:var(--t2)}
-.tool-title.placeholder{color:var(--tool-title-ink,var(--t3));font-size:clamp(28px,4.6vw,68px);font-weight:800;letter-spacing:var(--d-track);flex-direction:column;gap:18px}
-.tool-title.placeholder .seal{margin-left:0}
-.more .pill-btn.placeholder{font-family:var(--mono);font-weight:400;font-size:13px;color:var(--t2)}
-.contact h2.placeholder{font-family:var(--display)}
-.contact .seal{border-color:rgba(20,19,17,.55);color:var(--on-accent)}
-
 /* placeholders de imagem: bloco limpo com grade de pontos */
 .img{aspect-ratio:21/9;background:radial-gradient(circle at 1px 1px,rgba(240,235,225,.14) 1px,transparent 0) 0 0/16px 16px,linear-gradient(160deg,var(--surface2),var(--surface));border-color:var(--line)}
 .acard .img{aspect-ratio:16/10}

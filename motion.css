@@ -17,7 +17,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pill-btn.solid{background:var(--t1);color:var(--bg);border-color:var(--t1)}
 .pill-btn.solid:hover{background:var(--t2)}
 .logo{display:block;width:100%;height:100%;object-fit:contain;filter:var(--logo-filter);opacity:var(--logo-op)}
-.placeholder{color:var(--t3);font-family:var(--mono);letter-spacing:0}
 
 /* ---------- nav (pilula solida, sem vidro) ---------- */
 .nav{position:fixed;z-index:50;top:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px 6px 6px 18px;border-radius:999px;background:var(--nav-bg);border:1px solid var(--nav-line);font-size:14px;white-space:nowrap}
@@ -149,7 +148,6 @@ html.lg-frozen .ctl .thumb{transition:none}
 .contact .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .contact .pill-btn:not(.dk){color:inherit;border-color:currentColor}.contact .pill-btn:not(.dk):hover{background:var(--btn-dk-bg);color:var(--btn-dk-ink)}
 .contact .pill-btn.dk{background:var(--btn-dk-bg);color:var(--btn-dk-ink);border-color:var(--btn-dk-bg)}
-.contact .placeholder{color:inherit}
 .foot{position:relative;background:var(--foot-bg);color:var(--foot-ink);overflow:clip;padding:56px var(--pad) 0}
 .foot .links{display:flex;gap:clamp(20px,5vw,72px);flex-wrap:wrap;font-weight:600;font-size:16px}
 .foot .links a{opacity:.8}
