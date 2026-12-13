@@ -21,11 +21,13 @@ URL options:
 
 - `index.html`: the page markup. The diagram plates and symbols sit between `<!--dg:...-->` marks. They were generated, so don't edit them by hand.
 - `theme.css`: colors, fonts and the finish for each section.
+- `nome.css`: the hero, which is just the big name under the nav bar.
+- `sheet.css` and `sheet.js`: the project sheet that opens from a card.
 - `motion.css` and `motion.js`: layout and the scroll animation (GSAP and ScrollTrigger).
 - `diagramas.css`, `diagramas.keyframes.css` and `diagramas.js`: the diagram plates, their build-in and the looping packets. They pause off screen.
-- `vendor/`: GSAP, ScrollTrigger and the liquid glass engine. The glass is used only on the nav pill and the Projects / Diagrams / About tab bar.
+- `vendor/`: GSAP, ScrollTrigger and the liquid glass engine. The glass is used on the nav bar and the project sheet.
 - `fonts/`: Bricolage Grotesque (variable) and DM Mono, with their OFL licenses. Both are OFL and served locally. Nothing loads from a CDN.
-- `icons/`: the logos used in the toolkit and the hero diagram.
+- `icons/`: the logos used in the toolkit and the diagram plates.
 - `assets/favicon/`: favicons.
 - `cv/Fernando_Oliveira_CV.pdf`: the CV file. The page links to the copy served from https://frndo1203.github.io/cv/Fernando_Oliveira_CV.pdf.
 
@@ -33,7 +35,6 @@ The plate generator (`gen.py`) is not in this repo. It needs every logo, includi
 
 ## Still open
 
-- `[imagem do projeto]`: project cards and archive cards have no real images yet.
 - Project links: the cards don't link anywhere yet, there is no project URL to point at.
 
 ## Publishing
