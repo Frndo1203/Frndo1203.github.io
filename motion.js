@@ -175,7 +175,7 @@
   /* ---------- entrada do nome: letras sobem e acendem (so 1x; estatico/reduced-motion: nada) ---------- */
   if (!STATIC && window.gsap) {
     var chs = $$('.ghost .ch'), hl = $('.hero-line');
-    var intro = gsap.timeline({ paused: CAPTURE, delay: .12 });
+    var intro = gsap.timeline({ paused: CAPTURE || root.classList.contains('agents-on'), delay: .12 }); window.__heroIntro = intro; /* agents.js: com a camada ativa o nome e digitado pelo cursor */
     gsap.set(chs, { yPercent: 34, opacity: 0 });
     intro.to(chs, { yPercent: 0, opacity: 1, duration: 1.05, ease: 'power3.out', stagger: .05 }, 0);
     if (hl) { gsap.set(hl, { opacity: 0, y: 10 }); intro.to(hl, { opacity: 1, y: 0, duration: .8, ease: 'power2.out' }, .95); }
