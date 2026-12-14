@@ -67,3 +67,6 @@ html.agents-on .card.ag-building { z-index: 6; }
 
 /* Doherty: hover da nav quase instantaneo (<= 80 ms) com a camada ativa */
 html.agents-on .nav a.l { transition-duration: .08s; }
+
+/* v1.1: cursor sob a nav de vidro some na hora (sem o fade de .14s) */
+.ag-cur.navhide { opacity: 0 !important; transition: none; }
