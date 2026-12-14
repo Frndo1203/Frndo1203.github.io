@@ -20,11 +20,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- nav (pilula solida, sem vidro) ---------- */
 .nav{position:fixed;z-index:50;top:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px 6px 6px 18px;border-radius:999px;background:var(--nav-bg);border:1px solid var(--nav-line);font-size:14px;white-space:nowrap}
-.nav a.l{padding:8px 12px;color:var(--nav-t2);border-radius:999px;transition:color .2s}
+.nav a.l{padding:8px 12px;color:var(--nav-t2);border-radius:999px;transition:color .07s linear}
 .nav a.l:hover{color:var(--nav-t1)}
+.nav a.l:active{color:var(--nav-t1);opacity:.8;transition-duration:0s}
 .nav .fo{font-weight:800;letter-spacing:.04em;color:var(--nav-t1);padding-right:10px;margin-right:2px}
 .nav .navcta{margin-left:6px;padding:9px 18px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:600}
+.nav .navcta{transition:filter .07s linear}
 .nav .navcta:hover{filter:brightness(1.1)}
+.nav .navcta:active{filter:brightness(.92);transition-duration:0s}
 
 /* ---------- hero ---------- */
 .hero{position:relative;height:max(100vh,720px);height:max(var(--vh),720px);overflow:clip;padding:0 var(--pad)}

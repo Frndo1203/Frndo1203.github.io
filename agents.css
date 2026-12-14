@@ -1,0 +1,69 @@
+/* Camada de agentes (cor-v1): cursores, blueprint do hero, estados de construcao dos diagramas.
+   Tudo aqui so vale com html.agents-on (agents.js; nunca em static / reduced-motion / ?agents=0). */
+
+:root { --ag-line: rgba(214, 208, 196, .55); --ag-line-soft: rgba(214, 208, 196, .13); --ag-accent: #FF7A1A; }
+
+/* ---------- espera do hero: nome e nav so entram pelos agentes ---------- */
+html.agents-on:not(.ag-ready) .ghost { opacity: 0; }
+html.agents-on:not(.ag-hero-done) .nav { translate: 0 -170px; opacity: 0; }
+html.agents-on .card.ag-building { z-index: 6; }
+
+/* ---------- camada dos cursores ---------- */
+#ag-layer { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; contain: layout paint; }
+.ag-cur { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; transition: opacity .14s linear; will-change: transform; }
+.ag-cur.on { opacity: 1; }
+.ag-cur.on.off { opacity: 0; }
+.ag-ptr { position: absolute; left: -1px; top: -1px; width: 13px; height: 19px; overflow: visible; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .55)); transform-origin: 1px 1px; }
+.ag-ptr path { fill: #F7F3EA; stroke: #14120F; stroke-width: 1.1; stroke-linejoin: round; }
+.ag-cur.lead .ag-ptr path { fill: #FFF6EC; }
+.ag-lab {
+  position: absolute; left: 0; top: 0; white-space: nowrap; font: 500 11px/1 var(--mono, "DM Mono", monospace); letter-spacing: .02em;
+  padding: 5px 8px 5px; border-radius: 999px; color: #14120F; background: #D8D2C6; border: 1px solid rgba(20, 18, 15, .35);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+}
+.ag-lab { transition: opacity .08s linear; }
+.ag-lab.cp { font-size: 9px; padding: 3px 6px 3px; }
+.ag-lab.fd { opacity: 0; }
+.ag-cur[data-tone="1"] .ag-lab { background: #CFC8BA; }
+.ag-cur[data-tone="2"] .ag-lab { background: #C2BBAD; }
+.ag-cur[data-tone="3"] .ag-lab { background: #E2DDD1; }
+.ag-cur.lead .ag-lab { background: var(--ag-accent); color: #14120F; border-color: rgba(20, 18, 15, .45); }
+
+.ag-caret { position: absolute; width: 3px; border-radius: 1px; background: #F0EBE1; opacity: 0; box-shadow: 0 0 0 1px rgba(20, 18, 15, .35); }
+.ag-caret.blink { animation: ag-blink 1s steps(1) infinite; }
+@keyframes ag-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+
+/* ---------- blueprint do hero ---------- */
+.ag-bp { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.ag-box { position: absolute; box-sizing: border-box; border: 1px dashed var(--ag-line); background: rgba(214, 208, 196, .035); }
+.ag-box.bp {
+  border: 1px solid var(--ag-line); border-style: solid; background-color: rgba(214, 208, 196, .025);
+  background-image: linear-gradient(var(--ag-line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--ag-line-soft) 1px, transparent 1px);
+  background-size: 120px 120px; background-position: -1px -1px; background-blend-mode: normal;
+}
+.ag-box.bp::before { content: ""; position: absolute; inset: 0; background: rgba(20, 18, 15, .0); }
+.ag-hd { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; box-sizing: border-box; border: 1px solid var(--ag-line); background: #14120F; opacity: 0; transform: scale(.4); transition: opacity .16s ease-out, transform .22s cubic-bezier(.2, .9, .3, 1.4); }
+.ag-hd.in { opacity: 1; transform: none; }
+.ag-tag {
+  position: absolute; white-space: nowrap; font: 500 11px/1 var(--mono, "DM Mono", monospace); letter-spacing: .03em; color: #D6D0C4;
+  background: rgba(20, 18, 15, .88); border: 1px solid rgba(214, 208, 196, .38); border-radius: 4px; padding: 4px 7px; opacity: 0; transition: opacity .18s ease-out;
+}
+.ag-tag.in { opacity: 1; }
+.ag-gv { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed rgba(214, 208, 196, .5); opacity: 0; }
+.ag-dim { position: absolute; width: 0; border-left: 1px solid rgba(214, 208, 196, .6); opacity: 0; }
+.ag-dim::before, .ag-dim::after { content: ""; position: absolute; left: -5px; width: 9px; height: 0; border-top: 1px solid rgba(214, 208, 196, .6); }
+.ag-dim::before { top: 0; } .ag-dim::after { bottom: 0; }
+.ag-gv.in, .ag-dim.in { opacity: 1; }
+.ag-bp.out { opacity: 0; transition: opacity .55s ease-in-out; }
+
+/* ---------- diagramas: marca de "ja construido" (no .dplate, o svg fica igual ao publicado) ----------
+   O estado final e o mesmo do keyframe publicado; so nao repete a montagem, os pacotes em loop entram logo. */
+.dplate.ag-done .dgm.anim.go .dn { animation: none; opacity: 1; transform: none; }
+.dplate.ag-done .dgm.anim.go .de:not(.dot) { animation: none; stroke-dashoffset: 0; }
+.dplate.ag-done .dgm.anim.go .de.dot, .dplate.ag-done .dgm.anim.go .ah { animation: none; opacity: 1; }
+.dplate.ag-done .dgm.anim.go .dp { animation-delay: .5s; }
+.dgm .ag-ring { fill: none; stroke: var(--ag-accent); stroke-width: 1.5; pointer-events: none; transform-box: fill-box; transform-origin: 50% 50%; }
+.dgm .ag-pk { fill: var(--ag-accent); stroke: none; pointer-events: none; }
+
+/* Doherty: hover da nav quase instantaneo (<= 80 ms) com a camada ativa */
+html.agents-on .nav a.l { transition-duration: .08s; }

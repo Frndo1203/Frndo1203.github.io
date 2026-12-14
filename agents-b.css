@@ -1,0 +1,28 @@
+/* Fase B (cor-v2): toolkit, work, contact. So vale com html.agents-on. */
+
+/* TOOLKIT: slots blueprint (cinza claro, 1px) e tag mono */
+html.agents-on .ag-slot { position: absolute; left: 0; top: 0; box-sizing: border-box; border: 1px solid rgba(214, 208, 196, .38); border-radius: 14px; background: rgba(214, 208, 196, .03); opacity: 0; z-index: 0; pointer-events: none; transition: opacity .22s linear; }
+html.agents-on .ag-slot.in { opacity: 1; }
+html.agents-on .ag-slot.out { opacity: 0; transition: opacity .25s linear; }
+html.agents-on .ag-slot-tag { position: absolute; left: 6px; top: 5px; font: 400 9px/1 var(--mono, 'DM Mono', monospace); letter-spacing: .02em; color: rgba(214, 208, 196, .75); white-space: nowrap; }
+html.agents-on .ag-ttag { position: absolute; left: 0; top: 0; font: 400 10px/1 var(--mono, 'DM Mono', monospace); color: #E8E2D6; background: rgba(20, 18, 15, .78); border: 1px solid rgba(214, 208, 196, .35); border-radius: 3px; padding: 3px 5px; white-space: nowrap; transition: opacity .3s linear; will-change: transform; }
+html.agents-on .ag-ttag.fade { opacity: 0 !important; }
+html.agents-on .ag-ttag.sk { background: transparent; border-color: rgba(20, 19, 17, .35); color: rgba(20, 19, 17, .7); }
+
+/* WORK: linha vertical fina + ponto que pulsa */
+html.agents-on #work { position: relative; }
+html.agents-on .ag-wline { position: absolute; width: 1px; background: rgba(214, 208, 196, .55); opacity: 0; pointer-events: none; transition: opacity .3s linear; }
+html.agents-on .ag-wline.in { opacity: 1; }
+html.agents-on .ag-wline.out, html.agents-on .ag-wdot.out { opacity: 0; transition: opacity .35s linear; }
+html.agents-on .ag-wdot { position: absolute; width: 7px; height: 7px; margin: -3px 0 0 -3px; border-radius: 50%; background: #FF7A1A; opacity: 0; pointer-events: none; }
+html.agents-on .ag-wdot.in { opacity: 1; }
+html.agents-on .ag-wdot.pulse { animation: ag-dotp .35s ease-out; }
+@keyframes ag-dotp { 0% { box-shadow: 0 0 0 0 rgba(255, 122, 26, .8); } 100% { box-shadow: 0 0 0 11px rgba(255, 122, 26, 0); } }
+
+/* CONTACT: botoes esqueleto, anel e sublinhado de fim */
+html.agents-on .pill-btn.ag-skel { background: transparent !important; color: transparent !important; border-style: dashed !important; border-color: rgba(20, 19, 17, .45) !important; transition: none; }
+html.agents-on .ag-btnring { position: absolute; box-sizing: border-box; border: 2px solid #FF7A1A; opacity: 0; pointer-events: none; animation: ag-ringp .5s ease-out; }
+@keyframes ag-ringp { 0% { transform: scale(1); opacity: .95; } 100% { transform: scale(1.22, 1.6); opacity: 0; } }
+html.agents-on .ag-ul { position: absolute; height: 2px; background: #FF7A1A; transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.65, 0, .35, 1), opacity .5s linear; pointer-events: none; }
+html.agents-on .ag-ul.draw { transform: scaleX(1); }
+html.agents-on .ag-ul.out { opacity: 0; }
