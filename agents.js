@@ -74,8 +74,8 @@
   var ABORT = { abort: true };
   var clock = 0, lastReal = 0, timers = [], tweens = [], polls = [], frameHooks = [];
   var cursors = [], layer = null, seatsUsed = 0;
-  var navBand = 0; /* fundo da nav de vidro (px da viewport) + 8: rotulos e construcao ficam abaixo */
-  function updNavBand() { var n = document.querySelector('.nav'); navBand = n && root.classList.contains('ag-hero-done') ? Math.max(0, n.getBoundingClientRect().bottom) + 8 : 0; }
+  var navBand = 0, navTop = 0; /* fundo da nav de vidro (px da viewport) + 8: rotulos e construcao ficam abaixo */
+  function updNavBand() { var n = document.querySelector('.nav'); navBand = 0; navTop = 0; if (n) { var nr = n.getBoundingClientRect(); if (nr.bottom > 0 && nr.top < vh() && parseFloat(getComputedStyle(n).opacity) > 0.4) { navBand = Math.max(0, nr.bottom) + 8; navTop = nr.top; } } } /* v1.1: vale sempre que a nav esta visivel (no celular o hero termina depois de a nav ja ter entrado) */
   var seatsMax = function () { return vw() <= 760 ? SEATS.mobile : SEATS.desktop; };
   var A = window.__agents = { done: { hero: false, pitwall: false, forge: false, financas: false, 'pokemon-tcg': false, toolkit: false, work: false, contact: false }, active: 0, speed: SPEED, tips: tips, labels: labels, scene: null };
   Object.defineProperty(A, 'sheet', { get: function () { return window.__sheetState || 'closed'; } }); /* closed | opening | open | closing */
@@ -85,17 +85,20 @@
     this.name = name; this.dead = false;
     this.cursors = []; this.cap = 99;
   }
+  /* v1.1: abort is an internal signal; the returned promise still rejects with ABORT for its awaiter, but is born handled so it never becomes an unhandledrejection */
+  var swallow = function (e) { if (e !== ABORT) throw e; };
+  var quiet = function (p) { p.catch(swallow); return p; };
   Scene.prototype.wait = function (ms) {
-    var S = this; if (S.dead) return Promise.reject(ABORT);
-    return new Promise(function (res, rej) { timers.push({ S: S, t: clock + ms, res: res, rej: rej }); });
+    var S = this; if (S.dead) return quiet(Promise.reject(ABORT));
+    return quiet(new Promise(function (res, rej) { timers.push({ S: S, t: clock + ms, res: res, rej: rej }); }));
   };
   Scene.prototype.tween = function (ms, fn, ease) {
-    var S = this; if (S.dead) return Promise.reject(ABORT);
-    return new Promise(function (res, rej) { tweens.push({ S: S, t0: clock, dur: Math.max(1, ms), fn: fn, ease: ease || eInOut, res: res, rej: rej }); });
+    var S = this; if (S.dead) return quiet(Promise.reject(ABORT));
+    return quiet(new Promise(function (res, rej) { tweens.push({ S: S, t0: clock, dur: Math.max(1, ms), fn: fn, ease: ease || eInOut, res: res, rej: rej }); }));
   };
   Scene.prototype.until = function (fn, ms) {
-    var S = this; if (S.dead) return Promise.reject(ABORT);
-    return new Promise(function (res, rej) { polls.push({ S: S, fn: fn, res: res, rej: rej, exp: ms ? clock + ms : 0 }); });
+    var S = this; if (S.dead) return quiet(Promise.reject(ABORT));
+    return quiet(new Promise(function (res, rej) { polls.push({ S: S, fn: fn, res: res, rej: rej, exp: ms ? clock + ms : 0 }); }));
   };
   Scene.prototype.onFrame = function (fn) { var h = { S: this, fn: fn }; frameHooks.push(h); return function () { var i = frameHooks.indexOf(h); if (i >= 0) frameHooks.splice(i, 1); }; };
   Scene.prototype.abort = function () {
@@ -107,7 +110,6 @@
     S.cursors.forEach(function (c) { c.dispose(); });
   };
   Scene.prototype.cursor = function (label, o) { var c = new Cursor(this, label, o || {}); this.cursors.push(c); return c; };
-  var swallow = function (e) { if (e !== ABORT) throw e; };
 
   /* ============================================================
      cursor: ponteiro + pilula; movimento em arco com antecipacao, ease in-out e overshoot
@@ -283,7 +285,8 @@
       c.lab.style.transform = 'translate(' + c.lx.toFixed(1) + 'px,' + c.ly.toFixed(1) + 'px)';
       c.ptr.style.transform = c.press > 0 ? 'scale(' + (1 - 0.14 * c.press).toFixed(3) + ')' : '';
       var iv = inView(c) && !c.capHide; if (iv) vis++;
-      c.el.classList.toggle('off', c.capHide || !(t.x > 1 && t.x < vw() - 1 && t.y > 1 && t.y < vh() - 1));
+      var navHit = false; if (navBand > 0) { var pr = c.ptr.getBoundingClientRect(); navHit = pr.bottom > navTop && pr.top < navBand - 8; } /* v1.1: cursor sob a nav de vidro fica oculto */
+      c.el.classList.toggle('navhide', navHit); c.el.classList.toggle('off', c.capHide || !(t.x > 1 && t.x < vw() - 1 && t.y > 1 && t.y < vh() - 1));
     });
     A.active = vis; if (vis > window.__agentsMaxVisible) window.__agentsMaxVisible = vis;
     pump();
@@ -965,7 +968,7 @@
     sc.tailT = clock + 1250 + groups.length * TM.pktGap + 450 + edges.filter(function (e) { return !e.done; }).reduce(function (a, e) { return a + e.pxLen() * TM.traceMsPerPx * 0.8; }, 0);
     await K.move(first.grip, { dur: 780, arc: 0.2, over: 0 });
     await S.wait(rr(TM.pauseMin, TM.pauseMax) * 0.6);
-    lg('K click'); K.press = 1; await squeeze(first); K.press = 0; ringNode(first);
+    lg('K click'); K.press = 1; await squeeze(first); K.press = 0; ringNode(first).catch(swallow); /* v1.1: abort silencioso */
     var exitK = (async function () { await S.wait(220); K.keep = null; await K.exit('bottom'); release(K); })().catch(swallow);
     /* trem de pacotes: cada grupo (mesmo --ed publicado) parte um pouco depois do anterior, na ordem real */
     var runs = groups.map(function (g, gi) {
