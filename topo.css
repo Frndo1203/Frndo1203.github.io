@@ -1,0 +1,124 @@
+/* Topo da home (direcao B · Sangria v2): texto a esquerda, painel do Pitwall docado na borda direita.
+   O diagrama ja aparece quase montado (8 de 11 pecas); o cursor [agent 01] so encaixa as 3 ultimas (topo.js).
+   Tudo aqui vive sob .topo e usa o prefixo tp-, para nao colidir com a camada de agentes (.cursor, .lab, .ptr)
+   nem com o resto da pagina. As regras do diagrama (.dgm, .dn, .de) continuam em diagramas.css. */
+
+.topo{
+  --pw:clamp(600px,51.7vw,760px);                  /* largura do painel (desktop) */
+  --gx:max(32px,calc((100vw - 1240px)/2 + 22px));  /* margem esquerda, alinhada ao texto da nav */
+  position:relative;min-height:max(100svh,820px);padding-top:92px;
+}
+.tp-grid{display:grid;grid-template-columns:minmax(0,1fr) var(--pw);grid-template-rows:auto auto}
+
+/* ---------- coluna de texto ---------- */
+.tp-copy{grid-column:1;grid-row:1;align-self:center;padding:0 40px 0 var(--gx)}
+.tp-copy-in{max-width:520px}
+.tp-eyebrow{margin:0 0 26px;font-size:15px;line-height:1.3;font-weight:500;color:var(--t1)}
+.tp-eyebrow .tp-job{color:var(--t2)}
+.tp-h1{margin:0;font-size:clamp(36px,4.2vw,60px);line-height:1.05;letter-spacing:-.02em;font-weight:620;font-stretch:100%;color:var(--t1);text-wrap:balance}
+.tp-lede{margin:26px 0 0;max-width:500px;font-size:17px;line-height:1.55;color:var(--t2)}
+.tp-cta{display:flex;align-items:center;gap:30px;margin-top:34px}
+.tp-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;font-size:15px;font-weight:600;line-height:1;color:inherit;text-decoration:none;transition:background .15s,color .15s,filter .15s,transform .15s}
+.tp-btn.tp-pri{background:var(--t1);color:var(--bg)}
+.tp-btn.tp-pri:hover{background:#fff}
+.tp-btn.tp-pri:active{transform:translateY(1px)}
+.tp-btn.tp-sec{padding:0;gap:8px;color:var(--t1);border-radius:6px}
+.tp-btn.tp-sec:hover{color:#fff}
+.tp-ar{display:inline-block;transition:transform .15s}
+.tp-sec:hover .tp-ar{transform:translateX(4px)}
+
+/* ---------- painel docado na borda direita ---------- */
+.tp-panel{grid-column:2;grid-row:1;position:relative;isolation:isolate;overflow:hidden;
+  background:var(--surface);border-radius:20px 0 0 20px;padding:26px 0 0}
+.tp-panel::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle at 1px 1px,rgba(240,235,225,.11) 1px,transparent 0) 0 0/22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 72% 70% at 52% 52%,#000 38%,transparent 100%);
+  mask-image:radial-gradient(ellipse 72% 70% at 52% 52%,#000 38%,transparent 100%)}
+.tp-head{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:28px;padding:0 48px 12px}
+.tp-head h2{margin:0;font-size:24px;line-height:1.15;font-weight:600;letter-spacing:-.01em;color:var(--t1)}
+.tp-status{display:block;margin-top:5px;font:400 12px/1.3 var(--mono);color:var(--t2);letter-spacing:.02em}
+.tp-sub{margin:3px 0 0;justify-self:end;max-width:300px;font-size:14px;line-height:1.5;color:var(--t2)}
+
+/* janela da camera: o diagrama vive em .tp-cam, que recebe translate + scale do topo.js */
+.tp-view{position:relative;overflow:hidden;padding:34px 48px 52px; /* folga vertical: o push da camera nunca encosta no fade da mascara */
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 22px),transparent 100%),linear-gradient(to right,transparent 0,#000 26px,#000 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 22px),transparent 100%),linear-gradient(to right,transparent 0,#000 26px,#000 100%);
+  mask-composite:intersect}
+.tp-cam{container-type:inline-size;transform-origin:0 0;will-change:transform}
+.tp-plate{display:block}
+.topo .dgm{max-width:none}
+.topo .dgm.dm{max-width:360px}
+
+/* estados do diagrama: o final e o SVG publicado; "pre" so adia o destaque do LLM agent */
+.topo .dgm .dp.fx{display:none}
+.topo .dgm .dn.hl .nb{transition:fill .3s ease,stroke .3s ease,stroke-width .3s ease}
+.topo .dgm .dn.hl .hlm{transition:opacity .3s ease}
+.topo .dgm .dn.hl.pre .nb{fill:#1F1D1A;stroke:rgba(240,235,225,.5);stroke-width:1.25}
+.topo .dgm .dn.hl.pre .hlm{opacity:0}
+.topo .dgm.pk .dp,.topo .dgm.pk .dp.fx{display:block;animation:var(--k) var(--T) 0s infinite linear forwards}
+.topo .dgm.paused,.topo .dgm.paused *{animation-play-state:paused!important}
+
+/* ate o topo.js armar a animacao, as 3 ultimas pecas ficam escondidas (sem piscar o diagrama completo no frame 0) */
+html.topo-on:not(.tp-armed) .tp-late{opacity:0}
+
+/* ---------- log + linha de projetos ---------- */
+.tp-below-l{grid-column:1;grid-row:2;padding:34px 40px 40px var(--gx)}
+.tp-below-r{grid-column:2;grid-row:2;padding:22px 24px 40px 48px}
+.tp-log{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-template-columns:repeat(3,max-content);gap:6px 36px;font:400 12.5px/1.5 var(--mono);color:var(--t2)}
+.tp-log li{display:flex;gap:12px;white-space:nowrap;min-height:19px;color:var(--t2);transition:color .2s}
+.tp-log .n{color:var(--t3);opacity:.8}
+.tp-log li.cur{color:var(--t1)}
+.tp-plist{max-width:520px;margin:0;padding:16px 0 0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;border-top:1px solid var(--line);font:400 12.5px/1.45 var(--mono);color:var(--t2)}
+.tp-plist a{display:block;color:inherit;text-decoration:none;transition:color .15s}
+.tp-plist a:hover{color:var(--t1)}
+.tp-plist b{font-weight:500;color:var(--t1)}
+.tp-plist .all{grid-column:1/-1;margin-top:4px;color:var(--t1)}
+.tp-plist .all a{display:inline-block;border-bottom:1px solid var(--line2);padding-bottom:2px}
+.tp-plist .all a:hover{border-color:var(--t1)}
+
+/* ---------- cursor (um so; aparece apenas com a animacao ligada) ----------
+   z-index abaixo da nav (60): se o cursor passar pela barra de vidro, ele fica por baixo. */
+.tp-cur-layer{position:absolute;inset:0;overflow:clip;pointer-events:none;z-index:50;display:none}
+html.topo-on .tp-cur-layer{display:block}
+.tp-cursor{position:absolute;left:0;top:0;width:0;height:0;opacity:0;will-change:transform}
+.tp-ptr{position:absolute;left:-1px;top:-1px;width:14px;height:20px;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55));transform-origin:1px 1px}
+.tp-ptr path{fill:#F7F3EA;stroke:#14120F;stroke-width:1.1;stroke-linejoin:round}
+.tp-lab{position:absolute;left:11px;top:15px;white-space:nowrap;font:500 11px/1 var(--mono);letter-spacing:.02em;padding:5px 8px;border-radius:999px;color:#14120F;background:var(--accent);border:1px solid rgba(20,18,15,.45);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+
+/* ---------- tablet ---------- */
+@media (max-width:900px){
+  .topo{min-height:0;padding-top:84px}
+  .tp-grid{grid-template-columns:minmax(0,1fr)}
+  .tp-copy{grid-column:1;grid-row:1;padding:0 32px}
+  .tp-panel{grid-column:1;grid-row:2;width:min(100%,744px);justify-self:end;margin-top:40px}
+  .tp-below-l{display:none}
+  .tp-below-r{grid-column:1;grid-row:3;padding:22px 32px 40px}
+}
+
+/* ---------- celular ---------- */
+@media (max-width:760px){
+  .topo{padding-top:66px}
+  .tp-copy{padding:0 20px}
+  .tp-eyebrow{margin-bottom:8px;font-size:13.5px}
+  .tp-h1{font-size:31px;line-height:1.04}
+  .tp-lede{margin-top:9px;font-size:14.5px;line-height:1.4}
+  .tp-cta{margin-top:11px;gap:20px}
+  .tp-btn{min-height:42px;padding:0 20px}
+  .tp-btn.tp-sec{padding:0}
+  .tp-panel{width:100%;justify-self:stretch;margin-top:10px;border-radius:0;padding-top:12px}
+  .tp-head{grid-template-columns:minmax(0,1fr);gap:2px;padding:0 20px 2px}
+  .tp-status{display:inline-block;margin:0 0 0 12px;vertical-align:2px}
+  .tp-sub{justify-self:start;margin:0;max-width:none;font-size:13px;line-height:1.4}
+  .tp-head h2{font-size:21px}
+  .tp-view{padding:16px 20px 28px;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12px,#000 calc(100% - 22px),transparent 100%),linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);
+    mask-image:linear-gradient(to bottom,transparent 0,#000 12px,#000 calc(100% - 22px),transparent 100%),linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}
+  .tp-below-r{padding:6px 20px 36px}
+  .tp-log{grid-template-rows:repeat(6,auto);grid-template-columns:repeat(2,max-content);gap:4px 28px;font-size:12px}
+}
+
+/* ---------- estatico / reduced-motion / print: estado final, parado, sem cursor e sem pacotes ---------- */
+html.is-static .tp-cur-layer{display:none}
+@media (prefers-reduced-motion:reduce){.tp-cur-layer{display:none!important}.tp-btn,.tp-ar,.tp-plist a,.tp-log li{transition:none}.topo .dgm .dp{animation:none!important;display:none!important}}
+@media print{.tp-cur-layer{display:none!important}.topo .dgm .dp{animation:none!important;display:none!important}.topo{min-height:0}}

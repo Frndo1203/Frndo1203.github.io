@@ -361,203 +361,26 @@
 
   /* ============================================================
      CENA 1 · HERO
-     [layout] caixa tracejada -> blueprint + alcas + tag W x H; estica a alca do canto
-     [agent 01] (lider) arrasta a nav de vidro de fora do quadro
-     [copy] digita o nome (spans .ch, subida atual)   [agent 02] guia central + cota de medida
+     O topo (topo.js) monta o Pitwall sozinho, com o proprio cursor [agent 01]. Esta cena nao desenha nada:
+     so espera o topo terminar (window.__topo.done) e libera as demais cenas, que dependem de A.done.hero.
      ============================================================ */
+  var heroReady = false;
   function heroScene() {
-    var hero = $('#hero'), nav = $('.nav');
+    var hero = $('#hero');
     return {
       name: 'hero', kind: 'hero',
-      ready: function () { return document.readyState === 'complete' && heroReady ? 10 : false; },
-      passed: function () { return hero.getBoundingClientRect().bottom < 0; }, /* pagina restaurada la embaixo: sem hero animado */
-      instant: function () { heroFinish(true); A.done.hero = true; },
-      run: runHero
+      ready: function () {
+        if (document.readyState !== 'complete' || !heroReady) return false;
+        return !window.__topo || window.__topo.done ? 10 : false; /* sem topo.js: nao trava as outras cenas */
+      },
+      passed: function () { return hero.getBoundingClientRect().bottom < 0; }, /* pagina restaurada la embaixo: sem espera */
+      instant: function () { heroFinish(); A.done.hero = true; },
+      run: async function () { heroFinish(); A.done.hero = true; }
     };
   }
-  var heroReady = false;
-  function heroFinish(instant) {
-    var nav = $('.nav'); nav.style.removeProperty('translate'); nav.style.removeProperty('opacity'); if (!nav.getAttribute('style')) clearStyle(nav);
+  function heroFinish() {
     root.classList.add('ag-hero-done');
-    var intro = window.__heroIntro; if (intro) { intro.progress(1); intro.kill(); }
-    $$('.ghost .ch').forEach(function (c) { gsap.set(c, { yPercent: 0, opacity: 1 }); });
-    $$('.ag-bp').forEach(function (b) { b.remove(); });
     if (window.LiquidGlass) LiquidGlass.refresh();
-  }
-
-  async function runHero(S) {
-    var hero = $('#hero'), nav = $('.nav'), mob = isMob();
-    S.cap = isMob() ? 2 : 4;
-    var hr = function () { var r = hero.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: Math.min(r.height, vh() - r.top) }; };
-    var bp = mk('div', 'ag-bp', hero);
-    var box = mk('div', 'ag-box', bp), tag = mk('div', 'ag-tag', bp);
-    var hds = []; for (var i = 0; i < 8; i++) hds.push(mk('div', 'ag-hd', bp));
-    var B = { x0: 8, y0: 8, x1: 8, y1: 8 }, boxOn = false;
-    function drawBox() {
-      var r = hr(); if (!boxOn) return;
-      var x = Math.min(B.x0, B.x1), y = Math.min(B.y0, B.y1), w = Math.abs(B.x1 - B.x0), h = Math.abs(B.y1 - B.y0);
-      box.style.cssText = 'left:' + x.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;width:' + w.toFixed(1) + 'px;height:' + h.toFixed(1) + 'px';
-      var P = [[x, y], [x + w / 2, y], [x + w, y], [x + w, y + h / 2], [x + w, y + h], [x + w / 2, y + h], [x, y + h], [x, y + h / 2]];
-      hds.forEach(function (d, k) { d.style.left = P[k][0].toFixed(1) + 'px'; d.style.top = P[k][1].toFixed(1) + 'px'; });
-      tag.textContent = 'W ' + Math.round(w + 16) + ' x H ' + Math.round(h + 16);
-      tag.style.left = (x + 14).toFixed(1) + 'px'; tag.style.top = (y + h - 30).toFixed(1) + 'px';
-    }
-    S.onFrame(drawBox);
-    var navOff = { x: 0, y: -170 };
-    function setNav() { nav.style.translate = navOff.x.toFixed(1) + 'px ' + navOff.y.toFixed(1) + 'px'; nav.style.opacity = 1; }
-    setNav();
-    var navFinal = function () { var r = nav.getBoundingClientRect(); return { x: r.left - navOff.x, y: r.top - navOff.y, w: r.width, h: r.height }; };
-    var lns = $$('.ghost .ln');
-    var ink = function (ln) { var r = ln.getBoundingClientRect(); return { x: r.left, y: r.top + r.height * 0.08, w: r.width, h: r.height * 0.83 }; };
-    var stage = { layoutDrawn: false, layoutDone: false, navDone: false, typeStarted: false };
-
-    /* ---------- [layout] ---------- */
-    var L = S.cursor('layout', { tone: 0 });
-    async function layoutWork() {
-      var r0 = hr();
-      L.place({ x: -30, y: -24 }); L.show();
-      var startP = function () { var r = hr(); return { x: r.x + 8, y: r.y + 8 }; };
-      L.awayFrom = function () { var r = hr(); return { x: r.x + (B.x0 + B.x1) / 2, y: r.y + (B.y0 + B.y1) / 2 }; };
-      await S.wait(TM.startDelay * 0.4);
-      await L.move(startP, { dur: 520 });
-      await S.wait(rr(TM.pauseMin, TM.pauseMax));
-      var tgtSel = function () { var r = hr(); return { x: r.x + r.w * (mob ? 0.55 : 0.5), y: r.y + r.h * (mob ? 0.4 : 0.55) }; };
-      B.x0 = 8; B.y0 = 8; boxOn = true; tag.classList.add('in');
-      L.hooks = [function () { var r = hr(); B.x1 = L.x - r.x; B.y1 = L.y - r.y; }];
-      await L.move(tgtSel, { dur: 880, arc: 0.12, over: 0 });
-      await S.wait(rr(TM.pauseMin, TM.pauseMax));
-      /* solta: vira blueprint, alcas entram em cascata */
-      box.classList.add('bp'); stage.layoutDrawn = true;
-      await S.tween(hds.length * 30, function (u) { var n = Math.round(u * hds.length); hds.forEach(function (d, k) { if (k < n) d.classList.add('in'); }); }, function (v) { return v; });
-      await S.wait(60);
-      /* pega a alca do canto e estica */
-      var finalCorner = function () { var r = hr(); return { x: r.x + r.w - 8, y: r.y + r.h - 8 }; };
-      await L.move(finalCorner, { dur: TM.dragMin, over: TM.overPx });
-      await S.wait(rr(TM.pauseMin, TM.pauseMax));
-      L.hooks = [];
-      stage.layoutDone = true;
-      await L.exit('right');
-      release(L);
-    }
-
-    /* ---------- [agent 01] nav de vidro ---------- */
-    var A1 = S.cursor('agent 01', { lead: true });
-    async function navWork() {
-      await S.until(function () { return stage.layoutDrawn && acquire(A1); });
-      var grip = function () { var f = navFinal(); return { x: f.x + f.w * (mob ? 0.3 : 0.32), y: f.y + f.h * 0.5 }; };
-      var g = grip();
-      A1.place({ x: g.x - (mob ? 90 : 220), y: -50 }); A1.show();
-      A1.own = function () { var r = rectOf(nav); return [{ x: r.x - 4, y: r.y - 4, w: r.w + 8, h: r.h + 8 }]; };
-      A1.awayFrom = function () { var f = navFinal(); return { x: f.x + f.w / 2 + navOff.x, y: f.y + f.h / 2 + navOff.y }; };
-      A1.hooks = [function () { var gg = grip(); navOff.x = A1.x - gg.x; navOff.y = A1.y - gg.y; setNav(); }];
-      await S.wait(50);
-      await A1.move(grip, { dur: 1050, over: TM.overPx, arc: 0.1 });
-      await S.wait(rr(TM.pauseMin, TM.pauseMax));
-      A1.hooks = []; navOff.x = 0; navOff.y = 0; setNav();
-      /* snap: o acento vira o gesto de soltar */
-      stage.navDone = true;
-      await S.wait(60);
-      await A1.exit('top');
-      release(A1);
-    }
-
-    /* ---------- [copy] digita o nome ---------- */
-    var C = S.cursor('copy', { tone: 3 });
-    var caret = mk('div', 'ag-caret', layer);
-    /* subida atual das letras (yPercent 34 -> 0, power3.out), movida pelo relogio virtual */
-    function rise(ch) { S.tween(TM.charRise, function (u) { gsap.set(ch, { yPercent: 34 * (1 - u), opacity: Math.min(1, u * 1.6) }); }, eOut).catch(swallow); }
-    var caretState = { ln: null, ci: -1, vis: false };
-    async function copyWork() {
-      await S.until(function () { return stage.layoutDrawn && acquire(C); });
-      await S.wait(mob ? 120 : 140);
-      C.hooks = [function () {
-        var cs = caretState; if (!cs.ln || !cs.vis) { caret.style.opacity = 0; return; }
-        var k = ink(cs.ln), chs = $$('.ch', cs.ln), r = cs.ci < 0 ? chs[0].getBoundingClientRect() : chs[cs.ci].getBoundingClientRect();
-        var x = cs.ci < 0 ? r.left - 4 : r.right + 2;
-        caret.style.cssText = 'left:' + x.toFixed(1) + 'px;top:' + (k.y + 4).toFixed(1) + 'px;height:' + (k.h - 8).toFixed(1) + 'px;opacity:1';
-      }];
-      for (var li = 0; li < lns.length; li++) {
-        var ln = lns[li], chs = $$('.ch', ln);
-        var tipAt = function (ln_, chs_, ci) {
-          return function () { var k = ink(ln_), r = ci < 0 ? chs_[0].getBoundingClientRect() : chs_[ci].getBoundingClientRect(); return { x: (ci < 0 ? r.left - 4 : r.right + 2) + 7, y: k.y + 9 }; };
-        };
-        C.own = function () { return lns.map(function (l) { var k = ink(l); return { x: -50, y: k.y, w: vw() + 100, h: k.h }; }); };
-        C.awayFrom = (function (ln_) { return function () { var k = ink(ln_); return { x: k.x + k.w / 2, y: k.y + k.h * 1.2 }; }; })(ln);
-        caretState.ln = ln; caretState.ci = -1; caretState.vis = true;
-        if (li === 0) { C.place({ x: -40, y: ink(ln).y + 30 }); }
-        await C.move(tipAt(ln, chs, -1), { dur: li === 0 ? 560 : 420, over: 0, arc: 0.18 });
-        caret.classList.add('blink');
-        await S.wait(130);
-        caret.classList.remove('blink');
-        stage.typeStarted = true;
-        for (var ci = 0; ci < chs.length; ci++) {
-          caretState.ci = ci;
-          rise(chs[ci]);
-          var step = TM.charMs + rr(-TM.charJit, TM.charJit);
-          await C.move(tipAt(ln, chs, ci), { dur: step, antic: false, arc: 0.1, ease: eOut });
-          await S.wait(step * 0.25);
-        }
-        caret.classList.add('blink');
-        await S.wait(TM.lineGap);
-        caret.classList.remove('blink');
-      }
-      caretState.vis = false; caret.style.opacity = 0;
-      await S.wait(90);
-      await C.exit('left');
-      release(C);
-    }
-
-    /* ---------- [agent 02] guias e cotas (so desktop) ---------- */
-    var A2 = mob ? null : S.cursor('agent 02', { tone: 1 });
-    var gv = mk('div', 'ag-gv', bp), gvTag = mk('div', 'ag-tag', bp), dim = mk('div', 'ag-dim', bp), dimTag = mk('div', 'ag-tag', bp);
-    async function guideWork() {
-      if (!A2) return;
-      await S.until(function () { return stage.layoutDrawn && acquire(A2); });
-      await S.wait(260);
-      var heroX = function () { return hr().x; };
-      var yTag = navFinal().y + navFinal().h + 30; /* faixa de cima: >200 px da ponta do [copy] (topo das letras) */
-      A2.place({ x: vw() + 60, y: yTag }); A2.show();
-      var tagRects = function () { return [rectOf(gvTag), rectOf(dimTag)]; };
-      A2.own = tagRects;
-      A2.awayFrom = function () { return { x: A2.x - 20, y: A2.y + 60 }; };
-      gv.classList.add('in'); gvTag.classList.add('in');
-      var drawGv = function () {
-        var x = A2.x - heroX();
-        gv.style.left = x.toFixed(1) + 'px'; gvTag.style.left = (x + 9).toFixed(1) + 'px'; gvTag.style.top = (yTag + 16).toFixed(1) + 'px';
-        gvTag.textContent = 'x ' + Math.round(x);
-      };
-      A2.hooks = [drawGv];
-      await S.wait(250);
-      await A2.move(function () { var r = hr(); return { x: r.x + r.w * 0.78, y: yTag }; }, { dur: 1000, over: TM.overPx, arc: 0.08, up: true });
-      await S.wait(rr(TM.pauseMin, TM.pauseMax));
-      A2.hooks = [];
-      /* a cota: distancia entre a nav e o topo das letras, arrastada da direita */
-      var nf = navFinal(), k1 = ink(lns[0]);
-      var y1 = nf.y + nf.h + 14, y2 = k1.y - 14, yMid = (y1 + y2) / 2;
-      dim.style.top = y1.toFixed(1) + 'px'; dim.style.height = (y2 - y1).toFixed(1) + 'px';
-      var drawDim = function () {
-        var x = A2.x - heroX(); dim.style.left = x.toFixed(1) + 'px'; dimTag.style.left = (x + 10).toFixed(1) + 'px'; dimTag.style.top = (yMid - 10).toFixed(1) + 'px';
-        dimTag.textContent = String(Math.round(k1.y - (nf.y + nf.h)));
-      };
-      await A2.move({ x: vw() + 60, y: y1 }, { dur: 380, arc: 0.2, free: true, up: true });
-      dim.classList.add('in'); dimTag.classList.add('in');
-      A2.hooks = [drawDim];
-      await A2.move(function () { return { x: hr().x + hr().w - 120, y: y1 }; }, { dur: 820, over: TM.overPx, arc: 0.1 });
-      await S.wait(rr(TM.pauseMin, TM.pauseMax));
-      A2.hooks = [];
-      await A2.exit('right');
-      release(A2);
-    }
-
-    await S.wait(TM.startDelay);
-    acquire(L);
-    await Promise.all([layoutWork(), navWork(), copyWork(), guideWork()].map(function (p) { return p.catch(swallow); }));
-    /* fecha: blueprint, alcas e tags somem; hero fica como hoje */
-    caret.remove();
-    bp.classList.add('out');
-    await S.wait(TM.heroFade);
-    heroFinish(false);
-    A.done.hero = true;
   }
 
   /* ============================================================
