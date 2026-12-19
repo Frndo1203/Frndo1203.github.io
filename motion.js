@@ -173,7 +173,7 @@
   });
 
   /* ---------- entrada do nome: letras sobem e acendem (so 1x; estatico/reduced-motion: nada) ---------- */
-  if (!STATIC && window.gsap) {
+  if (!STATIC && window.gsap && ghost) {
     var chs = $$('.ghost .ch'), hl = $('.hero-line');
     var intro = gsap.timeline({ paused: CAPTURE || root.classList.contains('agents-on'), delay: .12 }); window.__heroIntro = intro; /* agents.js: com a camada ativa o nome e digitado pelo cursor */
     gsap.set(chs, { yPercent: 34, opacity: 0 });
@@ -196,9 +196,9 @@
     mm.add({ d: '(min-width: 761px)', m: '(max-width: 760px)' }, function (ctx) {
       var mob = ctx.conditions.m;
 
-      /* 1 hero: so o nome */
+      /* 1 hero: nome grande (so se o hero tiver .ghost; o topo atual e o painel do Pitwall) */
       var hero = $('#hero'), D = function () { return hero.offsetHeight; };
-      gsap.fromTo('.ghost', { scale: 1, yPercent: 0, transformOrigin: '50% 100%' }, { scale: mob ? .8 : .7, yPercent: mob ? -14 : -18, ease: 'power2.out', scrollTrigger: st(hero, 'top top', '+=' + (mob ? 360 : 520)) }); /* a manchete encolhe cedo e sai da sangria: quando a barra de vidro assume, o nome ja cabe na tela */
+      if (ghost) gsap.fromTo('.ghost', { scale: 1, yPercent: 0, transformOrigin: '50% 100%' }, { scale: mob ? .8 : .7, yPercent: mob ? -14 : -18, ease: 'power2.out', scrollTrigger: st(hero, 'top top', '+=' + (mob ? 360 : 520)) }); /* a manchete encolhe cedo e sai da sangria: quando a barra de vidro assume, o nome ja cabe na tela */
 
       /* 2 frase do about */
       var words = $$('#about-p .w');

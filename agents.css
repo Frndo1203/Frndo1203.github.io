@@ -3,9 +3,6 @@
 
 :root { --ag-line: rgba(214, 208, 196, .55); --ag-line-soft: rgba(214, 208, 196, .13); --ag-accent: #FF7A1A; }
 
-/* ---------- espera do hero: nome e nav so entram pelos agentes ---------- */
-html.agents-on:not(.ag-ready) .ghost { opacity: 0; }
-html.agents-on:not(.ag-hero-done) .nav { translate: 0 -170px; opacity: 0; }
 html.agents-on .card.ag-building { z-index: 6; }
 
 /* ---------- camada dos cursores ---------- */
